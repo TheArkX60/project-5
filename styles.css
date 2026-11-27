@@ -31,17 +31,28 @@ html, body {
   font-family: var(--font);
 }
 
+/* Layout model: a header (title + indicator) on top, the scene fills the rest. Nothing overlaps the scene box. */
 #game {
-  position: relative;
+  display: flex;
+  flex-direction: column;
   width: 100%;
   height: 100dvh;
+}
+
+#hud {
+  position: relative;
+  z-index: 1;                           /* stays above the scenery that bleeds up behind it */
+  flex: none;
+  padding-top: max(10px, env(safe-area-inset-top));
+  pointer-events: none;
 }
 
 #scene {
   display: block;
   overflow: visible; /* scenery may bleed past the viewBox; objects stay inside it */
+  flex: 1;
+  min-height: 0;
   width: 100%;
-  height: 100%;
   touch-action: manipulation;           /* no double-tap zoom delay on taps */
   -webkit-tap-highlight-color: transparent;
   user-select: none;
@@ -111,14 +122,51 @@ html, body {
   .anim-wiggle.playing, .anim-bounce.playing, .anim-pulse.playing { animation-duration: 0.2s; }
 }
 
+/* ---- Ghost reveal ---- */
+.ghost-move {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ghost-reveal 1.6s ease-out both;
+}
+@keyframes ghost-reveal {
+  0%   { opacity: 0; transform: translate(0, 0) scale(0.5) rotate(0); }
+  50%  { opacity: 1; }
+  100% { opacity: 1; transform: translate(var(--dx), var(--dy)) scale(1) rotate(360deg); }
+}
+.ghost-bob { animation: ghost-bob 3s ease-in-out 1.6s infinite; }
+@keyframes ghost-bob {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-4px); }
+}
+
+/* ---- Collection indicator: one icon per ghost, filled when found ---- */
+.indicator {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 6px;
+  padding-bottom: 6px;
+}
+.ghost-icon { width: 28px; height: 41px; }
+.icon-empty { fill: none; stroke: var(--ghost); stroke-width: 1.8; opacity: 0.4; stroke-dasharray: 3 3; }
+.icon-full { opacity: 0; transform: scale(0.6); transform-box: fill-box; transform-origin: center; }
+.ghost-icon.found .icon-full { opacity: 1; transform: scale(1); transition: opacity 0.2s, transform 0.2s; }
+.ghost-icon.found .icon-empty { opacity: 0; }
+.ghost-icon.pop { animation: icon-pop 0.5s ease-out; }
+@keyframes icon-pop {
+  0%, 100% { transform: scale(1); }
+  40%      { transform: scale(1.35); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ghost-move { animation-duration: 0.4s; }
+  .ghost-bob, .ghost-icon.pop { animation: none; }
+}
+
 .title {
-  position: absolute;
-  top: max(12px, env(safe-area-inset-top));
-  left: 0;
-  right: 0;
   margin: 0;
   text-align: center;
   font-size: clamp(1.4rem, 5vw, 2.4rem);
   font-weight: 600;
-  pointer-events: none;
+  line-height: 1.1;
 }

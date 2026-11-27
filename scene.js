@@ -1,6 +1,8 @@
 // Scene: draws an area from its data and plays tap responses.
 // Puzzle logic is not here; the scene only reports which object was tapped (onObjectTap).
 
+import { GHOST_ART } from './ghost.js';
+
 const SVG_NS = 'http://www.w3.org/2000/svg';
 
 // Draws the area into the given <svg>. onObjectTap(id) is called after the tap animation starts.
@@ -10,6 +12,10 @@ export function renderScene(svg, area, onObjectTap) {
       <radialGradient id="halo">
         <stop offset="0%" stop-color="var(--warm-yellow)" stop-opacity="0.55"/>
         <stop offset="100%" stop-color="var(--warm-yellow)" stop-opacity="0"/>
+      </radialGradient>
+      <radialGradient id="ghost-glow">
+        <stop offset="0%" stop-color="var(--ghost)" stop-opacity="0.35"/>
+        <stop offset="100%" stop-color="var(--ghost)" stop-opacity="0"/>
       </radialGradient>
     </defs>`;
 
@@ -21,7 +27,9 @@ export function renderScene(svg, area, onObjectTap) {
       <circle class="hit" cy="${o.hit.cy}" r="${o.hit.r}"/>
     </g>`).join('');
 
-  svg.innerHTML = defs + area.scenery + objects;
+  // The ghost layer sits between scenery and objects, so a ghost can start hidden behind a tree.
+  // It ignores taps, so a revealed ghost never blocks the objects underneath.
+  svg.innerHTML = defs + area.scenery + '<g id="ghost-layer" style="pointer-events:none"></g>' + objects;
 
   const byId = Object.fromEntries(area.objects.map(o => [o.id, o]));
 
@@ -33,6 +41,21 @@ export function renderScene(svg, area, onObjectTap) {
     playTapAnimation(g, obj);
     onObjectTap(obj.id);
   });
+}
+
+// Plays a ghost's reveal: it fades in at its start point, travels and spins to its resting spot, then bobs.
+// The ghost stays where it ends up. Layers: position (attribute), reveal movement, idle bob.
+export function revealGhost(svg, ghost) {
+  const el = document.createElementNS(SVG_NS, 'g');
+  el.setAttribute('transform', `translate(${ghost.start.x} ${ghost.start.y})`);
+  el.innerHTML = `
+    <g class="ghost-move" style="--dx:${ghost.move.dx}px; --dy:${ghost.move.dy}px">
+      <g class="ghost-bob">
+        <circle r="34" fill="url(#ghost-glow)"/>
+        ${GHOST_ART}
+      </g>
+    </g>`;
+  svg.querySelector('#ghost-layer').appendChild(el);
 }
 
 // Restarts the object's CSS animation (or draws ripple rings for water).
