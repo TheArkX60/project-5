@@ -49,6 +49,14 @@ Each checkpoint is small enough to run and judge, and is tested against the `spe
    - Test: first tap on a fresh load makes sound and nothing plays earlier; sound-off play still shows every ghost find [§1, §2, §8].
 8. **Peer-review build (Nov 30).** Final check on phone and desktop, public link verified, `commit-log.txt` exported, transcript saved, snapshot ZIP.
 
+## Polish later (Developer's list, Nov 27)
+
+Visual tweaks deferred until the puzzle checkpoints work. In priority order:
+1. **Pond:** still needs a clearer separation from the path and grass (moved down once at `608f29e`; Developer wants a further visual pass).
+2. **Lantern and left tree:** place them at the path's edge or just off it, not on it. The right tree is the good example.
+3. **Mushrooms:** move down so all three are clearly off the path.
+4. Other layout tweaks from later play-testing.
+
 ## Testing and evidence
 
 Record what you tested and what happened. For peer testing, note what people did or said separately from your interpretation, keep it non-identifying, and record the revisions you made and how you verified them.
