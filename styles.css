@@ -11,6 +11,7 @@
   --navy: #141B3C;
   --indigo: #2A2F6B;
   --ghost: #F5F7FF;
+  --ground: #1d2252;      /* foreground hill; also the page background */
   --warm-yellow: #FFD86B; /* warm colors mark tappable things only */
   --warm-peach: #FFB48A;
   --tap-min: 44px;        /* minimum touch target */
@@ -23,7 +24,7 @@ html, body {
   margin: 0;
   height: 100%;
   overflow: hidden; /* the scene always fits the screen; no scrolling */
-  background: var(--navy);
+  background: var(--ground); /* matches the scene's ground so browser toolbars blend in */
   color: var(--ghost);
   font-family: var(--font);
 }

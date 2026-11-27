@@ -53,7 +53,9 @@ Each checkpoint is small enough to run and judge, and is tested against the `spe
 
 Record what you tested and what happened. For peer testing, note what people did or said separately from your interpretation, keep it non-identifying, and record the revisions you made and how you verified them.
 
-*Nothing tested yet.* Use one entry per test: date, checkpoint, device and browser, what happened, what I changed, how I re-verified.
+- **Nov 27, checkpoint 1, phone (iPhone, Safari) and desktop.** Public link opened. Developer saw: a clear line between the wavy scenery and the bottom of the screen. Cause: `meet` scaling left the page background showing below the scene. Changed: scenery now bleeds past the viewBox. Re-verified by Developer on phone: looks right. Remaining: a faint line just above Safari's bottom toolbar (likely toolbar tint vs. page background); changed page background to the ground color and added `theme-color`, re-check pending.
+
+Format for new entries: use one entry per test: date, checkpoint, device and browser, what happened, what I changed, how I re-verified.
 
 ## Simplification reviews
 
