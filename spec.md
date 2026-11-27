@@ -16,36 +16,122 @@ When you begin this step, start a fresh chat so its transcript stays clean. For 
 
 ## Intended experience
 
-What Users should be able to do and experience in the current version, tied to the goals in your pitch.
+*Spirit Scouts* is a solo browser game for phones and computers. The player is an unseen scout searching moonlit outdoor areas for lost ghosts. They tap the scenery, see how it responds, and solve small tap puzzles to coax each ghost out. Each ghost plays a short animation with sound and joins their collection.
+
+Per the pitch, the player should:
+- **Notice** that every tap gets a response (small animation and sound).
+- **Feel** curious, calm, and a little proud. There are no timers, no losing, and nothing scary.
+- **Be able to** discover what is tappable, solve the puzzles, find every ghost in the area, and see their count grow.
+
+**Scope of this version (target: peer review, Nov 30).** One complete area (Area 1, 4 ghosts) on a public GitHub Pages link, playable on phone and computer. The full game is 3 areas and 12 ghosts (see `research.md`). Everything marked *Later* below is intentionally not in this version.
 
 ## Behavior and acceptance checks
 
-For each feature or behavior you are building, describe what it should do and what counts as working, including failure cases and accessibility where they apply. Distinguish approved behavior from provisional ideas, and leave untested details open until they are needed.
+Status key: **Approved** = Developer decided. **Open** = needs a playable test before it is fixed; only the outcome is checked, not the mechanism.
+
+### 1. Access and start — Approved
+- The game opens from a public link with no account, install, or sign-in.
+- Check: opening the link on a phone and a desktop browser shows the Area 1 scene with no errors in the console.
+- Where sound is included, it starts only after the first tap (browsers block earlier audio). Check: first tap on a fresh load produces sound; nothing plays or errors before it. Sound is added where time allows in this version.
+
+### 2. Tap response — Approved
+- Tapping any scenery object gives visible feedback. Tapping empty space does nothing harmful.
+- Check: every tappable object in Area 1 animates when tapped, and makes a sound where sound has been added. Objects not tappable never look tappable (warm glow is reserved for tappable things).
+
+### 3. Ghosts and Area 1 puzzles — Approved (from the research puzzle plan)
+
+| Ghost | Type | Twist |
+|---|---|---|
+| 1 | Discover | Obvious glowing object (tutorial) |
+| 2 | Discover | Hidden behind scenery that reacts when tapped |
+| 3 | Order | 3 objects |
+| 4 | Order | 4 objects |
+
+- Solving a puzzle plays that ghost's reveal (animation plus sound) and marks it found.
+- Check: each of the 4 ghosts can be found by a player who has not seen the game, without help from the developer. Found ghosts stay found until the page is closed.
+- Failure case (Approved): a wrong order tap resets that puzzle gently, with no penalty, message, or loss.
+- The area is complete when all 4 ghosts are found. In this version this shows a small "all found" moment. The between-area story scene is *Later*.
+
+### 4. Discover puzzles — Approved
+- A hidden ghost appears after the player taps the right object (or the right object behind reactive scenery).
+- Check: tapping non-target objects never blocks progress; the player can always keep exploring.
+
+### 5. Order puzzles — Approved outcome, mechanism Open
+- The player taps a set of objects in the correct sequence to reveal a ghost.
+- Check: a player can learn the required order **without reading text**. Partial progress is visibly acknowledged (for example each correct tap responds), and a wrong tap restarts the sequence.
+- **Open:** how the order is shown (size or brightness, a light or sound pattern, or a clue from another object). Decide by testing.
+
+### 6. Hints — Approved outcome, mechanism Open
+- A stuck player can get help without reading and without penalty.
+- Check: for each unfound ghost, a new player who is stuck can get a nudge toward the right area or objects, and using it has no cost.
+- **Open:** whether hints appear as a glow after idle time or via a button. Decide by testing.
+
+### 7. Collection indicator — Approved
+- A visible, non-text-heavy indicator shows how many of the area's ghosts are found (for example 2 of 4 ghost icons filled in).
+- Check: it updates immediately when a ghost is found, and is readable on a phone screen.
+
+### 8. Accessibility and responsiveness — Approved
+- Layout fits phone portrait and landscape and desktop with no horizontal scroll and nothing cut off.
+- Tap targets are large enough for fingers (target at least 44 px). Mouse and touch both work.
+- Little or no reading is required to play. Information is not carried by color alone (tappable things also differ by shape or motion).
+- Check: tested on a real phone and a desktop browser. Sound is part of the intended experience and recommended: every tap response and ghost reveal is designed to be both visual and audible. For this first test, the visual response is the minimum that must work, and sound is added where time allows. Sound-off play must still work: a ghost find is noticeable from animation alone.
+
+### Later (not in this version, kept for the full game)
+Areas 2 and 3 and ghosts 5-12; match puzzles (open: how a pair is shown); the collection screen with tap-to-replay; between-area story scenes and ending; stretch goals (4th area, cause-and-effect puzzles, saving between visits, background music, new ghost designs).
 
 ## Architecture
 
-How the system works and the structural decisions that keep it coherent, consistent, and easy to change. Adapt these sections to your project and tech stack.
+**Status: Proposed. Needs Developer approval.** Plain HTML, CSS, and JavaScript with SVG shapes, no framework, no build step, hosted on GitHub Pages (as in the pitch).
 
 ### Overview
 
-The main parts of the system, what each is responsible for, and how they connect. Include a simple diagram.
+```
+index.html
+   |
+   v
+main.js  (starts game, wires input)
+   |-- state.js   (found ghosts; the one source of truth)
+   |-- scene.js   (draws an area from data, handles taps)
+   |-- puzzles/   (discover.js, order.js; later match.js)
+   |-- audio.js   (Web Audio: unlock on first tap, play named sounds)
+   |-- ui.js      (collection indicator, hint)
+   '-- areas/area1.js  (data: objects, ghosts, puzzles for the area)
+```
+
+- **Area data** describes the scenery objects, which are tappable, and the ghosts with their puzzle type and parameters.
+- **Puzzle modules** each own the rules of one puzzle type and report "solved" or "reset".
+- **Scene** draws whatever the area data says and routes taps to the right object and puzzle.
 
 ### Data and state
 
-What information the system keeps, where each piece lives, and how it moves and changes. Name the single source of truth for each important piece of state.
+- Area content (objects, ghosts, puzzle settings): lives in `areas/*.js`; never changes while playing.
+- Found ghosts: `state.js`; the single source of truth. The collection indicator reads from it and never keeps its own copy.
+- Puzzle progress (for example how many order taps are correct): lives inside that puzzle module and resets when the puzzle resets.
+- Nothing is saved between visits in this version (stretch goal).
 
 ### Interaction loop
 
-How User input or other events lead to changes in state and then to what the User sees, hears, or receives.
+Tap → scene finds the tapped object → object plays its tap response → if it belongs to a puzzle, that puzzle checks the tap → on solve, state marks the ghost found → ghost reveal plays → indicator updates from state.
 
 ### Visual and content rules
 
-The shared rules that establish the art style and keep the presentation consistent, such as branding, layout, color, type, motion, sound, and asset conventions.
+From the pitch (working branding, may change):
+- Palette: night navy `#141B3C`, indigo `#2A2F6B`, soft-white ghosts `#F5F7FF`. Warm yellow `#FFD86B` and peach `#FFB48A` are the only warm colors and mark tappable things.
+- Type: Fredoka for titles, Nunito for text (check font licenses and self-host or load from Google Fonts).
+- Art: simple geometric shapes only; no AI-generated or found art. Ghosts are the brightest element.
+- Sound: free sounds with usable licenses first (record the source and license for each), generated Web Audio sounds as the fallback.
+- Motion and sound are gentle; nothing sudden or scary.
 
 ### Structure rules
 
-The conventions that keep the system lean: how files and code are organized, where new features belong, and the general rules that handle cases by design instead of one-off fixes.
+- A new area is a new data file, not new code. A new ghost is a data entry.
+- A new puzzle type is a new module with the same small interface (handle a tap; report solved or reset).
+- Shared look (colors, sizes, glow, tap animation) is defined once in CSS variables and shared styles, not repeated per object.
+- Sounds are called by name from `audio.js`; nothing else touches the audio API.
+- Credit every external asset and sound in `research.md` or the breakdown when it is added.
 
 ### Decisions and changes
 
-Consequential structural decisions, the alternatives considered, and why you chose as you did, including later changes to the structure.
+- **Scope of first public version:** one full area before building more. Alternatives: three areas, or two. Chosen because the project started late and peer review is Nov 30; one polished area tests the art style and puzzle clarity, the main risks. (Developer decision.)
+- **Data-driven areas and puzzle modules** over hard-coded scenes: a trade-off of slightly more setup now for much cheaper areas 2-3. (Proposed.)
+- **Open puzzle mechanisms** (order display, hints) are left to playable tests so the spec does not claim untested behavior.
