@@ -36,6 +36,7 @@ html, body {
 
 #scene {
   display: block;
+  overflow: visible; /* scenery may bleed past the viewBox; objects stay inside it */
   width: 100%;
   height: 100%;
 }
