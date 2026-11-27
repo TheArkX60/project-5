@@ -126,6 +126,7 @@ From the pitch (working branding, may change):
 
 - A new area is a new data file, not new code. A new ghost is a data entry.
 - A new puzzle type is a new module with the same small interface (handle a tap; report solved or reset).
+- The scene is a 400x300 box scaled to fit the screen. Tappable objects stay inside it so they are never cropped; background scenery may bleed past it to fill any screen shape. Each tappable object has an invisible hit circle of at least 44 px on a phone.
 - Shared look (colors, sizes, glow, tap animation) is defined once in CSS variables and shared styles, not repeated per object.
 - Sounds are called by name from `audio.js`; nothing else touches the audio API.
 - Credit every external asset and sound in `research.md` or the breakdown when it is added.

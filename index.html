@@ -10,18 +10,11 @@
   <main id="game">
     <h1 class="title">Spirit Scouts</h1>
 
-    <!-- Placeholder Area 1 scene. scene.js will draw this from areas/area1.js in checkpoint 2. -->
+    <!-- scene.js fills this from areas/area1.js. The 400x300 box holds every tappable object;
+         scenery bleeds past it so any screen shape is filled. -->
     <svg id="scene" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid meet" role="img"
-         aria-label="A moonlit meadow at night">
-      <!-- Sky and ground extend far past the 400x300 box so any screen shape is filled. -->
-      <rect x="-1500" y="-1500" width="3400" height="1800" fill="var(--navy)"/>
-      <circle cx="320" cy="60" r="28" fill="var(--ghost)" opacity="0.9"/>
-      <circle cx="60" cy="50" r="1.8" fill="var(--ghost)"/>
-      <circle cx="150" cy="30" r="1.8" fill="var(--ghost)"/>
-      <circle cx="230" cy="80" r="1.8" fill="var(--ghost)"/>
-      <path d="M-1500 210 H0 Q100 170 200 205 T400 190 H1900 V1800 H-1500 Z" fill="var(--indigo)"/>
-      <path d="M-1500 250 H0 Q120 225 240 250 T400 240 H1900 V1800 H-1500 Z" fill="#1d2252"/>
-    </svg>
+         aria-label="A moonlit meadow at night"></svg>
   </main>
+  <script type="module" src="main.js"></script>
 </body>
 </html>

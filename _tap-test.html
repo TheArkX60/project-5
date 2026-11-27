@@ -1,0 +1,30 @@
+<!doctype html><meta charset="utf-8">
+<body><main id="game" style="width:900px;height:600px"><svg id="scene" viewBox="0 0 400 300" style="width:100%;height:100%"></svg></main><pre id="out"></pre>
+<script type="module">
+import { area1 } from './areas/area1.js';
+import { renderScene } from './scene.js';
+const svg = document.getElementById('scene');
+const tapped = [];
+const errors = [];
+window.addEventListener('error', e => errors.push(e.message));
+renderScene(svg, area1, id => tapped.push(id));
+const lines = [];
+const fire = el => el.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true }));
+for (const o of area1.objects) {
+  const g = svg.querySelector(`[data-id="${o.id}"]`);
+  const target = g.querySelector('.hit');
+  const before = tapped.length;
+  fire(target);
+  const animated = o.anim === 'ripple' ? g.querySelectorAll('.ripple-ring').length === 2
+                                       : g.querySelector('.art').classList.contains('playing');
+  // hit-target size in screen px: r*2 scaled by svg scale, phone width 390 -> scale 390/400
+  const px = (o.hit.r * 2 * 0.975).toFixed(0);
+  lines.push(`${o.id}: reported=${tapped.length === before + 1 && tapped.at(-1) === o.id} animated=${animated} hit=${px}px`);
+}
+// empty space: sky rect and ground hill
+const before = tapped.length;
+fire(svg.querySelector('rect')); fire(svg.querySelector('path'));
+lines.push(`empty space: reported=${tapped.length !== before} (expect false)`);
+lines.push(`errors: ${errors.length}`);
+document.getElementById('out').textContent = lines.join('\n');
+</script>
