@@ -65,7 +65,7 @@ Status key: **Approved** = Developer decided. **Open** = needs a playable test b
 ### 6. Hints — Approved outcome, mechanism Open
 - A stuck player can get help without reading and without penalty.
 - Check: for each unfound ghost, a new player who is stuck can get a nudge toward the right area or objects, and using it has no cost.
-- **Being tried first (Developer decision, Nov 27): idle glow.** After 15 seconds with no tap, the next step toward the first unfound ghost glows and swells (motion, not just color). For an order puzzle it points at the next step, so the hint reveals the sequence one object at a time. Any tap clears it and restarts the wait. It is free and silent. Idea behind it: a lost ghost unintentionally helping the player find it. A hint button is the fallback if playtesting shows the glow goes unnoticed. The 15 s delay is a first guess to tune by testing.
+- **Being tried first (Developer decision, Nov 27): idle glow.** After 15 seconds with no tap on a tappable object, the next step toward the first unfound ghost glows and swells (motion, not just color). For an order puzzle it points at the next step, so the hint reveals the sequence one object at a time. Only a tap on a tappable object clears it and restarts the wait (Developer decision: tapping the background shows the player is still stuck, so it must not dismiss the hint). It is free and silent. Idea behind it: a lost ghost unintentionally helping the player find it. A hint button is the fallback if playtesting shows the glow goes unnoticed. The 15 s delay is a first guess to tune by testing.
 - **All found:** when the 4th ghost is found, the indicator glows and white sparkles drift outward after the reveal. The scene stays playable.
 
 ### 7. Collection indicator — Approved
