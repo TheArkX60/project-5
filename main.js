@@ -1,6 +1,7 @@
 // Starts the game: loads Area 1, builds its puzzles, and connects taps -> puzzles -> state -> reveal + indicator.
 import { area1 } from './areas/area1.js';
-import { renderScene, revealGhost, setLit } from './scene.js';
+import { renderScene, revealGhost, setLit, celebrate } from './scene.js';
+import { startHints } from './hints.js';
 import { state } from './state.js';
 import { renderIndicator } from './ui.js';
 import { createDiscover } from './puzzles/discover.js';
@@ -29,4 +30,12 @@ renderScene(svg, area, objectId => {
     }
     if (puzzle.litIds) setLit(svg, ghost.puzzle.sequence, puzzle.litIds());
   }
+});
+
+// Nudge a stuck player toward the first unfound ghost.
+startHints(svg, puzzles, state);
+
+// All ghosts found: a small celebration, timed to follow the last ghost's reveal (1.6 s).
+state.onChange(() => {
+  if (state.count() === area.ghosts.length) setTimeout(() => celebrate(svg), 1300);
 });

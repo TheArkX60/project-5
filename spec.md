@@ -65,7 +65,8 @@ Status key: **Approved** = Developer decided. **Open** = needs a playable test b
 ### 6. Hints — Approved outcome, mechanism Open
 - A stuck player can get help without reading and without penalty.
 - Check: for each unfound ghost, a new player who is stuck can get a nudge toward the right area or objects, and using it has no cost.
-- **Open:** whether hints appear as a glow after idle time or via a button. Decide by testing.
+- **Being tried first (Developer decision, Nov 27): idle glow.** After 15 seconds with no tap, the next step toward the first unfound ghost glows and swells (motion, not just color). For an order puzzle it points at the next step, so the hint reveals the sequence one object at a time. Any tap clears it and restarts the wait. It is free and silent. Idea behind it: a lost ghost unintentionally helping the player find it. A hint button is the fallback if playtesting shows the glow goes unnoticed. The 15 s delay is a first guess to tune by testing.
+- **All found:** when the 4th ghost is found, the indicator glows and white sparkles drift outward after the reveal. The scene stays playable.
 
 ### 7. Collection indicator — Approved
 - A visible, non-text-heavy indicator shows how many of the area's ghosts are found (for example 2 of 4 ghost icons filled in).
@@ -95,7 +96,8 @@ main.js  (starts game, wires input)
    |-- scene.js   (draws an area from data, handles taps)
    |-- puzzles/   (discover.js, order.js; later match.js)
    |-- audio.js   (Web Audio: unlock on first tap, play named sounds)
-   |-- ui.js      (collection indicator, hint)
+   |-- ui.js      (collection indicator)
+   |-- hints.js   (idle nudge toward the next step of the first unfound ghost)
    |-- ghost.js   (the ghost's drawing, shared by scene and indicator)
    '-- areas/area1.js  (data: objects, ghosts, puzzles for the area)
 ```

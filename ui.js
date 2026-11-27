@@ -22,6 +22,7 @@ export function renderIndicator(container, ghosts, state) {
         icon.classList.add('pop');
       }
     }
+    container.classList.toggle('complete', n === ghosts.length);
     container.setAttribute('aria-label', `${n} of ${ghosts.length} ghosts found`);
   }
 

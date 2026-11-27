@@ -50,6 +50,26 @@ export function setLit(svg, objectIds, litIds) {
   }
 }
 
+// The "all found" moment: a gentle ring of white sparkles drifts outward from the middle of the scene.
+// The scene stays playable; the sparkles ignore taps and remove themselves when done.
+export function celebrate(svg) {
+  const layer = document.createElementNS(SVG_NS, 'g');
+  layer.setAttribute('transform', 'translate(200 110)');
+  layer.style.pointerEvents = 'none';
+  const count = 16;
+  let sparkles = '';
+  for (let i = 0; i < count; i++) {
+    const angle = (Math.PI * 2 * i) / count;
+    const dist = 90 + (i % 2) * 40;                      // alternate near and far for a fuller burst
+    sparkles += `<circle class="sparkle" r="${i % 3 === 0 ? 3.5 : 2.5}"
+      style="--dx:${(Math.cos(angle) * dist).toFixed(0)}px; --dy:${(Math.sin(angle) * dist).toFixed(0)}px;
+             animation-delay:${(i % 4) * 0.12}s"/>`;
+  }
+  layer.innerHTML = sparkles;
+  layer.lastElementChild.addEventListener('animationend', () => layer.remove());
+  svg.appendChild(layer);
+}
+
 // Plays a ghost's reveal: it fades in at its start point, travels and spins to its resting spot, then bobs.
 // The ghost stays where it ends up. Layers: position (attribute), reveal movement, idle bob.
 export function revealGhost(svg, ghost) {

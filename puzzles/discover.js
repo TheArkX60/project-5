@@ -7,5 +7,10 @@ export function createDiscover(ghost, state) {
       const isTarget = objectId === ghost.puzzle.target;
       return isTarget && !state.isFound(ghost.id) ? 'solved' : null;
     },
+
+    // The object a hint should point at.
+    nextId() {
+      return ghost.puzzle.target;
+    },
   };
 }

@@ -7,7 +7,8 @@
 //   'progress' a correct step, more to go
 //   'reset'    progress was lost
 //   null       nothing happened (already found, or no progress to lose)
-// Progress lives here and nowhere else; litIds() tells the scene which objects to show lit.
+// Progress lives here and nowhere else; litIds() tells the scene which objects to show lit,
+// and nextId() tells hints which object to point at.
 
 export function createOrder(ghost, state) {
   const sequence = ghost.puzzle.sequence;
@@ -25,6 +26,11 @@ export function createOrder(ghost, state) {
       if (step === 0) return null;          // nothing to lose
       step = objectId === sequence[0] ? 1 : 0;
       return 'reset';
+    },
+
+    // The object a hint should point at: the next step in the sequence.
+    nextId() {
+      return sequence[step];
     },
 
     // Objects currently lit: the correct steps so far, or the whole sequence once solved.

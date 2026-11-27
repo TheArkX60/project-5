@@ -78,6 +78,20 @@ html, body {
 .obj.lit .art { filter: brightness(1.4) drop-shadow(0 0 5px var(--warm-yellow)); }
 .obj.lit .halo { animation: none; opacity: 1; }
 
+/* Hint: after a stretch of no taps, the next step toward an unfound ghost glows and swells.
+   Motion (not just color) marks it, so it works without seeing the glow color. */
+.obj.hint .halo { animation: hint-glow 1.6s ease-in-out infinite; }
+.obj.hint .art  { animation: hint-swell 1.6s ease-in-out infinite; }
+@keyframes hint-glow {
+  0%, 100% { opacity: 0.5; transform: scale(1); }
+  50%      { opacity: 1;   transform: scale(1.6); }
+}
+@keyframes hint-swell {
+  0%, 100% { transform: scale(1); }
+  50%      { transform: scale(1.12); }
+}
+.halo { transform-box: fill-box; transform-origin: center; }
+
 /* Tap responses: four shared animations, picked per object by its `anim` name. */
 .art { transform-box: fill-box; }
 .anim-wiggle { transform-origin: 50% 100%; }
@@ -163,9 +177,24 @@ html, body {
   40%      { transform: scale(1.35); }
 }
 
+/* All found: the indicator glows softly, and sparkles drift outward (added by scene.js, removed when done). */
+.indicator.complete .ghost-icon { filter: drop-shadow(0 0 6px var(--ghost)); }
+.sparkle {
+  fill: var(--ghost);
+  opacity: 0;
+  animation: sparkle 2s ease-out both;
+}
+@keyframes sparkle {
+  0%   { opacity: 0; transform: translate(0, 0) scale(0.4); }
+  25%  { opacity: 1; }
+  100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(1); }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .ghost-move { animation-duration: 0.4s; }
   .ghost-bob, .ghost-icon.pop { animation: none; }
+  .obj.hint .art { animation: none; }            /* the glow still brightens; no swelling */
+  .sparkle { animation-duration: 0.8s; }
 }
 
 .title {
