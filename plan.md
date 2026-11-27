@@ -44,7 +44,7 @@ Each checkpoint is small enough to run and judge, and is tested against the `spe
 5. **Hints and all-found moment (Nov 29).** Try one hint mechanism first (idle glow or button; Open item). Small "all found" moment when 4 of 4 are found.
    - Test: a stuck player gets a nudge toward each unfound ghost at no cost [§6, §3].
 6. **Real-player test, first pass (Nov 29).** One person who has not seen the game plays on their own phone without help. Fix the blockers found.
-   - Test: the spec §3 check, can they find all 4 unaided.
+   - Test: the spec §3 check, can they find all 4 unaided. Use `playtest-sheet.md` to record it.
 7. **Sound, where time allows (Nov 29-30).** `audio.js`: unlock on first tap, named sounds, generated Web Audio fallback. Record the source and license of any external sound in `research.md`.
    - Test: first tap on a fresh load makes sound and nothing plays earlier; sound-off play still shows every ghost find [§1, §2, §8].
 8. **Peer-review build (Nov 30).** Final check on phone and desktop, public link verified, `commit-log.txt` exported, transcript saved, snapshot ZIP.
