@@ -43,6 +43,13 @@ export function renderScene(svg, area, onObjectTap) {
   });
 }
 
+// Shows the objects in litIds as lit (puzzle progress) and the rest of objectIds as normal.
+export function setLit(svg, objectIds, litIds) {
+  for (const id of objectIds) {
+    svg.querySelector(`[data-id="${id}"]`).classList.toggle('lit', litIds.includes(id));
+  }
+}
+
 // Plays a ghost's reveal: it fades in at its start point, travels and spins to its resting spot, then bobs.
 // The ghost stays where it ends up. Layers: position (attribute), reveal movement, idle bob.
 export function revealGhost(svg, ghost) {

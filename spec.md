@@ -59,7 +59,8 @@ Status key: **Approved** = Developer decided. **Open** = needs a playable test b
 ### 5. Order puzzles — Approved outcome, mechanism Open
 - The player taps a set of objects in the correct sequence to reveal a ghost.
 - Check: a player can learn the required order **without reading text**. Partial progress is visibly acknowledged (for example each correct tap responds), and a wrong tap restarts the sequence.
-- **Open:** how the order is shown (size or brightness, a light or sound pattern, or a clue from another object). Decide by testing.
+- **Reset rule (Developer decision, Nov 27):** once a puzzle has progress, any tap that is not its next step resets it to zero, including taps on other objects or scenery. With no progress, stray taps do nothing. If the resetting tap is the puzzle's first step, it starts the sequence again at step 1. Applies to every order puzzle.
+- **Open:** how the order is shown (size or brightness, a light or sound pattern, or a clue from another object). Decide by testing. **Being tried first:** size, smallest to largest (mushrooms 1-3, stars 1-4). Note: in Area 1 size also matches left-to-right position, so a playtest cannot tell which cue a player used.
 
 ### 6. Hints — Approved outcome, mechanism Open
 - A stuck player can get help without reading and without penalty.

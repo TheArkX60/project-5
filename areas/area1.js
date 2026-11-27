@@ -39,15 +39,15 @@ export const area1 = {
     <path d="M-1500 250 H0 Q120 225 240 250 T400 240 H1900 V1800 H-1500 Z" fill="var(--ground)"/>`,
 
   // Ghosts. start = where the reveal begins, move = how far it travels (it rests at start + move).
-  // puzzle.type picks the puzzle module. Ghosts 3 and 4 are placeholders until checkpoint 4 adds order puzzles.
+  // puzzle.type picks the puzzle module. Order puzzles go smallest to largest.
   ghosts: [
     { id: 'ghost1', start: { x: 28,  y: 160 }, move: { dx: 14, dy: -50 },
       puzzle: { type: 'discover', target: 'lantern' } },
     { id: 'ghost2', start: { x: 100, y: 160 }, move: { dx: 60, dy: -20 },   // starts hidden behind the big tree
       puzzle: { type: 'discover', target: 'bigTree' } },
-    { id: 'ghost3', start: { x: 272, y: 225 }, move: { dx: 0, dy: -50 },
+    { id: 'ghost3', start: { x: 272, y: 225 }, move: { dx: 0, dy: -55 },
       puzzle: { type: 'order', sequence: ['mushroom1', 'mushroom2', 'mushroom3'] } },
-    { id: 'ghost4', start: { x: 180, y: 120 }, move: { dx: 0, dy: -20 },
+    { id: 'ghost4', start: { x: 200, y: 110 }, move: { dx: 0, dy: -15 },
       puzzle: { type: 'order', sequence: ['star1', 'star2', 'star3', 'star4'] } },
   ],
 

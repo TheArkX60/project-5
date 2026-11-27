@@ -73,6 +73,11 @@ html, body {
   50%      { opacity: 0.55; }
 }
 
+/* Lit: an object that is a correct step in an order puzzle. Stays bright until the puzzle resets. */
+.art { transition: filter 0.5s; }
+.obj.lit .art { filter: brightness(1.4) drop-shadow(0 0 5px var(--warm-yellow)); }
+.obj.lit .halo { animation: none; opacity: 1; }
+
 /* Tap responses: four shared animations, picked per object by its `anim` name. */
 .art { transform-box: fill-box; }
 .anim-wiggle { transform-origin: 50% 100%; }

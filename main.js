@@ -1,12 +1,13 @@
 // Starts the game: loads Area 1, builds its puzzles, and connects taps -> puzzles -> state -> reveal + indicator.
 import { area1 } from './areas/area1.js';
-import { renderScene, revealGhost } from './scene.js';
+import { renderScene, revealGhost, setLit } from './scene.js';
 import { state } from './state.js';
 import { renderIndicator } from './ui.js';
 import { createDiscover } from './puzzles/discover.js';
+import { createOrder } from './puzzles/order.js';
 
-// Puzzle modules by type. Order puzzles are added in checkpoint 4; ghosts with no module yet are skipped.
-const puzzleModules = { discover: createDiscover };
+// Puzzle modules by type. A new puzzle type is a new module added here.
+const puzzleModules = { discover: createDiscover, order: createOrder };
 
 const svg = document.getElementById('scene');
 const area = area1;
@@ -18,11 +19,14 @@ const puzzles = area.ghosts
 renderIndicator(document.getElementById('indicator'), area.ghosts, state);
 
 // Tap -> each puzzle checks it -> a solved puzzle marks its ghost found (state) and plays the reveal.
+// Puzzles with steps (order) also say which objects to show lit.
 renderScene(svg, area, objectId => {
   for (const { ghost, puzzle } of puzzles) {
-    if (puzzle.handleTap(objectId) === 'solved') {
+    const result = puzzle.handleTap(objectId);
+    if (result === 'solved') {
       state.markFound(ghost.id);
       revealGhost(svg, ghost);
     }
+    if (puzzle.litIds) setLit(svg, ghost.puzzle.sequence, puzzle.litIds());
   }
 });
