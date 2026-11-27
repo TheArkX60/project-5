@@ -58,7 +58,7 @@ export const area1 = {
             <rect x="-5" y="-68" width="10" height="16" rx="3" fill="#fff3c4"/>
             <rect x="-11" y="-76" width="22" height="5" rx="2.5" fill="var(--indigo-light)"/>` },
 
-    { id: 'pond', x: 160, y: 245, anim: 'ripple', hit: { cy: 0, r: 36 },
+    { id: 'pond', x: 150, y: 270, anim: 'ripple', hit: { cy: 0, r: 26 },
       art: `<ellipse rx="38" ry="12" fill="var(--indigo-mid)"/><ellipse rx="30" ry="8" fill="var(--indigo-light)" opacity="0.55"/>` },
 
     { id: 'mushroom1', x: 222, y: 262, anim: 'bounce', hit: { cy: -8,  r: 24 }, art: mushroom(9) },
