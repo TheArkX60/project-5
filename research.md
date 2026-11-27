@@ -77,4 +77,5 @@ Unchanged from the pitch, in priority order: 1. fourth area; 2. one or two cause
 ## Sources and credits
 
 - Thomas Was Alone: referenced for inspiration only; no assets or code used. Sources: [Wikipedia](https://en.wikipedia.org/wiki/Thomas_Was_Alone), [PopMatters](https://popmatters.com/171594-thomas-2495756275.html), [Engadget](https://www.engadget.com/2013-05-01-thomas-was-alone-review.html).
+- Fredoka (titles): SIL Open Font License 1.1, Copyright 2016 The Fredoka Project Authors. Self-hosted as `fonts/fredoka-latin.woff2` (variable font, latin subset) from the Fontsource npm package `@fontsource-variable/fredoka@5.2.10`; license text in `fonts/FREDOKA-OFL.txt`. License verified from the package's LICENSE file; copyright holders are listed differently on Font Squirrel (Milena Brandao, 2011), so the Fontsource text is used. Nunito not added yet: Fredoka loaded without trouble, and body text falls back to a system sans stack until text is needed.
 - Sonic 3 & Knuckles and Sonic Mania: referenced for story structure only; no assets or code used.

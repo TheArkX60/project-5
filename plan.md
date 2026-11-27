@@ -16,7 +16,7 @@ When you begin this step, start a fresh chat so its transcript stays clean. For 
 
 ## Five-week map
 
-The pitch map assumed Areas 1-2 by Nov 16 and Area 3 by Nov 30. No code was written in Phases 2-3 (documents only), so the map is reset to what can ship. Status: **Draft, needs Developer approval.**
+The pitch map assumed Areas 1-2 by Nov 16 and Area 3 by Nov 30. No code was written in Phases 2-3 (documents only), so the map is reset to what can ship. Status: **Approved by Developer, Nov 27** (Nov 29 may have issues, so checkpoint 6-7 dates may slip; sound is already first on the cut line).
 
 | Phase | Dates | Plan now |
 |---|---|---|
