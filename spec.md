@@ -33,6 +33,7 @@ Status key: **Approved** = Developer decided. **Open** = needs a playable test b
 - The game opens from a public link with no account, install, or sign-in.
 - Check: opening the link on a phone and a desktop browser shows the Area 1 scene with no errors in the console.
 - Where sound is included, it starts only after the first tap (browsers block earlier audio). Check: first tap on a fresh load produces sound; nothing plays or errors before it. Sound is added where time allows in this version.
+- **Sound as built (Nov 30, on the `sound` branch until the Developer verifies it on a phone):** all sounds are generated with Web Audio (no files). A plain tap sounds by animation type (bell for pulse, boing for bounce, rustle for wiggle, drips for ripple). A correct order step plays a rising note (step 1, 2, 3...), so the order is also audible. A wrong step plays a soft falling pair. A ghost reveal plays a rising four-note sparkle; all ghosts found plays a warm chord. Hints are silent. If audio is unsupported or fails, the game plays on silently. On iPhone, Web Audio is muted by the ringer/silent switch.
 
 ### 2. Tap response — Approved
 - Tapping any scenery object gives visible feedback. Tapping empty space does nothing harmful.
