@@ -125,3 +125,25 @@ Logged. The player found all four ghosts, needed no hint, and liked the hint whe
 **Developer:** Peer review hasn't started yet. Do you think we can add in sound or should we just save stuff, commit and zip and then to add the rest.
 
 **Agent:** I recommended saving and zipping first, then sound. A snapshot takes a few minutes and secures a working, tested build; the game is complete without sound and sound-off play must work per the spec. Sound carries real risk: iPhone Safari blocks audio until a tap, and I cannot test audio in the headless browser, so a bad first attempt could break a working build and the Developer would be the only tester. I would generate sounds with Web Audio, so no license is involved, and do it after the snapshot. *(Then saved this transcript and exported the commit log.)*
+
+**Developer:** Start sound now, but how will we have a ready peer review version if the sound doesn't work out in time.
+
+**Agent:** *(Tagged the snapshot `peer-review-v1` at `b17cbfb`; created and pushed a `sound` branch. Wrote `audio.js`: every sound generated with Web Audio, the context created inside the first tap, every call wrapped so failure is silent. Wired it into `main.js`: one sound per tap, most important first (reveal, correct step, reset, plain tap). Relaxed the audio guard after reasoning that Safari can leave a new context suspended for a moment after the first tap. Tested with a recording stand-in for Web Audio: 14 checks passed after fixing a bug in my own test helper; a second run with no audio support at all still found all 4 ghosts with 0 errors. Documented the sound in `spec.md`, `research.md` and `plan.md`. Committed `859f10d` to the `sound` branch only.)*
+
+The ready version is protected: the Nov 30 snapshot is tagged `peer-review-v1` and `main` serves it; sound lives on the `sound` branch and nothing reaches the public link until the Developer approves a merge. If audio is missing or fails, the game plays silently. Sounds: a bell for the moon, stars and lantern; a boing for mushrooms; a rustle for trees; drips for the pond; a rising note for each correct order step; a soft falling pair for a wrong step; a four-note sparkle for each ghost; a warm chord when all are found; hints stay silent. Tested with a stand-in, so how it actually sounds, the volume and the real Safari behavior are untested. To hear it on the phone before going public, I pointed the Developer at the local server on the PC's Wi-Fi address.
+
+**Developer:** It works on my computer, but it's not loading on my phone.
+
+**Agent:** *(Ran read-only checks: the server was listening and reachable from the PC itself; the Wi-Fi network was set to the Public profile; two inbound Block rules existed for `python.exe`.)*
+
+The server works, but Windows Firewall blocks the phone: two inbound Block rules for `python.exe` override any allow rule, and the network is on the strict Public profile. I offered three options: (A) open one port temporarily with commands run in an admin PowerShell, plus the undo commands; (B) point GitHub Pages at the `sound` branch, which I did not recommend; (C) skip the phone preview, merge, and test on the live link, with a quick rollback to the tag. I changed nothing on the PC.
+
+**Developer:** I would rather not mess with the firewall and stuff. It works on my computer.
+
+**Agent:** That's fine, nothing in the firewall changes. I recommended option C: merge `sound` into `main` with a plain merge commit so it can be reverted in one step, push, and test on the live link with the phone. The audio code cannot break gameplay, and the worst realistic case is a Safari quirk, in which case `main` rolls back to `peer-review-v1` within a couple of minutes. The ZIP of the tag remains the sound-free version. Alternative D was to hold sound until after peer review. I asked what the Developer heard on the computer and whether to go for C.
+
+**Developer:** Go for C
+
+**Agent:** *(Merged `sound` into `main` as `96641cf` with `--no-ff`; pushed; confirmed the live site serves `audio.js` and the new `main.js`; updated this transcript; re-exported `commit-log.txt`.)*
+
+Sound is live at https://thearkx60.github.io/project-5/. Next: test it on the phone on the live link, and if anything is wrong, say so and `main` rolls back to `peer-review-v1`.
