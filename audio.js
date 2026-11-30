@@ -2,7 +2,7 @@
 // Nothing else in the game touches the audio API; callers use play(name, arg).
 //
 // Browsers (especially iPhone Safari) block audio until the player taps. The audio context is therefore
-// created inside the first tap and nothing plays before it. If audio is missing or fails for any reason,
+// created inside the first tap (with a silent unlock sound) and nothing plays before it. If audio is missing or fails for any reason,
 // every call quietly does nothing, so sound can never break the game.
 
 // C major pentatonic (C5 D5 E5 G5 A5 C6): always sounds pleasant together.
@@ -30,10 +30,19 @@ function unlock() {
       master.gain.value = MASTER_VOLUME;
       master.connect(ctx.destination);
     }
-    if (ctx.state === 'suspended') ctx.resume();
+    if (ctx.state !== 'running') ctx.resume();
+    playSilence(); // iPhone Safari only counts audio started inside the tap as "unlocked"
   } catch (err) {
     ctx = null; // audio unavailable; stay silent
   }
+}
+
+// A one-sample silent sound. Starting it inside the first tap unlocks audio on iPhone.
+function playSilence() {
+  const src = ctx.createBufferSource();
+  src.buffer = ctx.createBuffer(1, 1, 22050);
+  src.connect(ctx.destination);
+  src.start(0);
 }
 
 // One tone with a quick attack and a smooth fade, so it never clicks. Optional pitch glide to endFreq.
@@ -110,13 +119,17 @@ const SOUNDS = {
 };
 
 // Plays a named sound if audio has been unlocked. Never throws.
-// Safari can leave a fresh context "suspended" for a moment after the first tap. Sounds scheduled
-// meanwhile start as soon as it resumes, so the very first tap is not silent.
+// iPhone Safari leaves a fresh context "suspended" after the first tap and drops sounds scheduled
+// meanwhile. So if the context is not running yet, wait for resume() to finish, then schedule the sound
+// (a few milliseconds late, but not lost).
 export function play(name, arg) {
   if (!ctx || ctx.state === 'closed') return;
   try {
-    if (ctx.state === 'suspended') ctx.resume();
-    SOUNDS[name](arg);
+    if (ctx.state === 'running') {
+      SOUNDS[name](arg);
+    } else {
+      ctx.resume().then(() => SOUNDS[name](arg)).catch(() => {});
+    }
   } catch (err) {
     // A sound failing must never affect play.
   }
