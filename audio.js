@@ -118,17 +118,29 @@ const SOUNDS = {
   },
 };
 
+// ---- Debug info for the ?debug readout (debug.js). Temporary while the iPhone first-tap issue is diagnosed. ----
+const AUDIO_BUILD = 'audio-build-2';          // changes when this file changes, so the readout shows which copy loaded
+const playLog = [];                            // what play() did on recent calls
+function note(text) { playLog.push(text); if (playLog.length > 6) playLog.shift(); }
+export function getDebugInfo() {
+  return { build: AUDIO_BUILD, state: ctx ? ctx.state : 'no context yet', playLog };
+}
+
 // Plays a named sound if audio has been unlocked. Never throws.
 // iPhone Safari leaves a fresh context "suspended" after the first tap and drops sounds scheduled
 // meanwhile. So if the context is not running yet, wait for resume() to finish, then schedule the sound
 // (a few milliseconds late, but not lost).
 export function play(name, arg) {
-  if (!ctx || ctx.state === 'closed') return;
+  if (!ctx || ctx.state === 'closed') { note(`${name}: no context (${ctx ? ctx.state : 'none'})`); return; }
   try {
     if (ctx.state === 'running') {
+      note(`${name}: running, played now`);
       SOUNDS[name](arg);
     } else {
-      ctx.resume().then(() => SOUNDS[name](arg)).catch(() => {});
+      note(`${name}: ${ctx.state}, waiting for resume`);
+      ctx.resume()
+        .then(() => { note(`${name}: resumed -> ${ctx.state}, scheduled`); SOUNDS[name](arg); })
+        .catch(err => note(`${name}: resume FAILED ${err && err.name}`));
     }
   } catch (err) {
     // A sound failing must never affect play.
