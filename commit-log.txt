@@ -1,3 +1,48 @@
+commit 489c39da1faef7dc4e4b809cfff22ac56ca4c260
+Date:   2026-11-30 14:24:02 -0600
+Author: Noah Rutledge
+
+Remove temporary debug readout; document the iPhone audio unlock rule
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+----
+
+commit a4973dbda6cf2e4475698771ef092fb0d4ba86e1
+Date:   2026-11-30 14:20:10 -0600
+Author: Noah Rutledge
+
+Unlock audio on finger-lift for iPhone Safari; queue sounds until running
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+----
+
+commit 93761abf6609a10b15a6747f360a79b044e03953
+Date:   2026-11-30 14:15:27 -0600
+Author: Noah Rutledge
+
+Add temporary ?debug audio readout to diagnose iPhone first-tap silence
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+----
+
+commit b13242da8f2ab0faca794280854a734762505108
+Date:   2026-11-30 14:08:44 -0600
+Author: Noah Rutledge
+
+Fix silent first tap on iPhone: silent unlock sound, schedule after resume
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+----
+
+commit 058ba89aa838cf746bae94f87ae1e5139e12c4ba
+Date:   2026-11-30 13:58:12 -0600
+Author: Noah Rutledge
+
+Update commit log export after sound merge
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+----
+
 commit b31b8469b72e49f5e5ada1547faf24c410d221ac
 Date:   2026-11-30 13:58:12 -0600
 Author: Noah Rutledge
