@@ -179,3 +179,11 @@ That confirmed the cause: iPhone Safari ignored unlock at finger-down, which was
 **Agent:** *(Removed `debug.js`, its hooks and the debug code in `audio.js` and `main.js`; re-ran the iPhone-model test on the cleaned code: first tap plays after the finger lifts, later taps play at once, no debug panel even with `?debug`, 0 errors; updated `spec.md` and `plan.md`; refreshed this transcript and the commit log.)*
 
 Checkpoint 7 is done and verified on the Developer's phone. The debug readout is removed.
+
+**Developer:** It works now
+
+**Agent:** Checkpoints 1-7 are done and verified on the Developer's phone; the final snapshot is at `2e5d82f`. I listed the Developer's remaining steps for the peer-review build (a final check on phone and desktop, then Code → Download ZIP from `main`) and the Phase 5 order after peer review: fix reviewer-found blockers first, then the polish list (pond, lantern and left tree, mushrooms), a second unaided playtest with `playtest-sheet.md`, the first simplification review, then final verification, the breakdown and the debrief, with Areas 2 and 3 only if time allows. I suggested starting a fresh chat for the next step.
+
+**Developer:** So, do we save the transcript and commit and push, and the next chat is finishing things up and what the peer review said?
+
+**Agent:** *(Added these last messages to this transcript, re-exported `commit-log.txt`, committed and pushed.)* The transcript, code and docs were already committed and pushed; only these last messages were missing. After this push the snapshot is complete, and the next chat is for the peer-review feedback and finishing up.
