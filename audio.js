@@ -2,8 +2,8 @@
 // Nothing else in the game touches the audio API; callers use play(name, arg).
 //
 // Browsers (especially iPhone Safari) block audio until the player taps. The audio context is therefore
-// created inside the first tap (with a silent unlock sound) and nothing plays before it. If audio is missing or fails for any reason,
-// every call quietly does nothing, so sound can never break the game.
+// created inside the first tap (with a silent unlock sound) and nothing plays before it. If audio is
+// missing or fails for any reason, every call quietly does nothing, so sound can never break the game.
 
 // C major pentatonic (C5 D5 E5 G5 A5 C6): always sounds pleasant together.
 const NOTE = { C5: 523.25, D5: 587.33, E5: 659.25, G5: 783.99, A5: 880, C6: 1046.5 };
@@ -14,10 +14,16 @@ const MASTER_VOLUME = 0.5;
 let ctx = null;
 let master = null;
 
-// Call once at startup. The first tap anywhere creates and resumes the context (capture phase, so it
-// happens before any tap handler asks for a sound).
+// iPhone Safari refuses to unlock audio when the finger touches down; it only accepts the finger
+// lifting (touchend / click). So we try to unlock on every part of a tap, and stop trying once running.
+// Sounds asked for while still locked wait in a short queue and play the moment audio is running.
+const UNLOCK_EVENTS = ['pointerdown', 'pointerup', 'touchend', 'click'];
+const QUEUE_MAX_AGE_MS = 1500;   // a queued sound older than this is dropped, not played late
+let pending = [];                // sounds waiting for the context to run: { name, arg, time }
+
+// Call once at startup (capture phase, so it happens before any tap handler asks for a sound).
 export function initAudio() {
-  document.addEventListener('pointerdown', unlock, true);
+  for (const type of UNLOCK_EVENTS) document.addEventListener(type, unlock, true);
 }
 
 function unlock() {
@@ -29,11 +35,26 @@ function unlock() {
       master = ctx.createGain();
       master.gain.value = MASTER_VOLUME;
       master.connect(ctx.destination);
+      ctx.addEventListener('statechange', flushPending);
     }
-    if (ctx.state !== 'running') ctx.resume();
-    playSilence(); // iPhone Safari only counts audio started inside the tap as "unlocked"
+    if (ctx.state !== 'running') {
+      ctx.resume().then(flushPending).catch(() => {});
+      playSilence(); // a silent sound inside the gesture also counts as an unlock on iPhone
+    }
   } catch (err) {
     ctx = null; // audio unavailable; stay silent
+  }
+}
+
+// Plays the queued sounds, if the context is now running and they are still fresh.
+function flushPending() {
+  if (!ctx || ctx.state !== 'running') return;
+  const now = performance.now();
+  const queued = pending;
+  pending = [];
+  for (const p of queued) {
+    if (now - p.time > QUEUE_MAX_AGE_MS) continue;
+    try { note(`${p.name}: unlocked, played from queue`); SOUNDS[p.name](p.arg); } catch (err) { /* never break play */ }
   }
 }
 
@@ -119,7 +140,7 @@ const SOUNDS = {
 };
 
 // ---- Debug info for the ?debug readout (debug.js). Temporary while the iPhone first-tap issue is diagnosed. ----
-const AUDIO_BUILD = 'audio-build-2';          // changes when this file changes, so the readout shows which copy loaded
+const AUDIO_BUILD = 'audio-build-3';          // changes when this file changes, so the readout shows which copy loaded
 const playLog = [];                            // what play() did on recent calls
 function note(text) { playLog.push(text); if (playLog.length > 6) playLog.shift(); }
 export function getDebugInfo() {
@@ -127,9 +148,8 @@ export function getDebugInfo() {
 }
 
 // Plays a named sound if audio has been unlocked. Never throws.
-// iPhone Safari leaves a fresh context "suspended" after the first tap and drops sounds scheduled
-// meanwhile. So if the context is not running yet, wait for resume() to finish, then schedule the sound
-// (a few milliseconds late, but not lost).
+// iPhone Safari keeps a fresh context "suspended" until the finger lifts and drops sounds scheduled
+// meanwhile. So while it is not running, the sound waits in a queue and plays as soon as it is.
 export function play(name, arg) {
   if (!ctx || ctx.state === 'closed') { note(`${name}: no context (${ctx ? ctx.state : 'none'})`); return; }
   try {
@@ -137,10 +157,9 @@ export function play(name, arg) {
       note(`${name}: running, played now`);
       SOUNDS[name](arg);
     } else {
-      note(`${name}: ${ctx.state}, waiting for resume`);
-      ctx.resume()
-        .then(() => { note(`${name}: resumed -> ${ctx.state}, scheduled`); SOUNDS[name](arg); })
-        .catch(err => note(`${name}: resume FAILED ${err && err.name}`));
+      note(`${name}: ${ctx.state}, queued until unlocked`);
+      pending.push({ name, arg, time: performance.now() });
+      if (pending.length > 4) pending.shift();
     }
   } catch (err) {
     // A sound failing must never affect play.
