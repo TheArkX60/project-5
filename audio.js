@@ -54,7 +54,7 @@ function flushPending() {
   pending = [];
   for (const p of queued) {
     if (now - p.time > QUEUE_MAX_AGE_MS) continue;
-    try { note(`${p.name}: unlocked, played from queue`); SOUNDS[p.name](p.arg); } catch (err) { /* never break play */ }
+    try { SOUNDS[p.name](p.arg); } catch (err) { /* never break play */ }
   }
 }
 
@@ -139,25 +139,15 @@ const SOUNDS = {
   },
 };
 
-// ---- Debug info for the ?debug readout (debug.js). Temporary while the iPhone first-tap issue is diagnosed. ----
-const AUDIO_BUILD = 'audio-build-3';          // changes when this file changes, so the readout shows which copy loaded
-const playLog = [];                            // what play() did on recent calls
-function note(text) { playLog.push(text); if (playLog.length > 6) playLog.shift(); }
-export function getDebugInfo() {
-  return { build: AUDIO_BUILD, state: ctx ? ctx.state : 'no context yet', playLog };
-}
-
 // Plays a named sound if audio has been unlocked. Never throws.
 // iPhone Safari keeps a fresh context "suspended" until the finger lifts and drops sounds scheduled
 // meanwhile. So while it is not running, the sound waits in a queue and plays as soon as it is.
 export function play(name, arg) {
-  if (!ctx || ctx.state === 'closed') { note(`${name}: no context (${ctx ? ctx.state : 'none'})`); return; }
+  if (!ctx || ctx.state === 'closed') return;
   try {
     if (ctx.state === 'running') {
-      note(`${name}: running, played now`);
       SOUNDS[name](arg);
     } else {
-      note(`${name}: ${ctx.state}, queued until unlocked`);
       pending.push({ name, arg, time: performance.now() });
       if (pending.length > 4) pending.shift();
     }

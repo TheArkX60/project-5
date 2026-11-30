@@ -21,10 +21,6 @@ const puzzles = area.ghosts
 renderIndicator(document.getElementById('indicator'), area.ghosts, state);
 
 initAudio(); // the first tap anywhere unlocks sound; nothing plays before it
-
-// TEMPORARY: open the link with ?debug to see the audio diagnostic readout (see debug.js).
-if (location.search.includes('debug')) import('./debug.js');
-
 // Tap -> each puzzle checks it -> a solved puzzle marks its ghost found (state) and plays the reveal.
 // Puzzles with steps (order) also say which objects to show lit.
 // One sound per tap, most important first: reveal, then a correct step, then a reset, then the plain tap sound.

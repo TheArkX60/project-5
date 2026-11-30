@@ -147,3 +147,35 @@ The server works, but Windows Firewall blocks the phone: two inbound Block rules
 **Agent:** *(Merged `sound` into `main` as `96641cf` with `--no-ff`; pushed; confirmed the live site serves `audio.js` and the new `main.js`; updated this transcript; re-exported `commit-log.txt`.)*
 
 Sound is live at https://thearkx60.github.io/project-5/. Next: test it on the phone on the live link, and if anything is wrong, say so and `main` rolls back to `peer-review-v1`.
+
+**Developer:** It worls, but on whatever the first tap is, nothimg is played. If you hit the tree or lantern, the ghost and animations and stuff will play, but the sound won't. You have to hit it again to hear the sound. After that everything is working as it should,
+
+**Agent:** *(Diagnosed the iPhone first-tap silence as Safari suspending the audio context and dropping early sounds. Changed `audio.js` to play a silent unlock sound in the first tap and to schedule sounds only after `resume()` finished. Tested with an iPhone-like test double: the previous code reproduced the bug, the new code passed. Committed `b13242d` and pushed.)*
+
+The fix is live. I explained the cause (Safari starts the audio system suspended and discards sounds scheduled before it wakes) and the two parts of the fix, and asked the Developer to re-test with a ghost find as the first tap.
+
+**Developer:** same problem. No clear change.
+
+**Agent:** I stopped, because this was the second failed attempt on the real phone (the first version and the unlock fix). I listed both attempts and two explanations: the phone may still be running a cached copy, or I unlock audio at finger-down and iPhone Safari may only accept finger-lift. I recommended adding a temporary on-screen readout of the audio state, shown only with `?debug` on the link, instead of guessing again; the alternative was to ship with a silent first tap, which is harmless to play and a small flaw.
+
+**Developer:** add the readout
+
+**Agent:** *(Added `debug.js`, a `getDebugInfo()` in `audio.js` and one line in `main.js`, all shown only when the link ends in `?debug`; tested it hidden by default and visible with `?debug`; committed `93761ab`, pushed, confirmed live.)*
+
+I gave instructions: open the link with `?debug` in a private tab, tap once, tap again, and read the box, with what each result would mean.
+
+**Developer:** It says suspended
+
+**Agent:** I asked for the readings at each step, because "suspended" means different things before and after the first tap, and listed the three fixes the possible answers would lead to.
+
+**Developer:** before, audio now: no context yet. first tap, each line says susended/suspended. second tap says running.
+
+**Agent:** *(Changed `audio.js` to try to unlock on pointerdown, pointerup, touchend and click, to queue sounds requested while locked (dropped if older than 1.5 s) and to play them when the context runs. Tested with a double modeling the observed behavior (resume works only during a finger-lift event); the previous code failed it, the new code passed, including the stale-queue case. Logged the evidence and reasoning in `plan.md`. Committed `a4973db`, pushed, confirmed live as `audio-build-3`.)*
+
+That confirmed the cause: iPhone Safari ignored unlock at finger-down, which was the only place I tried it. I asked the Developer to re-test in a private tab with a ghost find as the first tap, noting that the double is a simplified model and the phone is the real check.
+
+**Developer:** It works
+
+**Agent:** *(Removed `debug.js`, its hooks and the debug code in `audio.js` and `main.js`; re-ran the iPhone-model test on the cleaned code: first tap plays after the finger lifts, later taps play at once, no debug panel even with `?debug`, 0 errors; updated `spec.md` and `plan.md`; refreshed this transcript and the commit log.)*
+
+Checkpoint 7 is done and verified on the Developer's phone. The debug readout is removed.
