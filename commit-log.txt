@@ -1,3 +1,183 @@
+commit 8c94553a0dafc7e6fb45b5849710e178188aaf94
+Date:   2026-11-30 13:42:00 -0600
+Author: Noah Rutledge
+
+Save Phase 4 build transcript (checkpoints 1-6)
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+----
+
+commit 51a59ab2c0aafc462c65979c81c4166365d13517
+Date:   2026-11-30 13:37:27 -0600
+Author: Noah Rutledge
+
+Log informal first playtest (checkpoint 6)
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+----
+
+commit 7a15fbcff75542e95ad9bba1833768de99f010f3
+Date:   2026-11-27 17:40:50 -0600
+Author: Noah Rutledge
+
+Add playtest observation sheet for checkpoint 6
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+----
+
+commit 2ecd811b94fb7711551dfd02afa7048b21c5133a
+Date:   2026-11-27 17:34:16 -0600
+Author: Noah Rutledge
+
+Hints: only taps on tappable objects clear the hint
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+----
+
+commit cf7741ba8a75df0309add96616728f6701e49742
+Date:   2026-11-27 17:24:20 -0600
+Author: Noah Rutledge
+
+Checkpoint 5: idle hint nudge and all-found celebration
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+----
+
+commit cb6d76f99582177ded146074a077206cfcc48a9d
+Date:   2026-11-27 17:21:01 -0600
+Author: Noah Rutledge
+
+Log checkpoint 4 phone test
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+----
+
+commit eecf63ca62dca73fd1636e8f13bf519d0cca71e6
+Date:   2026-11-27 17:14:14 -0600
+Author: Noah Rutledge
+
+Checkpoint 4: order puzzles for ghosts 3 and 4 with gentle reset
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+----
+
+commit e71f347fe800edc33182992b4a0e43c5d7a0d802
+Date:   2026-11-27 17:10:07 -0600
+Author: Noah Rutledge
+
+Log checkpoint 3 phone test
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+----
+
+commit 754805ed9df509ae379c1501ac22ec021d711ce8
+Date:   2026-11-27 17:06:07 -0600
+Author: Noah Rutledge
+
+Checkpoint 3: state, discover puzzles, ghost reveal, collection indicator
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+----
+
+commit 59a29747224a16818076970f300f72f98330eafe
+Date:   2026-11-27 14:41:19 -0600
+Author: Noah Rutledge
+
+Remove scratch tap test; record polish-later list
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+----
+
+commit 608f29e30d160bba9aa69d9b091967bd5309343a
+Date:   2026-11-27 14:35:54 -0600
+Author: Noah Rutledge
+
+Move pond onto open ground so it stops blending into the hill
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+----
+
+commit 1807b719ccc40780ed61a30fbc4a03b72b70a497
+Date:   2026-11-27 14:32:10 -0600
+Author: Noah Rutledge
+
+Checkpoint 2: data-driven Area 1 scene with tappable objects and tap animations
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+----
+
+commit fda4112ccbf2c4771819376273ba848f50b96322
+Date:   2026-11-27 14:24:43 -0600
+Author: Noah Rutledge
+
+Revert toolbar-tint change; record checkpoint 1 result
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+----
+
+commit f04c6a92e474467b7d8c6a4e86257e814f683f5a
+Date:   2026-11-27 14:22:23 -0600
+Author: Noah Rutledge
+
+Match page background to ground color; log checkpoint 1 test
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+----
+
+commit 3e487ce6db1343574d9045fd41628487ad1d670c
+Date:   2026-11-27 14:20:06 -0600
+Author: Noah Rutledge
+
+Let scenery bleed past the viewBox so tall screens have no seam
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+----
+
+commit 09d01e52dc3455325590d9e2670d92aa76ab6592
+Date:   2026-11-27 14:15:27 -0600
+Author: Noah Rutledge
+
+Checkpoint 1: placeholder scene, palette variables, self-hosted Fredoka
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+----
+
+commit 3345bcb2d5181bb9a1e23a6c75a2fdcd538887b7
+Date:   2026-11-27 14:09:34 -0600
+Author: Noah Rutledge
+
+Save plan drafting transcript
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+----
+
+commit e682497cf3b5c7c29823b77dd234d2cb3bfccf46
+Date:   2026-11-27 14:08:38 -0600
+Author: Noah Rutledge
+
+Draft plan.md: reset map, Area 1 checkpoints, cut line
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+----
+
+commit 7d0f0be37f17f27bc2ac0836d09dca4663994af4
+Date:   2026-11-27 14:02:33 -0600
+Author: Noah Rutledge
+
+Specify first playable version (Area 1) and save spec transcript
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+----
+
+commit 5f4d27ce58073b9dd8f9660c1fdbe65b8aa09c2a
+Date:   2026-11-09 18:52:44 -0600
+Author: Noah Rutledge
+
+Update commit log export for Week 2 snapshot
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+----
+
 commit 762bae8b07db6de842ebaecd110aca67cff56f9a
 Date:   2026-11-09 18:52:01 -0600
 Author: Noah Rutledge
@@ -5,8 +185,8 @@ Author: Noah Rutledge
 Save Phase 2 research transcript
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
-
 ----
+
 commit a7f56caabe56283ea2b9f769893c948d52f8a5c3
 Date:   2026-11-09 18:51:14 -0600
 Author: Noah Rutledge
@@ -14,8 +194,8 @@ Author: Noah Rutledge
 Record story, scope, and puzzle plan in research.md
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
-
 ----
+
 commit 7a0c8a45d4b465c1ff1b6c8c3b72a4fc3f7d8914
 Date:   2026-11-01 16:51:44 -0600
 Author: Noah Rutledge
@@ -23,8 +203,8 @@ Author: Noah Rutledge
 Update commit log export
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
-
 ----
+
 commit 9779870af46dc60e18fc7644bc1d5341a35c7d7c
 Date:   2026-11-01 16:50:41 -0600
 Author: Noah Rutledge
@@ -32,8 +212,8 @@ Author: Noah Rutledge
 Add commit log export for Week 1 snapshot
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
-
 ----
+
 commit 22da00060dcfeceed769f8b6c63a0d8c7467b808
 Date:   2026-11-01 16:50:37 -0600
 Author: Noah Rutledge
@@ -41,8 +221,8 @@ Author: Noah Rutledge
 Save Phase 1 ideation and pitch transcript
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
-
 ----
+
 commit c045cb690e0e4d73c00ad2e70bc1dabc0699dcde
 Date:   2026-11-01 16:48:00 -0600
 Author: Noah Rutledge
@@ -50,8 +230,8 @@ Author: Noah Rutledge
 Draft pitch: Spirit Scouts ideation, choice, branding, and pitch
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
-
 ----
+
 commit 90d226e9b3ef95ed9902cff91cb997ed1f844f60
 Date:   2026-11-01 14:18:14 -0600
 Author: Noah Rutledge
@@ -59,5 +239,5 @@ Author: Noah Rutledge
 Initial commit
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
-
 ----
+
