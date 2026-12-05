@@ -11,9 +11,11 @@ import { renderIndicator } from './ui.js';
 import { createDiscover } from './puzzles/discover.js';
 import { createOrder } from './puzzles/order.js';
 import { createMatch } from './puzzles/match.js';
+import { createChain } from './puzzles/chain.js';
 
 // Puzzle modules by type. A new puzzle type is a new module added here.
 const puzzleModules = { discover: createDiscover, order: createOrder, match: createMatch };
+puzzleModules.chain = (ghost, st) => createChain(ghost, st, puzzleModules); // chains build their parts from the modules above
 
 // Play order. A new area is a new data file added here.
 const areas = [area1, area2, area3];
@@ -47,6 +49,8 @@ function startArea(index) {
     const offer = (name, arg) => { if (rank[name] > rank[sound[0]]) sound = [name, arg]; };
 
     for (const { ghost, puzzle } of puzzles) {
+      // A puzzle with `requires` stays locked until that ghost is found, so early taps cannot start it.
+      if (ghost.puzzle.requires && !state.isFound(ghost.puzzle.requires)) continue;
       const result = puzzle.handleTap(objectId);
       if (result === 'solved') {
         state.markFound(ghost.id);

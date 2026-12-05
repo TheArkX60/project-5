@@ -3,12 +3,15 @@
 // around the object's own origin (0,0). Keep the next-area arrow spot (about x 370, y 112) free.
 // Everything is round and soft; nothing is sharp or dark. Sets come and go as in Area 2 (appearsAfter / goesAfter).
 // Ghost 9: discover, hidden behind one of five look-alike boulders.
-// Ghost 10: match 3 pairs of cute critters (snails, beetles, glow-worms); a glow-mushroom and a dozing blob are
-// single decoys. The critter set arrives when the boulders leave.
+// Ghost 10: match 2 pairs of cute critters (snails, beetles); the glow-worms, a glow-mushroom and a dozing blob
+// are decoys. The critter set arrives when the boulders leave.
 // Ghost 11: order 5 wall crystals from smallest to largest (scattered, so size is the only cue); a round pearl
 // is the decoy and differs in shape, not only color. The crystals are on the wall from the start, dim and
 // untappable (wakesAfter), and light up gently when ghost 10 is found, so nothing pops in. The critters settle
-// down, dimmed and untappable (calmAfter), instead of vanishing. Ghost 12 comes in a later checkpoint.
+// down, dimmed and untappable (calmAfter), instead of vanishing. The glow-worms are not part of ghost 10's
+// puzzle (decoys until then) and stay awake for the finale.
+// Ghost 12 (finale, chain): tap the three ceiling drips smallest to largest, then match the two glow-worms.
+// Locked until ghost 11 is found (requires), so nothing has to appear or disappear.
 
 // A smooth boulder standing with its base at (0,0); some have a tuft of glowing moss on top.
 function boulder(r, moss) {
@@ -17,10 +20,10 @@ function boulder(r, moss) {
           ${moss ? `<ellipse cx="${r * 0.3}" cy="${-r * 1.4}" rx="${r * 0.45}" ry="${r * 0.2}" fill="var(--ghost)" opacity="0.55"/>` : ''}`;
 }
 
-// A hanging drip: a soft rounded stalactite with a glowing tip. Its top edge is at (0,-30).
-function drip() {
-  return `<rect x="-9" y="-30" width="18" height="38" rx="9" fill="var(--indigo-mid)"/>
-          <circle cy="9" r="5" fill="var(--warm-yellow)"/>`;
+// A hanging drip: a soft rounded stalactite with a glowing tip, scaled by s. Its top edge is at (0,-30*s).
+function drip(s) {
+  return `<rect x="${-9 * s}" y="${-30 * s}" width="${18 * s}" height="${38 * s}" rx="${9 * s}" fill="var(--indigo-mid)"/>
+          <circle cy="${9 * s}" r="${5 * s}" fill="var(--warm-yellow)"/>`;
 }
 
 // Cave critters for ghost 10. Both members of a pair use the same function. Each kind has its own silhouette
@@ -108,16 +111,23 @@ export const area3 = {
       puzzle: { type: 'discover', target: 'boulder4' } },
     // Ghost 10 drifts up from the middle of the floor and rests on the wall, above the sleepy blob.
     { id: 'ghost10', start: { x: 190, y: 250 }, move: { dx: 0, dy: -90 },
-      puzzle: { type: 'match', pairs: [['snailA', 'snailB'], ['beetleA', 'beetleB'], ['wormA', 'wormB']] } },
+      puzzle: { type: 'match', pairs: [['snailA', 'snailB'], ['beetleA', 'beetleB']] } },
     // Ghost 11 floats out from the biggest crystal and settles on the floor between the sleeping critters.
     { id: 'ghost11', start: { x: 300, y: 112 }, move: { dx: -95, dy: 93 },
       puzzle: { type: 'order', sequence: ['gem1', 'gem2', 'gem3', 'gem4', 'gem5'] } },
+    // Ghost 12 (finale) drifts up from the first glow-worm and rests at the left of the floor.
+    { id: 'ghost12', start: { x: 190, y: 284 }, move: { dx: -80, dy: -90 },
+      puzzle: { type: 'chain', requires: 'ghost11', parts: [
+        { type: 'order', sequence: ['drip2', 'drip3', 'drip1'] },     // small, medium, large
+        { type: 'match', pairs: [['wormA', 'wormB']] },
+      ] } },
   ],
 
   objects: [
-    // Hanging drips (decoys that stay all area).
-    { id: 'drip1', x: 205, y: 50, anim: 'pulse', hit: { cy: 0, r: 24 }, art: drip() },
-    { id: 'drip2', x: 310, y: 62, anim: 'pulse', hit: { cy: 0, r: 24 }, art: drip() },
+    // Hanging drips: decoys until the finale, when they are ghost 12's order (small, medium, large; scattered).
+    { id: 'drip1', x: 205, y: 52, anim: 'pulse', hit: { cy: 0, r: 30 }, art: drip(1.3) },   // large
+    { id: 'drip2', x: 310, y: 62, anim: 'pulse', hit: { cy: 0, r: 22 }, art: drip(0.8) },   // small
+    { id: 'drip3', x: 80,  y: 50, anim: 'pulse', hit: { cy: 0, r: 24 }, art: drip(1) },     // medium
 
     // Boulders (ghost 9): five look-alikes; one hides the ghost. They leave once the ghost is found.
     { id: 'boulder1', x: 38,  y: 262, goesAfter: 'ghost9', anim: 'wiggle', hit: { cy: -16, r: 26 }, art: boulder(24, true) },
@@ -129,10 +139,10 @@ export const area3 = {
     // Critters (ghost 10), scattered over the floor and ledge. They appear after ghost 9 and leave after ghost 10.
     { id: 'snailA',  x: 55,  y: 284, appearsAfter: 'ghost9', calmAfter: 'ghost10', anim: 'bounce', hit: { cy: -12, r: 24 }, art: snail() },
     { id: 'beetleA', x: 120, y: 255, appearsAfter: 'ghost9', calmAfter: 'ghost10', anim: 'bounce', hit: { cy: -10, r: 24 }, art: beetle() },
-    { id: 'wormA',   x: 190, y: 284, appearsAfter: 'ghost9', calmAfter: 'ghost10', anim: 'wiggle', hit: { cy: -8,  r: 24 }, art: worm() },
+    { id: 'wormA',   x: 190, y: 284, appearsAfter: 'ghost9', anim: 'wiggle', hit: { cy: -8,  r: 24 }, art: worm() },
     { id: 'snailB',  x: 300, y: 284, appearsAfter: 'ghost9', calmAfter: 'ghost10', anim: 'bounce', hit: { cy: -12, r: 24 }, art: snail() },
     { id: 'beetleB', x: 355, y: 246, appearsAfter: 'ghost9', calmAfter: 'ghost10', anim: 'bounce', hit: { cy: -10, r: 24 }, art: beetle() },
-    { id: 'wormB',   x: 330, y: 200, appearsAfter: 'ghost9', calmAfter: 'ghost10', anim: 'wiggle', hit: { cy: -8,  r: 24 }, art: worm() },
+    { id: 'wormB',   x: 330, y: 200, appearsAfter: 'ghost9', anim: 'wiggle', hit: { cy: -8,  r: 24 }, art: worm() },
     // Decoys: single, never part of a pair.
     { id: 'glowMushroom', x: 235, y: 262, appearsAfter: 'ghost9', calmAfter: 'ghost10', anim: 'pulse', hit: { cy: -12, r: 24 }, art: glowMushroom() },
     { id: 'dozingBlob',   x: 170, y: 208, appearsAfter: 'ghost9', calmAfter: 'ghost10', anim: 'bounce', hit: { cy: -11, r: 24 }, art: dozingBlob() },
