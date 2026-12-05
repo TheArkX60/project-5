@@ -70,7 +70,7 @@ export function playCutscene(svg, scene, onDone) {
   timers.push(setTimeout(() => svg.addEventListener('pointerdown', skip), 400));
 }
 
-// A round "play again" arrow in the middle of the ending. Tapping it calls onReplay.
+// A round "play again" arrow (clockwise, head along the circle) at the bottom of the ending. Tapping it calls onReplay.
 function showReplayArrow(svg, onReplay) {
   const g = document.createElementNS(SVG_NS, 'g');
   g.setAttribute('class', 'next-arrow');
@@ -78,8 +78,8 @@ function showReplayArrow(svg, onReplay) {
   g.setAttribute('aria-label', 'Play again');
   g.innerHTML = `
     <circle r="26" fill="var(--warm-yellow)" opacity="0.18"/>
-    <path d="M-9 -3 A10 10 0 1 1 -4 8" fill="none" stroke="var(--warm-yellow)" stroke-width="3.2" stroke-linecap="round"/>
-    <polygon points="-15,-4 -3,-4 -9,-13" fill="var(--warm-yellow)"/>
+    <path d="M9.53 -5.50 A11 11 0 1 1 -3.76 -10.34" fill="none" stroke="var(--warm-yellow)" stroke-width="3.2" stroke-linecap="round"/>
+    <polygon points="2.82,-12.73 -2.05,-5.64 -5.47,-15.04" fill="var(--warm-yellow)"/>
     <circle class="hit" r="26"/>`;
   g.addEventListener('pointerdown', onReplay, { once: true });
   svg.appendChild(g);

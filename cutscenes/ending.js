@@ -69,10 +69,10 @@ export const ending = {
       { t: 0, r: 0 }, { t: 7900, r: 0 }, { t: 8200, r: -24 }, { t: 8500, r: 10 }, { t: 8800, r: -24 }, { t: 9100, r: 0 }, { t: TOTAL, r: 0 },
     ] },
   ],
-  // Rising notes as the first ghosts go in, a sparkle in the middle, and the warm chord for the last one.
+  // One note for every ghost as it goes in (the five rising notes, repeated: a little tune as the line goes in),
+  // then the warm chord for the last one.
   sounds: [
-    ...[0, 1, 2, 3, 4].map(i => ({ at: FIRST + i * STAGGER + WALK + 300, name: 'step', arg: i + 1 })),
-    { at: FIRST + 8 * STAGGER + WALK + 300, name: 'reveal' },
-    { at: FIRST + (GHOSTS - 1) * STAGGER + WALK + 450, name: 'allFound' },
+    ...Array.from({ length: GHOSTS }, (_, i) => ({ at: FIRST + i * STAGGER + WALK + 300, name: 'step', arg: (i % 5) + 1 })),
+    { at: FIRST + (GHOSTS - 1) * STAGGER + WALK + 700, name: 'allFound' },
   ],
 };
