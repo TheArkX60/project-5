@@ -9,9 +9,10 @@ import { state } from './state.js';
 import { renderIndicator } from './ui.js';
 import { createDiscover } from './puzzles/discover.js';
 import { createOrder } from './puzzles/order.js';
+import { createMatch } from './puzzles/match.js';
 
 // Puzzle modules by type. A new puzzle type is a new module added here.
-const puzzleModules = { discover: createDiscover, order: createOrder };
+const puzzleModules = { discover: createDiscover, order: createOrder, match: createMatch };
 
 // Play order. A new area is a new data file added here.
 const areas = [area1, area2];
@@ -53,7 +54,7 @@ function startArea(index) {
       }
       if (result === 'progress') offer('step', puzzle.litIds().length);
       if (result === 'reset') offer('reset');
-      if (puzzle.litIds) setLit(svg, ghost.puzzle.sequence, puzzle.litIds());
+      if (puzzle.litIds) setLit(svg, puzzle.ids, puzzle.litIds());
     }
     play(...sound);
   });

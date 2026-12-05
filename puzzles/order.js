@@ -15,6 +15,8 @@ export function createOrder(ghost, state) {
   let step = 0; // how many steps are correct so far
 
   return {
+    ids: sequence, // every object this puzzle can light
+
     handleTap(objectId) {
       if (state.isFound(ghost.id)) return null;
 

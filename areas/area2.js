@@ -1,11 +1,25 @@
 // Area 2: Lantern Lake, a lakeshore at night. Pure data, same rules as area1.js.
 // Coordinates are in the 400x300 scene box; object art is drawn around the object's own origin (0,0).
 // Keep the next-area arrow spot (about x 370, y 112) free of tappable objects.
-// Checkpoint 10 content: ghost 5 (hidden under the water). Later checkpoints add ghosts 6-8.
+// Ghost 5: discover (under the water). Ghosts 6 and 7: match puzzles with paper lanterns in the sky.
+// Lantern pairs share a shape (and a warm color), so the match never depends on color alone. Ghost 8 comes later.
 
 function lilyPad(r) {
   return `<ellipse rx="${r}" ry="${r * 0.38}" fill="var(--indigo-light)"/>
           <path d="M0 0 L${r} ${-r * 0.1} A${r} ${r * 0.38} 0 0 0 ${r * 0.9} ${r * 0.12} Z" fill="var(--indigo-mid)"/>`;
+}
+
+// A paper lantern: a small shape in one of the two warm colors. Both members of a pair use the same call.
+const LANTERN_SHAPES = {
+  circle:   `<circle r="11"/>`,
+  diamond:  `<polygon points="0,-13 12,0 0,13 -12,0"/>`,
+  triangle: `<polygon points="0,-12 12,10 -12,10"/>`,
+  square:   `<rect x="-10" y="-10" width="20" height="20" rx="4"/>`,
+  hexagon:  `<polygon points="-6,-11 6,-11 12,0 6,11 -6,11 -12,0"/>`,
+};
+function lantern(shape, color) {
+  return `<g fill="var(--${color})">${LANTERN_SHAPES[shape]}</g>
+          <circle r="3.5" fill="#fff3c4" opacity="0.8"/>`;
 }
 
 function reeds(s) {
@@ -35,15 +49,31 @@ export const area2 = {
   ghosts: [
     { id: 'ghost5', start: { x: 180, y: 228 }, move: { dx: 0, dy: -50 },
       puzzle: { type: 'discover', target: 'padMiddle' } },
+    // Ghost 6 floats up from between the first lanterns and rests in the free spot on the top row.
+    { id: 'ghost6', start: { x: 112, y: 62 }, move: { dx: 138, dy: 0 },
+      puzzle: { type: 'match', pairs: [['circleA', 'circleB'], ['diamondA', 'diamondB']] } },
+    // Ghost 7 drifts from the lantern row to rest on the far shore, below the next-area arrow.
+    { id: 'ghost7', start: { x: 195, y: 108 }, move: { dx: 160, dy: 57 },
+      puzzle: { type: 'match', pairs: [['triangleA', 'triangleB'], ['squareA', 'squareB'], ['hexagonA', 'hexagonB']] } },
   ],
 
   objects: [
     { id: 'moon', x: 320, y: 50, anim: 'pulse', hit: { cy: 0, r: 30 },
       art: `<circle r="24" fill="var(--ghost)"/><circle cx="-8" cy="-5" r="4.5" fill="#dfe3f5"/><circle cx="8" cy="8" r="3" fill="#dfe3f5"/>` },
 
-    // Fireflies: small, warm, and drifting nowhere. Decoys.
-    { id: 'firefly1', x: 70,  y: 90,  anim: 'pulse', hit: { cy: 0, r: 22 }, art: `<circle r="5" fill="var(--warm-yellow)"/>` },
-    { id: 'firefly2', x: 250, y: 100, anim: 'pulse', hit: { cy: 0, r: 22 }, art: `<circle r="4" fill="var(--warm-yellow)"/>` },
+    // Lanterns, top row (ghost 6): circle and diamond pairs. The spot at x 250 stays free for the ghost to rest.
+    { id: 'circleA',  x: 30,  y: 46, anim: 'pulse', hit: { cy: 0, r: 23 }, art: lantern('circle', 'warm-yellow') },
+    { id: 'diamondA', x: 85,  y: 46, anim: 'pulse', hit: { cy: 0, r: 23 }, art: lantern('diamond', 'warm-peach') },
+    { id: 'diamondB', x: 140, y: 46, anim: 'pulse', hit: { cy: 0, r: 23 }, art: lantern('diamond', 'warm-peach') },
+    { id: 'circleB',  x: 195, y: 46, anim: 'pulse', hit: { cy: 0, r: 23 }, art: lantern('circle', 'warm-yellow') },
+
+    // Lanterns, second row (ghost 7): triangle, square, and hexagon pairs.
+    { id: 'triangleA', x: 30,  y: 108, anim: 'pulse', hit: { cy: 0, r: 23 }, art: lantern('triangle', 'warm-yellow') },
+    { id: 'squareA',   x: 85,  y: 108, anim: 'pulse', hit: { cy: 0, r: 23 }, art: lantern('square', 'warm-peach') },
+    { id: 'hexagonA',  x: 140, y: 108, anim: 'pulse', hit: { cy: 0, r: 23 }, art: lantern('hexagon', 'warm-yellow') },
+    { id: 'squareB',   x: 195, y: 108, anim: 'pulse', hit: { cy: 0, r: 23 }, art: lantern('square', 'warm-peach') },
+    { id: 'triangleB', x: 250, y: 108, anim: 'pulse', hit: { cy: 0, r: 23 }, art: lantern('triangle', 'warm-yellow') },
+    { id: 'hexagonB',  x: 305, y: 108, anim: 'pulse', hit: { cy: 0, r: 23 }, art: lantern('hexagon', 'warm-yellow') },
 
     // Lily pads: one hides the ghost, the others are decoys. All look and respond the same.
     { id: 'padLeft',   x: 105, y: 205, anim: 'bounce', hit: { cy: 0, r: 26 }, art: lilyPad(24) },

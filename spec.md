@@ -63,6 +63,10 @@ Status key: **Approved** = Developer decided. **Open** = needs a playable test b
 - **Reset rule (Developer decision, Nov 27):** once a puzzle has progress, any tap that is not its next step resets it to zero, including taps on other objects or scenery. With no progress, stray taps do nothing. If the resetting tap is the puzzle's first step, it starts the sequence again at step 1. Applies to every order puzzle.
 - **Open:** how the order is shown (size or brightness, a light or sound pattern, or a clue from another object). Decide by testing. **Being tried first:** size, smallest to largest (mushrooms 1-3, stars 1-4). Note: in Area 1 size also matches left-to-right position, so a playtest cannot tell which cue a player used.
 
+### 5b. Match puzzles — Approved outcome, mechanism being tried (Dec 5)
+- The player finds pairs of identical objects. Tap one (it lights), then tap its twin (the pair locks and stays lit). A wrong second tap un-lights the first pick with no message or penalty; if that tap is itself a pair member it becomes the new first pick. Locked pairs are never lost. Hints point at the twin of the current pick, or the first unmatched object.
+- **Being tried first (Developer default, Dec 5): pairs share a shape and a warm color.** Shapes are distinct (circle, diamond, triangle, square, hexagon), so a pair is never told apart by color alone. Area 2 uses paper lanterns in the sky: ghost 6 has 2 pairs, ghost 7 has 3. Decide by watching someone play and record the result here.
+
 ### 6. Hints — Approved outcome, mechanism Open
 - A stuck player can get help without reading and without penalty.
 - Check: for each unfound ghost, a new player who is stuck can get a nudge toward the right area or objects, and using it has no cost.
@@ -95,7 +99,7 @@ index.html
 main.js  (starts game, wires input)
    |-- state.js   (found ghosts; the one source of truth)
    |-- scene.js   (draws an area from data, handles taps)
-   |-- puzzles/   (discover.js, order.js; later match.js)
+   |-- puzzles/   (discover.js, order.js, match.js)
    |-- audio.js   (Web Audio: unlock on first tap, play named sounds)
    |-- ui.js      (collection indicator)
    |-- hints.js   (idle nudge toward the next step of the first unfound ghost)
