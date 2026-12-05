@@ -1,8 +1,8 @@
 // Area 2: Lantern Lake, a lakeshore at night. Pure data, same rules as area1.js.
 // Coordinates are in the 400x300 scene box; object art is drawn around the object's own origin (0,0).
 // Keep the next-area arrow spot (about x 370, y 112) free of tappable objects.
-// Ghost 5: discover (under the water). Ghost 6: match 2 frogs and 2 fish. Ghost 7: match shells,
-// dragonflies, and butterflies. Each pair has its own silhouette and color, so a match is never color alone.
+// Ghost 5: discover (under the water). Ghost 6: match 2 frogs and 2 fish. Ghost 7: match dragonflies
+// and butterflies. Each pair has its own silhouette and color, so a match is never color alone.
 // Ghost 7's creatures appear only after ghost 6 is found (appearsAfter), so a first-time player sees one
 // match puzzle at a time. Ghost 8 comes later.
 
@@ -19,10 +19,6 @@ const frog = () => `
   <circle cx="-8" cy="-19" r="3" fill="var(--ghost)"/><circle cx="8" cy="-19" r="3" fill="var(--ghost)"/>
   <circle cx="-8" cy="-19" r="1.4" fill="var(--navy)"/><circle cx="8" cy="-19" r="1.4" fill="var(--navy)"/>
   <circle cx="-10" cy="-8" r="2.6" fill="var(--warm-peach)"/><circle cx="10" cy="-8" r="2.6" fill="var(--warm-peach)"/>`;
-
-const shell = () => `
-  <path d="M-15 0 Q-16 -22 0 -26 Q16 -22 15 0 Z" fill="var(--warm-peach)"/>
-  <path d="M0 0 V-24 M-7 0 L-8 -21 M7 0 L8 -21 M-12 0 L-13 -16 M12 0 L13 -16" stroke="#e08f66" stroke-width="1.6" fill="none"/>`;
 
 // A fish leaping out of the lake, nose up and to the right.
 const fish = () => `<g transform="rotate(-35)">
@@ -72,7 +68,7 @@ export const area2 = {
       puzzle: { type: 'match', pairs: [['frogA', 'frogB'], ['fishA', 'fishB']] } },
     // Ghost 7 drifts from a butterfly and rests on the far shore, right of the middle.
     { id: 'ghost7', start: { x: 190, y: 108 }, move: { dx: 75, dy: 42 },
-      puzzle: { type: 'match', pairs: [['shellA', 'shellB'], ['dragonflyA', 'dragonflyB'], ['butterflyA', 'butterflyB']] } },
+      puzzle: { type: 'match', pairs: [['dragonflyA', 'dragonflyB'], ['butterflyA', 'butterflyB']] } },
   ],
 
   objects: [
@@ -103,10 +99,8 @@ export const area2 = {
     { id: 'reedsLeft',  x: 42,  y: 262, anim: 'wiggle', hit: { cy: -26, r: 30 }, art: reeds(1) },
     { id: 'reedsRight', x: 362, y: 262, anim: 'wiggle', hit: { cy: -22, r: 28 }, art: reeds(0.85) },
 
-    // Frogs (ghost 6) and shells (ghost 7, appear after ghost 6), spread along the bank between the reeds.
+    // Frogs (ghost 6), spaced along the bank between the reeds.
     { id: 'frogA',  x: 112, y: 288, anim: 'bounce', hit: { cy: -12, r: 24 }, art: frog() },
-    { id: 'shellA', x: 168, y: 289, appearsAfter: 'ghost6', anim: 'wiggle', hit: { cy: -13, r: 24 }, art: shell() },
-    { id: 'shellB', x: 285, y: 289, appearsAfter: 'ghost6', anim: 'wiggle', hit: { cy: -13, r: 24 }, art: shell() },
     { id: 'frogB',  x: 225, y: 288, anim: 'bounce', hit: { cy: -12, r: 24 }, art: frog() },
   ],
 };
