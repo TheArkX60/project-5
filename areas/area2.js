@@ -1,37 +1,54 @@
 // Area 2: Lantern Lake, a lakeshore at night. Pure data, same rules as area1.js.
 // Coordinates are in the 400x300 scene box; object art is drawn around the object's own origin (0,0).
 // Keep the next-area arrow spot (about x 370, y 112) free of tappable objects.
-// Ghost 5: discover (under the water). Ghosts 6 and 7: match puzzles with paper lanterns in the sky.
-// Lantern pairs share a shape (and a warm color), so the match never depends on color alone. Ghost 8 comes later.
+// Ghost 5: discover (under the water). Ghost 6: match 2 frogs and 2 fish. Ghost 7: match shells,
+// dragonflies, and butterflies. Each pair has its own silhouette and color, so a match is never color alone.
+// Ghost 8 comes later.
 
 function lilyPad(r) {
   return `<ellipse rx="${r}" ry="${r * 0.38}" fill="var(--indigo-light)"/>
           <path d="M0 0 L${r} ${-r * 0.1} A${r} ${r * 0.38} 0 0 0 ${r * 0.9} ${r * 0.12} Z" fill="var(--indigo-mid)"/>`;
 }
 
-// A paper lantern: a small shape in one of the two warm colors. Both members of a pair use the same call.
-const LANTERN_SHAPES = {
-  circle:   `<circle r="11"/>`,
-  diamond:  `<polygon points="0,-13 12,0 0,13 -12,0"/>`,
-  triangle: `<polygon points="0,-12 12,10 -12,10"/>`,
-  square:   `<rect x="-10" y="-10" width="20" height="20" rx="4"/>`,
-  hexagon:  `<polygon points="-6,-11 6,-11 12,0 6,11 -6,11 -12,0"/>`,
-};
-function lantern(shape, color) {
-  return `<g fill="var(--${color})">${LANTERN_SHAPES[shape]}</g>
-          <circle r="3.5" fill="#fff3c4" opacity="0.8"/>`;
-}
+// Match-puzzle art. Both members of a pair use the same function. Each kind has its own silhouette
+// and color. Bank and shore things stand with their base at (0,0); sky and water things are centered.
+const frog = () => `
+  <ellipse cy="-9" rx="15" ry="10" fill="var(--indigo-light)"/>
+  <circle cx="-8" cy="-19" r="5.5" fill="var(--indigo-light)"/><circle cx="8" cy="-19" r="5.5" fill="var(--indigo-light)"/>
+  <circle cx="-8" cy="-19" r="3" fill="var(--ghost)"/><circle cx="8" cy="-19" r="3" fill="var(--ghost)"/>
+  <circle cx="-8" cy="-19" r="1.4" fill="var(--navy)"/><circle cx="8" cy="-19" r="1.4" fill="var(--navy)"/>
+  <circle cx="-10" cy="-8" r="2.6" fill="var(--warm-peach)"/><circle cx="10" cy="-8" r="2.6" fill="var(--warm-peach)"/>`;
+
+const shell = () => `
+  <path d="M-15 0 Q-16 -22 0 -26 Q16 -22 15 0 Z" fill="var(--warm-peach)"/>
+  <path d="M0 0 V-24 M-7 0 L-8 -21 M7 0 L8 -21 M-12 0 L-13 -16 M12 0 L13 -16" stroke="#e08f66" stroke-width="1.6" fill="none"/>`;
+
+// A fish leaping out of the lake, nose up and to the right.
+const fish = () => `<g transform="rotate(-35)">
+  <ellipse rx="15" ry="8" fill="var(--warm-yellow)"/>
+  <polygon points="-12,0 -23,-8 -23,8" fill="var(--warm-yellow)"/>
+  <circle cx="8" cy="-2" r="1.8" fill="var(--navy)"/>
+  <path d="M-2 -7 Q2 -13 6 -7 Z" fill="#e8b94a"/></g>`;
+
+const dragonfly = () => `
+  <ellipse cx="-8" cy="-5" rx="10" ry="3.2" fill="var(--ghost)" opacity="0.7" transform="rotate(-12 -8 -5)"/>
+  <ellipse cx="8" cy="-5" rx="10" ry="3.2" fill="var(--ghost)" opacity="0.7" transform="rotate(12 8 -5)"/>
+  <ellipse cx="-7" cy="3" rx="9" ry="3" fill="var(--ghost)" opacity="0.5" transform="rotate(12 -7 3)"/>
+  <ellipse cx="7" cy="3" rx="9" ry="3" fill="var(--ghost)" opacity="0.5" transform="rotate(-12 7 3)"/>
+  <rect x="-2" y="-8" width="4" height="26" rx="2" fill="var(--indigo-light)"/>
+  <circle cy="-9" r="3.6" fill="var(--warm-yellow)"/>`;
+
+const butterfly = () => `
+  <path d="M0 0 Q-10 -20 -19 -12 Q-22 -2 0 0 Z" fill="var(--warm-peach)"/>
+  <path d="M0 0 Q10 -20 19 -12 Q22 -2 0 0 Z" fill="var(--warm-peach)"/>
+  <path d="M0 0 Q-16 6 -11 15 Q-3 14 0 0 Z" fill="var(--warm-yellow)"/>
+  <path d="M0 0 Q16 6 11 15 Q3 14 0 0 Z" fill="var(--warm-yellow)"/>
+  <rect x="-1.5" y="-8" width="3" height="20" rx="1.5" fill="var(--ghost)"/>`;
 
 function reeds(s) {
   const stalk = (x, h, lean) => `<path d="M${x * s} 0 Q${(x + lean / 2) * s} ${-h * s / 2} ${(x + lean) * s} ${-h * s}" stroke="var(--indigo-light)" stroke-width="${3 * s}" stroke-linecap="round" fill="none"/>
     <rect x="${(x + lean) * s - 2.5 * s}" y="${-h * s - 7 * s}" width="${5 * s}" height="${12 * s}" rx="${2.5 * s}" fill="var(--indigo-mid)"/>`;
   return stalk(-8, 40, -4) + stalk(0, 52, 2) + stalk(8, 36, 6);
-}
-
-function bush(s) {
-  return `<circle cx="${-16 * s}" cy="${-12 * s}" r="${15 * s}" fill="var(--indigo-mid)"/>
-          <circle cx="${4 * s}" cy="${-20 * s}" r="${19 * s}" fill="var(--indigo-mid)"/>
-          <circle cx="${22 * s}" cy="${-10 * s}" r="${14 * s}" fill="var(--indigo-mid)"/>`;
 }
 
 export const area2 = {
@@ -49,31 +66,27 @@ export const area2 = {
   ghosts: [
     { id: 'ghost5', start: { x: 180, y: 228 }, move: { dx: 0, dy: -50 },
       puzzle: { type: 'discover', target: 'padMiddle' } },
-    // Ghost 6 floats up from between the first lanterns and rests in the free spot on the top row.
-    { id: 'ghost6', start: { x: 112, y: 62 }, move: { dx: 138, dy: 0 },
-      puzzle: { type: 'match', pairs: [['circleA', 'circleB'], ['diamondA', 'diamondB']] } },
-    // Ghost 7 drifts from the lantern row to rest on the far shore, below the next-area arrow.
-    { id: 'ghost7', start: { x: 195, y: 108 }, move: { dx: 160, dy: 57 },
-      puzzle: { type: 'match', pairs: [['triangleA', 'triangleB'], ['squareA', 'squareB'], ['hexagonA', 'hexagonB']] } },
+    // Ghost 6 floats up from the left fish and rests on the far shore, left of the middle.
+    { id: 'ghost6', start: { x: 48, y: 184 }, move: { dx: 62, dy: -34 },
+      puzzle: { type: 'match', pairs: [['frogA', 'frogB'], ['fishA', 'fishB']] } },
+    // Ghost 7 drifts from a dragonfly and rests on the far shore, right of the middle.
+    { id: 'ghost7', start: { x: 205, y: 118 }, move: { dx: 60, dy: 32 },
+      puzzle: { type: 'match', pairs: [['shellA', 'shellB'], ['dragonflyA', 'dragonflyB'], ['butterflyA', 'butterflyB']] } },
   ],
 
   objects: [
     { id: 'moon', x: 320, y: 50, anim: 'pulse', hit: { cy: 0, r: 30 },
       art: `<circle r="24" fill="var(--ghost)"/><circle cx="-8" cy="-5" r="4.5" fill="#dfe3f5"/><circle cx="8" cy="8" r="3" fill="#dfe3f5"/>` },
 
-    // Lanterns, top row (ghost 6): circle and diamond pairs. The spot at x 250 stays free for the ghost to rest.
-    { id: 'circleA',  x: 30,  y: 46, anim: 'pulse', hit: { cy: 0, r: 23 }, art: lantern('circle', 'warm-yellow') },
-    { id: 'diamondA', x: 85,  y: 46, anim: 'pulse', hit: { cy: 0, r: 23 }, art: lantern('diamond', 'warm-peach') },
-    { id: 'diamondB', x: 140, y: 46, anim: 'pulse', hit: { cy: 0, r: 23 }, art: lantern('diamond', 'warm-peach') },
-    { id: 'circleB',  x: 195, y: 46, anim: 'pulse', hit: { cy: 0, r: 23 }, art: lantern('circle', 'warm-yellow') },
+    // Sky (ghost 7): dragonflies and butterflies, scattered. The arrow spot (x 370, y 112) stays clear.
+    { id: 'dragonflyA',  x: 55,  y: 55,  anim: 'pulse', hit: { cy: 0, r: 24 }, art: dragonfly() },
+    { id: 'butterflyA',  x: 115, y: 100, anim: 'pulse', hit: { cy: 0, r: 24 }, art: butterfly() },
+    { id: 'butterflyB',  x: 245, y: 60,  anim: 'pulse', hit: { cy: 0, r: 24 }, art: butterfly() },
+    { id: 'dragonflyB',  x: 205, y: 118, anim: 'pulse', hit: { cy: 0, r: 24 }, art: dragonfly() },
 
-    // Lanterns, second row (ghost 7): triangle, square, and hexagon pairs.
-    { id: 'triangleA', x: 30,  y: 108, anim: 'pulse', hit: { cy: 0, r: 23 }, art: lantern('triangle', 'warm-yellow') },
-    { id: 'squareA',   x: 85,  y: 108, anim: 'pulse', hit: { cy: 0, r: 23 }, art: lantern('square', 'warm-peach') },
-    { id: 'hexagonA',  x: 140, y: 108, anim: 'pulse', hit: { cy: 0, r: 23 }, art: lantern('hexagon', 'warm-yellow') },
-    { id: 'squareB',   x: 195, y: 108, anim: 'pulse', hit: { cy: 0, r: 23 }, art: lantern('square', 'warm-peach') },
-    { id: 'triangleB', x: 250, y: 108, anim: 'pulse', hit: { cy: 0, r: 23 }, art: lantern('triangle', 'warm-yellow') },
-    { id: 'hexagonB',  x: 305, y: 108, anim: 'pulse', hit: { cy: 0, r: 23 }, art: lantern('hexagon', 'warm-yellow') },
+    // Fish leaping from the lake (ghost 6).
+    { id: 'fishA', x: 48,  y: 184, anim: 'bounce', hit: { cy: 0, r: 24 }, art: fish() },
+    { id: 'fishB', x: 330, y: 184, anim: 'bounce', hit: { cy: 0, r: 24 }, art: fish() },
 
     // Lily pads: one hides the ghost, the others are decoys. All look and respond the same.
     { id: 'padLeft',   x: 105, y: 205, anim: 'bounce', hit: { cy: 0, r: 26 }, art: lilyPad(24) },
@@ -84,6 +97,11 @@ export const area2 = {
     // Near bank.
     { id: 'reedsLeft',  x: 42,  y: 262, anim: 'wiggle', hit: { cy: -26, r: 30 }, art: reeds(1) },
     { id: 'reedsRight', x: 362, y: 262, anim: 'wiggle', hit: { cy: -22, r: 28 }, art: reeds(0.85) },
-    { id: 'bush',       x: 235, y: 276, anim: 'wiggle', hit: { cy: -16, r: 30 }, art: bush(1) },
+
+    // Frogs (ghost 6) and shells (ghost 7), spread along the bank between the reeds.
+    { id: 'frogA',  x: 112, y: 288, anim: 'bounce', hit: { cy: -12, r: 24 }, art: frog() },
+    { id: 'shellA', x: 168, y: 289, anim: 'wiggle', hit: { cy: -13, r: 24 }, art: shell() },
+    { id: 'shellB', x: 285, y: 289, anim: 'wiggle', hit: { cy: -13, r: 24 }, art: shell() },
+    { id: 'frogB',  x: 225, y: 288, anim: 'bounce', hit: { cy: -12, r: 24 }, art: frog() },
   ],
 };
