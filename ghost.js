@@ -11,3 +11,14 @@ export const GHOST_FACE = `
 
 // Full ghost: body plus face.
 export const GHOST_ART = `<path d="${GHOST_BODY_PATH}" fill="var(--ghost)"/>${GHOST_FACE}`;
+
+// The Spirit Scout: a regular ghost in a little scout outfit (round hat with a band, neckerchief, badge).
+// Seen only in cutscenes. The hat is its own group (id "hat") so a scene can tip it.
+export const SCOUT_ART = `${GHOST_ART}
+  <polygon points="-9,6 9,6 0,17" fill="var(--warm-yellow)"/>
+  <circle cx="0" cy="11" r="1.6" fill="var(--navy)"/>
+  <g id="hat">
+    <ellipse cx="0" cy="-19" rx="16" ry="3.6" fill="var(--indigo-light)"/>
+    <path d="M-10 -19 Q-10 -33 0 -33 Q10 -33 10 -19 Z" fill="var(--indigo-light)"/>
+    <rect x="-10" y="-24" width="20" height="3.4" fill="var(--warm-peach)"/>
+  </g>`;

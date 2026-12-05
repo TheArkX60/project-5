@@ -12,6 +12,10 @@ import { createDiscover } from './puzzles/discover.js';
 import { createOrder } from './puzzles/order.js';
 import { createMatch } from './puzzles/match.js';
 import { createChain } from './puzzles/chain.js';
+import { playCutscene } from './cutscenes.js';
+import { meadowToLake } from './cutscenes/meadowToLake.js';
+import { lakeToCave } from './cutscenes/lakeToCave.js';
+import { ending } from './cutscenes/ending.js';
 
 // Puzzle modules by type. A new puzzle type is a new module added here.
 const puzzleModules = { discover: createDiscover, order: createOrder, match: createMatch };
@@ -19,19 +23,35 @@ puzzleModules.chain = (ghost, st) => createChain(ghost, st, puzzleModules); // c
 
 // Play order. A new area is a new data file added here.
 const areas = [area1, area2, area3];
+// The cutscene that plays after each area (same order). The last one is the ending.
+const cutscenes = [meadowToLake, lakeToCave, ending];
 
 initAudio(); // the first tap anywhere unlocks sound; nothing plays before it
 
 let teardown = null; // stops the current area's hints and indicator
 
+// A fresh <svg> drops the old scene's tap listeners in one step.
+function freshSvg() {
+  const oldSvg = document.getElementById('scene');
+  const svg = oldSvg.cloneNode(false);
+  oldSvg.replaceWith(svg);
+  return svg;
+}
+
+// After an area is complete: play its cutscene, then the next area. The ending offers a replay (a page reload,
+// which resets everything) instead.
+function startCutscene(index) {
+  if (teardown) teardown();
+  teardown = null;
+  const next = index + 1 < areas.length ? () => startArea(index + 1) : () => location.reload();
+  playCutscene(freshSvg(), cutscenes[index], next);
+}
+
 function startArea(index) {
   const area = areas[index];
   if (teardown) teardown();
 
-  // A fresh <svg> drops the old area's tap listeners in one step.
-  const oldSvg = document.getElementById('scene');
-  const svg = oldSvg.cloneNode(false);
-  oldSvg.replaceWith(svg);
+  const svg = freshSvg();
   svg.setAttribute('aria-label', area.label);
 
   const puzzles = area.ghosts
@@ -69,13 +89,13 @@ function startArea(index) {
   const stopHints = startHints(svg, puzzles, state);
 
   // All of this area's ghosts found: a small celebration timed to follow the last reveal (1.6 s),
-  // then the arrow to the next area, if there is one.
+  // then the arrow to the cutscene that follows.
   const stopWatching = state.onChange(() => {
     if (state.countFound(area.ghosts) !== area.ghosts.length) return;
     setTimeout(() => {
       celebrate(svg);
       play('allFound');
-      if (index + 1 < areas.length) showNextArrow(svg, () => startArea(index + 1));
+      showNextArrow(svg, () => startCutscene(index)); // the last area's arrow leads to the ending
     }, 1300);
   });
 

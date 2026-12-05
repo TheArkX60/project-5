@@ -77,6 +77,13 @@ Status key: **Approved** = Developer decided. **Open** = needs a playable test b
 - A visible, non-text-heavy indicator shows how many of the area's ghosts are found (for example 2 of 4 ghost icons filled in).
 - Check: it updates immediately when a ghost is found, and is readable on a phone screen.
 
+### 7b. Cutscenes and ending (added Dec 5; Developer decisions) — Approved
+- Short wordless scenes play when an area is complete and the player taps the glowing arrow: meadow to lake, lake to cave, and the ending. Tapping a scene skips it (a tap in the first 0.4 s is ignored); with reduced motion it jumps to its end and moves on.
+- **The Spirit Scout appears (Developer decision):** a regular ghost in a scout outfit (round hat with a band, neckerchief). He appears only in cutscenes, never in the puzzles. This changes the pitch, which said the scout is never shown on screen. One ghost points the way (a sparkle trail toward a faraway glow), the Scout tips his hat, and they drift off. In the ending he leads all twelve ghosts home to a cozy, rounded cottage under the moon, the windows light as they go in, and he waves his hat at the player; then a replay arrow (a page reload) appears.
+- Sound reuses the existing generated sounds only, with no music (Developer decision): a sparkle for the trail, the pulse tap for the tipped hat, rising notes as the first ghosts go in, and the all-found chord for the last.
+- Each scene is data in `cutscenes/*.js`; `cutscenes.js` plays it with the Web Animations API and uses timers so a scene cannot get stuck.
+- Check: scenes start only from the arrow, can always be skipped, never block the game, and contain no text.
+
 ### 8. Accessibility and responsiveness — Approved
 - Layout fits phone portrait and landscape and desktop with no horizontal scroll and nothing cut off.
 - Tap targets are large enough for fingers (target at least 44 px). Mouse and touch both work.
@@ -100,6 +107,7 @@ main.js  (starts game, wires input)
    |-- state.js   (found ghosts; the one source of truth)
    |-- scene.js   (draws an area from data, handles taps)
    |-- puzzles/   (discover.js, order.js, match.js, chain.js)
+   |-- cutscenes.js  (plays a scene; scenes are data in cutscenes/)
    |-- audio.js   (Web Audio: unlock on first tap, play named sounds)
    |-- ui.js      (collection indicator)
    |-- hints.js   (idle nudge toward the next step of the first unfound ghost)
