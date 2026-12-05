@@ -16,6 +16,12 @@ export const state = {
     return true;
   },
 
-  // Calls fn(ghostId) whenever a ghost is newly found.
-  onChange: fn => listeners.push(fn),
+  // How many of the given ghosts (an area's list) are found.
+  countFound: ghosts => ghosts.filter(g => found.has(g.id)).length,
+
+  // Calls fn(ghostId) whenever a ghost is newly found. Returns a function that stops the calls.
+  onChange(fn) {
+    listeners.push(fn);
+    return () => listeners.splice(listeners.indexOf(fn), 1);
+  },
 };

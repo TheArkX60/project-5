@@ -30,6 +30,7 @@ function tree(s) {
 
 export const area1 = {
   name: 'Moonlit Meadow',
+  label: 'A moonlit meadow at night',
 
   // Background art. Not tappable, never glows.
   scenery: `
