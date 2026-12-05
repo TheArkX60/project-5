@@ -70,6 +70,21 @@ export function celebrate(svg) {
   svg.appendChild(layer);
 }
 
+// The wordless "go to the next area" control, shown once an area is complete: a glowing arrow at the
+// right edge. Keep this spot (about x 370, y 112) free of tappable objects in every area.
+// It is not an .obj, so it never counts as a puzzle tap or clears a hint.
+export function showNextArrow(svg, onNext) {
+  const arrow = document.createElementNS(SVG_NS, 'g');
+  arrow.setAttribute('class', 'next-arrow');
+  arrow.setAttribute('transform', 'translate(370 112)');
+  arrow.innerHTML = `
+    <circle class="halo" r="28" fill="url(#halo)"/>
+    <path class="arrow-art" d="M-8 -12 L10 0 L-8 12 L-4 0 Z" fill="var(--warm-yellow)"/>
+    <circle class="hit" r="24"/>`;
+  arrow.addEventListener('pointerdown', onNext, { once: true });
+  svg.appendChild(arrow);
+}
+
 // Plays a ghost's reveal: it fades in at its start point, travels and spins to its resting spot, then bobs.
 // The ghost stays where it ends up. Layers: position (attribute), reveal movement, idle bob.
 export function revealGhost(svg, ghost) {

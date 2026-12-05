@@ -32,4 +32,5 @@ export function startHints(svg, puzzles, state) {
     if (e.target.closest('.obj')) restart();
   });
   restart();
+  return () => { clearTimeout(timer); clearHint(); }; // call when the area is replaced
 }

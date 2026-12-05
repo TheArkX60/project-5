@@ -26,6 +26,7 @@ export function renderIndicator(container, ghosts, state) {
     container.setAttribute('aria-label', `${n} of ${ghosts.length} ghosts found`);
   }
 
-  state.onChange(update);
+  const stop = state.onChange(update);
   update();
+  return stop; // call when the area is replaced
 }

@@ -204,3 +204,11 @@ html, body {
   font-weight: 600;
   line-height: 1.1;
 }
+
+/* ---- Next-area arrow (appears when an area is complete) ---- */
+.next-arrow { cursor: pointer; }
+.next-arrow .arrow-art { animation: arrow-nudge 1.4s ease-in-out infinite; }
+@keyframes arrow-nudge {
+  0%, 100% { transform: translateX(-2px); }
+  50%      { transform: translateX(4px); }
+}
