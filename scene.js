@@ -21,7 +21,7 @@ export function renderScene(svg, area, onObjectTap) {
 
   // Each object: halo (the warm glow), art (animated), hit (invisible tap target).
   const objects = area.objects.map(o => `
-    <g class="obj${o.appearsAfter ? ' pending' : ''}" data-id="${o.id}" transform="translate(${o.x} ${o.y})">
+    <g class="obj${o.appearsAfter ? ' pending' : ''}${o.wakesAfter ? ' dormant' : ''}" data-id="${o.id}" transform="translate(${o.x} ${o.y})">
       <circle class="halo" cy="${o.hit.cy}" r="${o.hit.r * 1.15}" fill="url(#halo)"/>
       <g class="art anim-${o.anim}">${o.art}</g>
       <circle class="hit" cy="${o.hit.cy}" r="${o.hit.r}"/>
@@ -46,6 +46,8 @@ export function renderScene(svg, area, onObjectTap) {
 // Objects can come and go as ghosts are found, so a scene shows one puzzle at a time:
 //   appearsAfter: ghostId  hidden (and untappable) until that ghost is found, then fades in
 //   goesAfter: ghostId     visible until that ghost is found, then fades out and is removed
+//   wakesAfter: ghostId    dim and untappable until that ghost is found, then lights up and stays
+//   calmAfter: ghostId     normal until that ghost is found, then settles: dimmed and untappable
 // With animate off (a fresh area), nothing fades; it only applies to a ghost found during play.
 export function updateAvailableObjects(svg, area, state, animate) {
   for (const o of area.objects) {
@@ -54,6 +56,8 @@ export function updateAvailableObjects(svg, area, state, animate) {
       g.classList.remove('pending');
       if (animate) g.classList.add('arrive');
     }
+    if (o.wakesAfter && state.isFound(o.wakesAfter)) g.classList.remove('dormant');
+    if (o.calmAfter && state.isFound(o.calmAfter)) g.classList.add('calm');
     if (o.goesAfter && state.isFound(o.goesAfter) && !g.classList.contains('leave')) {
       g.classList.add('leave');
       setTimeout(() => g.classList.add('gone'), 1000); // after the 1 s fade; a timer, since animationend may never fire

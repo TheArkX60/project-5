@@ -228,3 +228,11 @@ html, body {
   0%   { opacity: 1; }
   100% { opacity: 0; }
 }
+
+/* Wake and settle: a dormant object is dim and untappable until its ghost is found, then lights up gently.
+   A calm object settles (dimmed, untappable) once its puzzle is solved. Both fade, so nothing pops. */
+.obj { transition: opacity 1.4s ease; }
+.obj.dormant { opacity: 0.28; pointer-events: none; }
+.obj.dormant .halo { display: none; }
+.obj.calm { opacity: 0.5; pointer-events: none; }
+.obj.calm .halo { display: none; }
