@@ -2,7 +2,9 @@
 // Pure data, same rules as the other areas. Coordinates are in the 400x300 scene box; object art is drawn
 // around the object's own origin (0,0). Keep the next-area arrow spot (about x 370, y 112) free.
 // Everything is round and soft; nothing is sharp or dark. Sets come and go as in Area 2 (appearsAfter / goesAfter).
-// Ghost 9: discover, hidden behind one of five look-alike boulders. Ghosts 10-12 come in later checkpoints.
+// Ghost 9: discover, hidden behind one of five look-alike boulders.
+// Ghost 10: match 3 pairs of cute critters (snails, beetles, glow-worms); a glow-mushroom and a dozing blob are
+// single decoys. The critter set arrives when the boulders leave. Ghosts 11-12 come in later checkpoints.
 
 // A smooth boulder standing with its base at (0,0); some have a tuft of glowing moss on top.
 function boulder(r, moss) {
@@ -16,6 +18,41 @@ function drip() {
   return `<rect x="-9" y="-30" width="18" height="38" rx="9" fill="var(--indigo-mid)"/>
           <circle cy="9" r="5" fill="var(--warm-yellow)"/>`;
 }
+
+// Cave critters for ghost 10. Both members of a pair use the same function. Each kind has its own silhouette
+// and color. All stand with their base at (0,0); all are round and friendly.
+const snail = () => `
+  <ellipse cx="3" cy="-4" rx="15" ry="5" fill="var(--indigo-light)"/>
+  <circle cx="15" cy="-8" r="4.5" fill="var(--indigo-light)"/>
+  <path d="M15 -11 L17 -19 M18 -10 L22 -17" stroke="var(--indigo-light)" stroke-width="1.6" stroke-linecap="round"/>
+  <circle cx="17" cy="-19" r="2" fill="var(--ghost)"/><circle cx="22" cy="-17" r="2" fill="var(--ghost)"/>
+  <circle cx="-3" cy="-13" r="11" fill="var(--warm-peach)"/>
+  <path d="M-3 -13 m-2 0 a2 2 0 1 1 4 0 a4.5 4.5 0 1 1 -9 0 a7 7 0 1 1 14 0" stroke="#e08f66" stroke-width="1.6" fill="none"/>`;
+
+const beetle = () => `
+  <path d="M-14 -3 A14 14 0 0 1 14 -3 Z" fill="var(--warm-yellow)"/>
+  <path d="M0 -17 V-3" stroke="#e8b94a" stroke-width="1.6"/>
+  <circle cx="-6" cy="-9" r="2" fill="var(--navy)"/><circle cx="6" cy="-9" r="2" fill="var(--navy)"/>
+  <circle cx="-13" cy="-4" r="4.5" fill="var(--indigo-light)"/>
+  <circle cx="-14" cy="-5" r="1.2" fill="var(--ghost)"/>
+  <rect x="-9" y="-3" width="4" height="5" rx="2" fill="var(--indigo-light)"/><rect x="5" y="-3" width="4" height="5" rx="2" fill="var(--indigo-light)"/>`;
+
+const worm = () => `
+  <circle cx="14" cy="-6" r="5.5" fill="var(--warm-yellow)"/><circle cx="14" cy="-6" r="9" fill="var(--warm-yellow)" opacity="0.25"/>
+  <circle cx="5" cy="-5" r="5" fill="var(--ghost)"/><circle cx="-4" cy="-8" r="5.5" fill="var(--ghost)"/>
+  <circle cx="-13" cy="-7" r="6.5" fill="var(--ghost)"/>
+  <circle cx="-15" cy="-9" r="1.3" fill="var(--navy)"/><circle cx="-10" cy="-9" r="1.3" fill="var(--navy)"/>
+  <path d="M-15 -4.5 Q-12.5 -2 -10 -4.5" stroke="var(--navy)" stroke-width="1.2" fill="none" stroke-linecap="round"/>`;
+
+// Decoys: a glow-mushroom and a dozing round blob with closed eyes.
+const glowMushroom = () => `
+  <rect x="-3.5" y="-14" width="7" height="14" rx="3" fill="var(--ghost)" opacity="0.85"/>
+  <path d="M-15 -12 A15 14 0 0 1 15 -12 Z" fill="var(--indigo-light)"/>
+  <circle cx="-6" cy="-19" r="2.4" fill="var(--warm-yellow)"/><circle cx="5" cy="-17" r="2" fill="var(--warm-yellow)"/>`;
+const dozingBlob = () => `
+  <ellipse cy="-11" rx="16" ry="13" fill="var(--indigo-mid)"/>
+  <path d="M-8 -13 Q-5.5 -10 -3 -13 M3 -13 Q5.5 -10 8 -13" stroke="var(--ghost)" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+  <circle cx="-11" cy="-7" r="2.3" fill="var(--warm-peach)" opacity="0.8"/><circle cx="11" cy="-7" r="2.3" fill="var(--warm-peach)" opacity="0.8"/>`;
 
 export const area3 = {
   name: 'Glowmoss Cave',
@@ -64,6 +101,9 @@ export const area3 = {
   ghosts: [
     { id: 'ghost9', start: { x: 262, y: 238 }, move: { dx: 0, dy: -40 },
       puzzle: { type: 'discover', target: 'boulder4' } },
+    // Ghost 10 drifts up from the middle of the floor and rests on the wall, above the sleepy blob.
+    { id: 'ghost10', start: { x: 190, y: 250 }, move: { dx: 0, dy: -100 },
+      puzzle: { type: 'match', pairs: [['snailA', 'snailB'], ['beetleA', 'beetleB'], ['wormA', 'wormB']] } },
   ],
 
   objects: [
@@ -77,5 +117,16 @@ export const area3 = {
     { id: 'boulder3', x: 188, y: 262, goesAfter: 'ghost9', anim: 'wiggle', hit: { cy: -15, r: 26 }, art: boulder(23, true) },
     { id: 'boulder4', x: 262, y: 266, goesAfter: 'ghost9', anim: 'wiggle', hit: { cy: -15, r: 26 }, art: boulder(24, false) },
     { id: 'boulder5', x: 336, y: 262, goesAfter: 'ghost9', anim: 'wiggle', hit: { cy: -14, r: 26 }, art: boulder(22, true) },
+
+    // Critters (ghost 10), scattered over the floor and ledge. They appear after ghost 9 and leave after ghost 10.
+    { id: 'snailA',  x: 55,  y: 284, appearsAfter: 'ghost9', goesAfter: 'ghost10', anim: 'bounce', hit: { cy: -12, r: 24 }, art: snail() },
+    { id: 'beetleA', x: 120, y: 255, appearsAfter: 'ghost9', goesAfter: 'ghost10', anim: 'bounce', hit: { cy: -10, r: 24 }, art: beetle() },
+    { id: 'wormA',   x: 190, y: 284, appearsAfter: 'ghost9', goesAfter: 'ghost10', anim: 'wiggle', hit: { cy: -8,  r: 24 }, art: worm() },
+    { id: 'snailB',  x: 300, y: 284, appearsAfter: 'ghost9', goesAfter: 'ghost10', anim: 'bounce', hit: { cy: -12, r: 24 }, art: snail() },
+    { id: 'beetleB', x: 355, y: 246, appearsAfter: 'ghost9', goesAfter: 'ghost10', anim: 'bounce', hit: { cy: -10, r: 24 }, art: beetle() },
+    { id: 'wormB',   x: 330, y: 200, appearsAfter: 'ghost9', goesAfter: 'ghost10', anim: 'wiggle', hit: { cy: -8,  r: 24 }, art: worm() },
+    // Decoys: single, never part of a pair.
+    { id: 'glowMushroom', x: 235, y: 262, appearsAfter: 'ghost9', goesAfter: 'ghost10', anim: 'pulse', hit: { cy: -12, r: 24 }, art: glowMushroom() },
+    { id: 'dozingBlob',   x: 170, y: 208, appearsAfter: 'ghost9', goesAfter: 'ghost10', anim: 'bounce', hit: { cy: -11, r: 24 }, art: dozingBlob() },
   ],
 };
