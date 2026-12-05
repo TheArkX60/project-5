@@ -89,6 +89,8 @@ Record what you tested and what happened. For peer testing, note what people did
 
 - **Dec 5, checkpoint 9 (multi-area plumbing), headless Chrome on desktop (agent test; Developer phone test pending).** Ran the real game in a page that taps objects. 10 checks passed, 0 script errors: Area 1 starts with 4 icons, 0 found, no arrow; 3 of 4 found shows no arrow; the 4th shows the arrow; the arrow is not a tappable `.obj`; tapping it loads a placeholder Area 2 with 1 icon, 0 found, none of Area 1's objects or ghosts, and a new scene label; its ghost can be found; no arrow after the last area. Structure change: `main.js` has one `startArea(index)`; `state.onChange` returns an unsubscribe; `state.countFound(ghosts)` replaces the global count; `hints.js` and `ui.js` return a stop function; each area gets a fresh `<svg>`, which drops the old tap listeners. `areas/area2.js` is a placeholder for checkpoint 10. *Not verified:* arrow look, position, and feel on a phone, and Area 1 hints and sound after the change (the hint wait and audio were not re-tested).
 
+- **Dec 5, checkpoint 9 (multi-area plumbing), Developer's phone (Safari), live link.** The first attempt showed no arrow because the change was only on branch `areas` and Pages publishes `main`. Developer chose to merge to `main` (`cfebdc5`); after the rebuild the Developer reported: it works (arrow appears after Area 1 and opens the placeholder Area 2). Checkpoint 9 passed on the phone. Area 1 hint timing and sound after the refactor were not specifically reported.
+
 Format for new entries: use one entry per test: date, checkpoint, device and browser, what happened, what I changed, how I re-verified.
 
 ## Simplification reviews
