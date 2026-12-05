@@ -212,3 +212,11 @@ html, body {
   0%, 100% { transform: translateX(-2px); }
   50%      { transform: translateX(4px); }
 }
+
+/* ---- Objects that appear after an earlier ghost is found (area data: appearsAfter) ---- */
+.obj.pending { display: none; }
+.obj.arrive { animation: arrive 1s ease-out both; }
+@keyframes arrive {
+  0%   { opacity: 0; }
+  100% { opacity: 1; }
+}

@@ -3,7 +3,8 @@
 // Keep the next-area arrow spot (about x 370, y 112) free of tappable objects.
 // Ghost 5: discover (under the water). Ghost 6: match 2 frogs and 2 fish. Ghost 7: match shells,
 // dragonflies, and butterflies. Each pair has its own silhouette and color, so a match is never color alone.
-// Ghost 8 comes later.
+// Ghost 7's creatures appear only after ghost 6 is found (appearsAfter), so a first-time player sees one
+// match puzzle at a time. Ghost 8 comes later.
 
 function lilyPad(r) {
   return `<ellipse rx="${r}" ry="${r * 0.38}" fill="var(--indigo-light)"/>
@@ -69,8 +70,8 @@ export const area2 = {
     // Ghost 6 floats up from the left fish and rests on the far shore, left of the middle.
     { id: 'ghost6', start: { x: 48, y: 184 }, move: { dx: 62, dy: -34 },
       puzzle: { type: 'match', pairs: [['frogA', 'frogB'], ['fishA', 'fishB']] } },
-    // Ghost 7 drifts from a dragonfly and rests on the far shore, right of the middle.
-    { id: 'ghost7', start: { x: 205, y: 118 }, move: { dx: 60, dy: 32 },
+    // Ghost 7 drifts from a butterfly and rests on the far shore, right of the middle.
+    { id: 'ghost7', start: { x: 190, y: 108 }, move: { dx: 75, dy: 42 },
       puzzle: { type: 'match', pairs: [['shellA', 'shellB'], ['dragonflyA', 'dragonflyB'], ['butterflyA', 'butterflyB']] } },
   ],
 
@@ -78,11 +79,15 @@ export const area2 = {
     { id: 'moon', x: 320, y: 50, anim: 'pulse', hit: { cy: 0, r: 30 },
       art: `<circle r="24" fill="var(--ghost)"/><circle cx="-8" cy="-5" r="4.5" fill="#dfe3f5"/><circle cx="8" cy="8" r="3" fill="#dfe3f5"/>` },
 
-    // Sky (ghost 7): dragonflies and butterflies, scattered. The arrow spot (x 370, y 112) stays clear.
-    { id: 'dragonflyA',  x: 55,  y: 55,  anim: 'pulse', hit: { cy: 0, r: 24 }, art: dragonfly() },
-    { id: 'butterflyA',  x: 115, y: 100, anim: 'pulse', hit: { cy: 0, r: 24 }, art: butterfly() },
-    { id: 'butterflyB',  x: 245, y: 60,  anim: 'pulse', hit: { cy: 0, r: 24 }, art: butterfly() },
-    { id: 'dragonflyB',  x: 205, y: 118, anim: 'pulse', hit: { cy: 0, r: 24 }, art: dragonfly() },
+    // Fireflies: warm, small, and just there. Decoys.
+    { id: 'firefly1', x: 70,  y: 90,  anim: 'pulse', hit: { cy: 0, r: 22 }, art: `<circle r="5" fill="var(--warm-yellow)"/>` },
+    { id: 'firefly2', x: 250, y: 100, anim: 'pulse', hit: { cy: 0, r: 22 }, art: `<circle r="4" fill="var(--warm-yellow)"/>` },
+
+    // Sky (ghost 7, appears after ghost 6): dragonflies and butterflies. The arrow spot (x 370, y 112) stays clear.
+    { id: 'dragonflyA',  x: 30,  y: 48,  appearsAfter: 'ghost6', anim: 'pulse', hit: { cy: 0, r: 24 }, art: dragonfly() },
+    { id: 'butterflyA',  x: 125, y: 55,  appearsAfter: 'ghost6', anim: 'pulse', hit: { cy: 0, r: 24 }, art: butterfly() },
+    { id: 'butterflyB',  x: 190, y: 108, appearsAfter: 'ghost6', anim: 'pulse', hit: { cy: 0, r: 24 }, art: butterfly() },
+    { id: 'dragonflyB',  x: 305, y: 112, appearsAfter: 'ghost6', anim: 'pulse', hit: { cy: 0, r: 24 }, art: dragonfly() },
 
     // Fish leaping from the lake (ghost 6).
     { id: 'fishA', x: 48,  y: 184, anim: 'bounce', hit: { cy: 0, r: 24 }, art: fish() },
@@ -98,10 +103,10 @@ export const area2 = {
     { id: 'reedsLeft',  x: 42,  y: 262, anim: 'wiggle', hit: { cy: -26, r: 30 }, art: reeds(1) },
     { id: 'reedsRight', x: 362, y: 262, anim: 'wiggle', hit: { cy: -22, r: 28 }, art: reeds(0.85) },
 
-    // Frogs (ghost 6) and shells (ghost 7), spread along the bank between the reeds.
+    // Frogs (ghost 6) and shells (ghost 7, appear after ghost 6), spread along the bank between the reeds.
     { id: 'frogA',  x: 112, y: 288, anim: 'bounce', hit: { cy: -12, r: 24 }, art: frog() },
-    { id: 'shellA', x: 168, y: 289, anim: 'wiggle', hit: { cy: -13, r: 24 }, art: shell() },
-    { id: 'shellB', x: 285, y: 289, anim: 'wiggle', hit: { cy: -13, r: 24 }, art: shell() },
+    { id: 'shellA', x: 168, y: 289, appearsAfter: 'ghost6', anim: 'wiggle', hit: { cy: -13, r: 24 }, art: shell() },
+    { id: 'shellB', x: 285, y: 289, appearsAfter: 'ghost6', anim: 'wiggle', hit: { cy: -13, r: 24 }, art: shell() },
     { id: 'frogB',  x: 225, y: 288, anim: 'bounce', hit: { cy: -12, r: 24 }, art: frog() },
   ],
 };

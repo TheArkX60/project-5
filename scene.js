@@ -21,7 +21,7 @@ export function renderScene(svg, area, onObjectTap) {
 
   // Each object: halo (the warm glow), art (animated), hit (invisible tap target).
   const objects = area.objects.map(o => `
-    <g class="obj" data-id="${o.id}" transform="translate(${o.x} ${o.y})">
+    <g class="obj${o.appearsAfter ? ' pending' : ''}" data-id="${o.id}" transform="translate(${o.x} ${o.y})">
       <circle class="halo" cy="${o.hit.cy}" r="${o.hit.r * 1.15}" fill="url(#halo)"/>
       <g class="art anim-${o.anim}">${o.art}</g>
       <circle class="hit" cy="${o.hit.cy}" r="${o.hit.r}"/>
@@ -41,6 +41,18 @@ export function renderScene(svg, area, onObjectTap) {
     playTapAnimation(g, obj);
     onObjectTap(obj.id);
   });
+}
+
+// Objects with appearsAfter stay hidden (and untappable) until that ghost is found, so a scene can
+// introduce one puzzle at a time. With fadeIn, they fade in; used for a ghost found during play.
+export function showAvailableObjects(svg, area, state, fadeIn) {
+  for (const o of area.objects) {
+    if (!o.appearsAfter || !state.isFound(o.appearsAfter)) continue;
+    const g = svg.querySelector(`[data-id="${o.id}"]`);
+    if (!g.classList.contains('pending')) continue;
+    g.classList.remove('pending');
+    if (fadeIn) g.classList.add('arrive');
+  }
 }
 
 // Shows the objects in litIds as lit (puzzle progress) and the rest of objectIds as normal.
