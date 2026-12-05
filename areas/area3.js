@@ -3,10 +3,9 @@
 // around the object's own origin (0,0). Keep the next-area arrow spot (about x 370, y 112) free.
 // Everything is round and soft; nothing is sharp or dark. Sets come and go as in Area 2 (appearsAfter / goesAfter).
 // Ghost 9: discover, hidden behind one of five look-alike boulders.
-// Ghost 10: match 2 pairs of cute critters (snails, beetles); the glow-worms, a glow-mushroom and a dozing blob
-// are decoys. The critter set arrives when the boulders leave.
-// Ghost 11: order 5 wall crystals from smallest to largest (scattered, so size is the only cue); a round pearl
-// is the decoy and differs in shape, not only color. The crystals are on the wall from the start, dim and
+// Ghost 10: match 2 pairs of cute critters (snails, beetles); the glow-worms are the decoys. The critter set arrives when the boulders leave.
+// Ghost 11: order 5 wall crystals from smallest to largest (scattered, so size is the only cue). The crystals
+// are on the wall from the start, dim and
 // untappable (wakesAfter), and light up gently when ghost 10 is found, so nothing pops in. The critters settle
 // down, dimmed and untappable (calmAfter), instead of vanishing. The glow-worms are not part of ghost 10's
 // puzzle (decoys until then) and stay awake for the finale.
@@ -51,23 +50,10 @@ const worm = () => `
   <circle cx="-15" cy="-9" r="1.3" fill="var(--navy)"/><circle cx="-10" cy="-9" r="1.3" fill="var(--navy)"/>
   <path d="M-15 -4.5 Q-12.5 -2 -10 -4.5" stroke="var(--navy)" stroke-width="1.2" fill="none" stroke-linecap="round"/>`;
 
-// Decoys: a glow-mushroom and a dozing round blob with closed eyes.
-const glowMushroom = () => `
-  <rect x="-3.5" y="-14" width="7" height="14" rx="3" fill="var(--ghost)" opacity="0.85"/>
-  <path d="M-15 -12 A15 14 0 0 1 15 -12 Z" fill="var(--indigo-light)"/>
-  <circle cx="-6" cy="-19" r="2.4" fill="var(--warm-yellow)"/><circle cx="5" cy="-17" r="2" fill="var(--warm-yellow)"/>`;
-const dozingBlob = () => `
-  <ellipse cy="-11" rx="16" ry="13" fill="var(--indigo-mid)"/>
-  <path d="M-8 -13 Q-5.5 -10 -3 -13 M3 -13 Q5.5 -10 8 -13" stroke="var(--ghost)" stroke-width="1.6" fill="none" stroke-linecap="round"/>
-  <circle cx="-11" cy="-7" r="2.3" fill="var(--warm-peach)" opacity="0.8"/><circle cx="11" cy="-7" r="2.3" fill="var(--warm-peach)" opacity="0.8"/>`;
-
-// Ghost 11's gems: a rounded diamond centered on (0,0) with half-height r; the decoy is a round pearl.
+// Ghost 11's gems: a rounded diamond centered on (0,0) with half-height r.
 const gem = r => `<polygon points="0,${-r} ${r * 0.7},0 0,${r} ${-r * 0.7},0" fill="var(--indigo-light)"
     stroke="var(--indigo-light)" stroke-width="${Math.max(3, r * 0.4)}" stroke-linejoin="round"/>
   <polygon points="${-r * 0.2},${-r * 0.7} ${r * 0.25},${-r * 0.1} ${-r * 0.3},${-r * 0.05}" fill="#b4baf0" opacity="0.8"/>`;
-const pearl = r => `<circle r="${r}" fill="var(--ghost)" opacity="0.9"/>
-  <circle cx="${-r * 0.3}" cy="${-r * 0.3}" r="${r * 0.3}" fill="#dfe3f5"/>`;
-
 export const area3 = {
   name: 'Glowmoss Cave',
   label: 'A cozy glowing cave at night',
@@ -107,16 +93,17 @@ export const area3 = {
 
   // Ghost 9 hides behind the fourth boulder and drifts out and up beside it.
   ghosts: [
-    { id: 'ghost9', start: { x: 262, y: 238 }, move: { dx: 0, dy: -40 },
+    { id: 'ghost9', start: { x: 262, y: 238 }, move: { dx: 23, dy: -35 },
       puzzle: { type: 'discover', target: 'boulder4' } },
-    // Ghost 10 drifts up from the middle of the floor and rests on the wall, above the sleepy blob.
-    { id: 'ghost10', start: { x: 190, y: 250 }, move: { dx: 0, dy: -90 },
+    // The four ghosts end up in one even row (y 203, x 45 to 285) between the wall crystals and the floor critters.
+    // Ghost 10 drifts up from the middle of the floor.
+    { id: 'ghost10', start: { x: 190, y: 250 }, move: { dx: 15, dy: -47 },
       puzzle: { type: 'match', pairs: [['snailA', 'snailB'], ['beetleA', 'beetleB']] } },
-    // Ghost 11 floats out from the biggest crystal and settles on the floor between the sleeping critters.
-    { id: 'ghost11', start: { x: 300, y: 112 }, move: { dx: -95, dy: 93 },
+    // Ghost 11 floats out from the wall crystals.
+    { id: 'ghost11', start: { x: 230, y: 112 }, move: { dx: -105, dy: 91 },
       puzzle: { type: 'order', sequence: ['gem1', 'gem2', 'gem3', 'gem4', 'gem5'] } },
-    // Ghost 12 (finale) drifts up from the first glow-worm and rests at the left of the floor.
-    { id: 'ghost12', start: { x: 190, y: 284 }, move: { dx: -80, dy: -90 },
+    // Ghost 12 (finale) drifts up from the first glow-worm and rests at the left end of the row.
+    { id: 'ghost12', start: { x: 190, y: 284 }, move: { dx: -145, dy: -81 },
       puzzle: { type: 'chain', requires: 'ghost11', parts: [
         { type: 'order', sequence: ['drip2', 'drip3', 'drip1'] },     // small, medium, large
         { type: 'match', pairs: [['wormA', 'wormB']] },
@@ -141,19 +128,16 @@ export const area3 = {
     { id: 'beetleA', x: 120, y: 255, appearsAfter: 'ghost9', calmAfter: 'ghost10', anim: 'bounce', hit: { cy: -10, r: 24 }, art: beetle() },
     { id: 'wormA',   x: 190, y: 284, appearsAfter: 'ghost9', anim: 'wiggle', hit: { cy: -8,  r: 24 }, art: worm() },
     { id: 'snailB',  x: 300, y: 284, appearsAfter: 'ghost9', calmAfter: 'ghost10', anim: 'bounce', hit: { cy: -12, r: 24 }, art: snail() },
-    { id: 'beetleB', x: 355, y: 246, appearsAfter: 'ghost9', calmAfter: 'ghost10', anim: 'bounce', hit: { cy: -10, r: 24 }, art: beetle() },
-    { id: 'wormB',   x: 330, y: 200, appearsAfter: 'ghost9', anim: 'wiggle', hit: { cy: -8,  r: 24 }, art: worm() },
+    { id: 'beetleB', x: 360, y: 255, appearsAfter: 'ghost9', calmAfter: 'ghost10', anim: 'bounce', hit: { cy: -10, r: 24 }, art: beetle() },
+    { id: 'wormB',   x: 255, y: 262, appearsAfter: 'ghost9', anim: 'wiggle', hit: { cy: -8,  r: 24 }, art: worm() },
     // Decoys: single, never part of a pair.
-    { id: 'glowMushroom', x: 235, y: 262, appearsAfter: 'ghost9', calmAfter: 'ghost10', anim: 'pulse', hit: { cy: -12, r: 24 }, art: glowMushroom() },
-    { id: 'dozingBlob',   x: 170, y: 208, appearsAfter: 'ghost9', calmAfter: 'ghost10', anim: 'bounce', hit: { cy: -11, r: 24 }, art: dozingBlob() },
 
     // Wall crystals (ghost 11): sizes grow 1 to 5; positions are scattered so size is the only order cue.
-    // They sit dim and untappable until ghost 10 is found, then light up and stay lit. The pearl is the decoy.
+    // They sit dim and untappable until ghost 10 is found, then light up and stay lit.
     { id: 'gem1', x: 225, y: 118, wakesAfter: 'ghost10', anim: 'pulse', hit: { cy: 0, r: 22 }, art: gem(9) },
     { id: 'gem2', x: 338, y: 160, wakesAfter: 'ghost10', anim: 'pulse', hit: { cy: 0, r: 22 }, art: gem(13) },
     { id: 'gem3', x: 258, y: 78,  wakesAfter: 'ghost10', anim: 'pulse', hit: { cy: 0, r: 24 }, art: gem(17) },
     { id: 'gem4', x: 176, y: 100, wakesAfter: 'ghost10', anim: 'pulse', hit: { cy: 0, r: 26 }, art: gem(22) },
     { id: 'gem5', x: 300, y: 112, wakesAfter: 'ghost10', anim: 'pulse', hit: { cy: 0, r: 30 }, art: gem(27) },
-    { id: 'pearl', x: 282, y: 160, wakesAfter: 'ghost10', anim: 'bounce', hit: { cy: 0, r: 22 }, art: pearl(14) },
   ],
 };
