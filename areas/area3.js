@@ -21,26 +21,44 @@ export const area3 = {
   name: 'Glowmoss Cave',
   label: 'A cozy glowing cave at night',
 
-  // Background art: a smooth cave wall with a round window onto the night lake, soft ceiling drips,
-  // glowing moss patches, and a rounded floor.
+  // Background art: layered rock that darkens toward the edges, an arched cave mouth onto the night lake,
+  // tapering stalactites above and rounded stalagmites below.
   scenery: `
-    <defs><clipPath id="window"><ellipse cx="95" cy="92" rx="62" ry="54"/></clipPath></defs>
-    <rect x="-1500" y="-1500" width="3400" height="3300" fill="var(--indigo)"/>
-    <ellipse cx="95" cy="92" rx="70" ry="62" fill="var(--indigo-mid)"/>
-    <g clip-path="url(#window)">
-      <rect x="0" y="0" width="200" height="200" fill="var(--navy)"/>
-      <circle cx="60" cy="68" r="1.6" fill="var(--ghost)"/><circle cx="120" cy="58" r="1.3" fill="var(--ghost)"/>
-      <circle cx="140" cy="84" r="1.6" fill="var(--ghost)"/><circle cx="82" cy="50" r="1.2" fill="var(--ghost)"/>
-      <path d="M0 108 Q60 98 120 106 T200 104 V200 H0 Z" fill="#232a63"/>
+    <defs>
+      <clipPath id="mouth"><path d="M-40 215 V120 Q-40 50 40 38 Q130 28 150 120 V215 Z"/></clipPath>
+      <radialGradient id="cave-dark" gradientUnits="userSpaceOnUse" cx="215" cy="165" r="300">
+        <stop offset="0.35" stop-color="var(--navy)" stop-opacity="0"/>
+        <stop offset="1" stop-color="var(--navy)" stop-opacity="0.92"/>
+      </radialGradient>
+    </defs>
+    <rect x="-1500" y="-1500" width="3400" height="3300" fill="#252a5c"/>
+    <!-- rough rock: overlapping rounded lumps in slightly different dark tones -->
+    <ellipse cx="250" cy="70" rx="80" ry="46" fill="#2c3268"/><ellipse cx="330" cy="130" rx="60" ry="40" fill="#21265a"/>
+    <ellipse cx="190" cy="140" rx="70" ry="36" fill="#2a3066"/><ellipse cx="380" cy="60" rx="46" ry="34" fill="#2e346c"/>
+    <ellipse cx="60" cy="190" rx="50" ry="30" fill="#2a3066"/><ellipse cx="300" cy="185" rx="64" ry="26" fill="#21265a"/>
+    <!-- the cave mouth: an arch to the outside, with the starry night lake beyond -->
+    <path d="M-48 215 V120 Q-48 42 40 30 Q140 20 160 120 V215 Z" fill="#171c47"/>
+    <g clip-path="url(#mouth)">
+      <rect x="-60" y="0" width="240" height="230" fill="var(--navy)"/>
+      <circle cx="30" cy="70" r="1.6" fill="var(--ghost)"/><circle cx="95" cy="58" r="1.3" fill="var(--ghost)"/>
+      <circle cx="120" cy="92" r="1.6" fill="var(--ghost)"/><circle cx="62" cy="48" r="1.2" fill="var(--ghost)"/>
+      <circle cx="10" cy="100" r="1.2" fill="var(--ghost)"/>
+      <path d="M-60 140 Q10 128 70 138 T180 136 V230 H-60 Z" fill="#232a63"/>
+      <path d="M-60 175 Q20 160 80 172 T180 170 V230 H-60 Z" fill="#1d2252"/>
     </g>
-    <path d="M-1500 -1500 H1900 V12 Q1700 28 1500 12 H60 Q40 36 22 12 Q-20 30 -60 10 H-1500 Z" fill="var(--ground)"/>
-    <rect x="120" y="4" width="22" height="30" rx="11" fill="var(--ground)"/>
-    <rect x="250" y="4" width="26" height="22" rx="13" fill="var(--ground)"/>
-    <rect x="350" y="4" width="20" height="34" rx="10" fill="var(--ground)"/>
-    <ellipse cx="300" cy="150" rx="34" ry="9" fill="var(--ghost)" opacity="0.1"/>
-    <ellipse cx="30" cy="190" rx="26" ry="7" fill="var(--ghost)" opacity="0.1"/>
-    <path d="M-1500 215 H0 Q100 195 200 212 T400 205 H1900 V1800 H-1500 Z" fill="var(--ground)"/>
-    <path d="M-1500 262 H0 Q120 245 240 262 T400 256 H1900 V1800 H-1500 Z" fill="#171c47"/>`,
+    <!-- ceiling: dark, with rounded stalactites that taper -->
+    <path d="M-1500 -1500 H1900 V14 H372 Q366 34 358 52 Q350 34 344 14 H282 Q274 30 266 40 Q258 30 252 14 H160 Q148 30 138 48 Q128 30 120 14 H30 Q22 28 14 38 Q6 28 0 14 H-1500 Z" fill="#161b43"/>
+    <!-- floor: rounded stalagmites rise from the dark floor -->
+    <path d="M-1500 218 H0 Q100 198 200 214 T400 206 H1900 V1800 H-1500 Z" fill="#1a1f4a"/>
+    <path d="M-1500 262 H0 Q120 246 240 262 T400 256 H1900 V1800 H-1500 Z" fill="#141944"/>
+    <path d="M214 214 Q222 190 230 214 Z M236 214 Q240 200 245 214 Z M388 206 Q396 184 404 206 Z" fill="#2a3066"/>
+    <!-- soft glow from a patch of crystals in the back (decoration; not tappable) -->
+    <g opacity="0.8">
+      <polygon points="296,150 302,128 308,150" fill="var(--indigo-light)"/><polygon points="306,150 313,120 320,150" fill="#8a92e0"/>
+      <polygon points="318,150 323,134 328,150" fill="var(--indigo-light)"/>
+      <ellipse cx="312" cy="150" rx="34" ry="10" fill="var(--ghost)" opacity="0.12"/>
+    </g>
+    <rect x="-1500" y="-1500" width="3400" height="3300" fill="url(#cave-dark)"/>`,
 
   // Ghost 9 hides behind the fourth boulder and drifts out and up beside it.
   ghosts: [
