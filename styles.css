@@ -220,3 +220,11 @@ html, body {
   0%   { opacity: 0; }
   100% { opacity: 1; }
 }
+
+/* Leaving: an object fades out when its ghost is found, then is removed (class gone). */
+.obj.leave { animation: leave 1s ease-in both; pointer-events: none; }
+.obj.gone  { display: none; }
+@keyframes leave {
+  0%   { opacity: 1; }
+  100% { opacity: 0; }
+}

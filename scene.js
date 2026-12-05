@@ -43,15 +43,21 @@ export function renderScene(svg, area, onObjectTap) {
   });
 }
 
-// Objects with appearsAfter stay hidden (and untappable) until that ghost is found, so a scene can
-// introduce one puzzle at a time. With fadeIn, they fade in; used for a ghost found during play.
-export function showAvailableObjects(svg, area, state, fadeIn) {
+// Objects can come and go as ghosts are found, so a scene shows one puzzle at a time:
+//   appearsAfter: ghostId  hidden (and untappable) until that ghost is found, then fades in
+//   goesAfter: ghostId     visible until that ghost is found, then fades out and is removed
+// With animate off (a fresh area), nothing fades; it only applies to a ghost found during play.
+export function updateAvailableObjects(svg, area, state, animate) {
   for (const o of area.objects) {
-    if (!o.appearsAfter || !state.isFound(o.appearsAfter)) continue;
     const g = svg.querySelector(`[data-id="${o.id}"]`);
-    if (!g.classList.contains('pending')) continue;
-    g.classList.remove('pending');
-    if (fadeIn) g.classList.add('arrive');
+    if (o.appearsAfter && state.isFound(o.appearsAfter) && g.classList.contains('pending')) {
+      g.classList.remove('pending');
+      if (animate) g.classList.add('arrive');
+    }
+    if (o.goesAfter && state.isFound(o.goesAfter) && !g.classList.contains('leave')) {
+      g.classList.add('leave');
+      setTimeout(() => g.classList.add('gone'), 1000); // after the 1 s fade; a timer, since animationend may never fire
+    }
   }
 }
 

@@ -4,7 +4,10 @@
 // Ghost 5: discover (under the water). Ghost 6: match 2 frogs and 2 fish. Ghost 7: match dragonflies
 // and butterflies. Each pair has its own silhouette and color, so a match is never color alone.
 // Ghost 7's creatures appear only after ghost 6 is found (appearsAfter), so a first-time player sees one
-// match puzzle at a time. Ghost 8 comes later.
+// match puzzle at a time.
+// Each set leaves when its ghost is found (goesAfter) and the next arrives, so the puzzle being solved is
+// always the busiest thing on screen. Ghost 8: order 4 round stones from smallest to largest; the angular
+// rock is a decoy (it differs in shape, not only color).
 
 function lilyPad(r) {
   return `<ellipse rx="${r}" ry="${r * 0.38}" fill="var(--indigo-light)"/>
@@ -42,6 +45,13 @@ const butterfly = () => `
   <path d="M0 0 Q16 6 11 15 Q3 14 0 0 Z" fill="var(--warm-yellow)"/>
   <rect x="-1.5" y="-8" width="3" height="20" rx="1.5" fill="var(--ghost)"/>`;
 
+// Ghost 8's stones: round, growing in size. Centered on (0,0).
+const stone = r => `<ellipse rx="${r}" ry="${r * 0.72}" fill="var(--indigo-light)"/>
+  <ellipse cx="${-r * 0.2}" cy="${-r * 0.22}" rx="${r * 0.55}" ry="${r * 0.3}" fill="#8a92e0" opacity="0.7"/>`;
+// The decoy: an angular rock, clearly not one of the round stones.
+const decoyRock = () => `<polygon points="-18,10 -12,-12 4,-17 18,-4 14,12" fill="var(--indigo-mid)"/>
+  <polygon points="-12,-12 4,-17 2,-4" fill="var(--indigo-light)" opacity="0.6"/>`;
+
 function reeds(s) {
   const stalk = (x, h, lean) => `<path d="M${x * s} 0 Q${(x + lean / 2) * s} ${-h * s / 2} ${(x + lean) * s} ${-h * s}" stroke="var(--indigo-light)" stroke-width="${3 * s}" stroke-linecap="round" fill="none"/>
     <rect x="${(x + lean) * s - 2.5 * s}" y="${-h * s - 7 * s}" width="${5 * s}" height="${12 * s}" rx="${2.5 * s}" fill="var(--indigo-mid)"/>`;
@@ -69,6 +79,9 @@ export const area2 = {
     // Ghost 7 drifts from a butterfly and rests on the far shore, right of the middle.
     { id: 'ghost7', start: { x: 190, y: 108 }, move: { dx: 75, dy: 42 },
       puzzle: { type: 'match', pairs: [['dragonflyA', 'dragonflyB'], ['butterflyA', 'butterflyB']] } },
+    // Ghost 8 rises at the middle of the bank, between the stones.
+    { id: 'ghost8', start: { x: 188, y: 285 }, move: { dx: 0, dy: -17 },
+      puzzle: { type: 'order', sequence: ['stone1', 'stone2', 'stone3', 'stone4'] } },
   ],
 
   objects: [
@@ -80,14 +93,14 @@ export const area2 = {
     { id: 'firefly2', x: 250, y: 100, anim: 'pulse', hit: { cy: 0, r: 22 }, art: `<circle r="4" fill="var(--warm-yellow)"/>` },
 
     // Sky (ghost 7, appears after ghost 6): dragonflies and butterflies. The arrow spot (x 370, y 112) stays clear.
-    { id: 'dragonflyA',  x: 30,  y: 48,  appearsAfter: 'ghost6', anim: 'pulse', hit: { cy: 0, r: 24 }, art: dragonfly() },
-    { id: 'butterflyA',  x: 125, y: 55,  appearsAfter: 'ghost6', anim: 'pulse', hit: { cy: 0, r: 24 }, art: butterfly() },
-    { id: 'butterflyB',  x: 190, y: 108, appearsAfter: 'ghost6', anim: 'pulse', hit: { cy: 0, r: 24 }, art: butterfly() },
-    { id: 'dragonflyB',  x: 305, y: 112, appearsAfter: 'ghost6', anim: 'pulse', hit: { cy: 0, r: 24 }, art: dragonfly() },
+    { id: 'dragonflyA',  x: 30,  y: 48,  appearsAfter: 'ghost6', goesAfter: 'ghost7', anim: 'pulse', hit: { cy: 0, r: 24 }, art: dragonfly() },
+    { id: 'butterflyA',  x: 125, y: 55,  appearsAfter: 'ghost6', goesAfter: 'ghost7', anim: 'pulse', hit: { cy: 0, r: 24 }, art: butterfly() },
+    { id: 'butterflyB',  x: 190, y: 108, appearsAfter: 'ghost6', goesAfter: 'ghost7', anim: 'pulse', hit: { cy: 0, r: 24 }, art: butterfly() },
+    { id: 'dragonflyB',  x: 305, y: 112, appearsAfter: 'ghost6', goesAfter: 'ghost7', anim: 'pulse', hit: { cy: 0, r: 24 }, art: dragonfly() },
 
     // Fish leaping from the lake (ghost 6).
-    { id: 'fishA', x: 48,  y: 184, anim: 'bounce', hit: { cy: 0, r: 24 }, art: fish() },
-    { id: 'fishB', x: 330, y: 184, anim: 'bounce', hit: { cy: 0, r: 24 }, art: fish() },
+    { id: 'fishA', goesAfter: 'ghost6', x: 48,  y: 184, anim: 'bounce', hit: { cy: 0, r: 24 }, art: fish() },
+    { id: 'fishB', goesAfter: 'ghost6', x: 330, y: 184, anim: 'bounce', hit: { cy: 0, r: 24 }, art: fish() },
 
     // Lily pads: one hides the ghost, the others are decoys. All look and respond the same.
     { id: 'padLeft',   x: 105, y: 205, anim: 'bounce', hit: { cy: 0, r: 26 }, art: lilyPad(24) },
@@ -95,12 +108,20 @@ export const area2 = {
     { id: 'padRight',  x: 255, y: 202, anim: 'bounce', hit: { cy: 0, r: 26 }, art: lilyPad(22) },
     { id: 'padFar',    x: 318, y: 232, anim: 'bounce', hit: { cy: 0, r: 26 }, art: lilyPad(24) },
 
+    // Ghost 8's stones (appear after ghost 7). Sizes grow 1 to 4 but the positions are scattered, so size is
+    // the only cue. Hit circles stay inside the 400x300 box.
+    { id: 'stone1', x: 300, y: 276, appearsAfter: 'ghost7', anim: 'bounce', hit: { cy: 0, r: 22 }, art: stone(10) },
+    { id: 'stone2', x: 45,  y: 185, appearsAfter: 'ghost7', anim: 'bounce', hit: { cy: 0, r: 22 }, art: stone(14) },
+    { id: 'stone3', x: 150, y: 274, appearsAfter: 'ghost7', anim: 'bounce', hit: { cy: 0, r: 24 }, art: stone(19) },
+    { id: 'stone4', x: 345, y: 175, appearsAfter: 'ghost7', anim: 'bounce', hit: { cy: 0, r: 27 }, art: stone(25) },
+    { id: 'rockDecoy', x: 225, y: 276, appearsAfter: 'ghost7', anim: 'bounce', hit: { cy: 0, r: 22 }, art: decoyRock() },
+
     // Near bank.
     { id: 'reedsLeft',  x: 42,  y: 262, anim: 'wiggle', hit: { cy: -26, r: 30 }, art: reeds(1) },
     { id: 'reedsRight', x: 362, y: 262, anim: 'wiggle', hit: { cy: -22, r: 28 }, art: reeds(0.85) },
 
     // Frogs (ghost 6), spaced along the bank between the reeds.
-    { id: 'frogA',  x: 112, y: 288, anim: 'bounce', hit: { cy: -12, r: 24 }, art: frog() },
-    { id: 'frogB',  x: 225, y: 288, anim: 'bounce', hit: { cy: -12, r: 24 }, art: frog() },
+    { id: 'frogA', goesAfter: 'ghost6',  x: 112, y: 288, anim: 'bounce', hit: { cy: -12, r: 24 }, art: frog() },
+    { id: 'frogB', goesAfter: 'ghost6',  x: 225, y: 288, anim: 'bounce', hit: { cy: -12, r: 24 }, art: frog() },
   ],
 };

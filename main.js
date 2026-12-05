@@ -2,7 +2,7 @@
 // taps -> puzzles -> state -> reveal + indicator. When an area is fully found, a next-area arrow appears.
 import { area1 } from './areas/area1.js';
 import { area2 } from './areas/area2.js';
-import { renderScene, revealGhost, setLit, celebrate, showNextArrow, showAvailableObjects } from './scene.js';
+import { renderScene, revealGhost, setLit, celebrate, showNextArrow, updateAvailableObjects } from './scene.js';
 import { startHints } from './hints.js';
 import { initAudio, play } from './audio.js';
 import { state } from './state.js';
@@ -50,7 +50,7 @@ function startArea(index) {
       if (result === 'solved') {
         state.markFound(ghost.id);
         revealGhost(svg, ghost);
-        setTimeout(() => showAvailableObjects(svg, area, state, true), 1500); // after the reveal settles
+        setTimeout(() => updateAvailableObjects(svg, area, state, true), 1500); // after the reveal settles
         offer('reveal');
       }
       if (result === 'progress') offer('step', puzzle.litIds().length);
