@@ -24,12 +24,11 @@ export const area2 = {
   name: 'Lantern Lake',
   label: 'A lakeshore at night',
 
-  // Background art: sky, far shore, the lake with a soft moon glow on it, and the near bank.
+  // Background art: sky, far shore, the lake, and the near bank.
   scenery: `
     <rect x="-1500" y="-1500" width="3400" height="1800" fill="var(--navy)"/>
     <path d="M-1500 150 H0 Q70 115 150 140 T300 130 T400 142 H1900 V1800 H-1500 Z" fill="var(--indigo)"/>
     <path d="M-1500 165 H1900 V1800 H-1500 Z" fill="#232a63"/>
-    <ellipse cx="320" cy="200" rx="26" ry="60" fill="var(--indigo-mid)" opacity="0.45"/>
     <path d="M-1500 262 H0 Q100 240 200 258 T400 250 H1900 V1800 H-1500 Z" fill="var(--ground)"/>`,
 
   // Ghost 5 rests on the water, rising from beneath the middle lily pad.
