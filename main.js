@@ -2,6 +2,7 @@
 // taps -> puzzles -> state -> reveal + indicator. When an area is fully found, a next-area arrow appears.
 import { area1 } from './areas/area1.js';
 import { area2 } from './areas/area2.js';
+import { area3 } from './areas/area3.js';
 import { renderScene, revealGhost, setLit, celebrate, showNextArrow, updateAvailableObjects } from './scene.js';
 import { startHints } from './hints.js';
 import { initAudio, play } from './audio.js';
@@ -15,7 +16,7 @@ import { createMatch } from './puzzles/match.js';
 const puzzleModules = { discover: createDiscover, order: createOrder, match: createMatch };
 
 // Play order. A new area is a new data file added here.
-const areas = [area1, area2];
+const areas = [area1, area2, area3];
 
 initAudio(); // the first tap anywhere unlocks sound; nothing plays before it
 
