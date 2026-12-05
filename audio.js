@@ -7,7 +7,7 @@
 
 // C major pentatonic (C5 D5 E5 G5 A5 C6): always sounds pleasant together.
 const NOTE = { C5: 523.25, D5: 587.33, E5: 659.25, G5: 783.99, A5: 880, C6: 1046.5 };
-const STEP_NOTES = [NOTE.C5, NOTE.D5, NOTE.E5, NOTE.G5]; // step n of an order puzzle plays note n: rises as you progress
+const STEP_NOTES = [NOTE.C5, NOTE.D5, NOTE.E5, NOTE.G5, NOTE.A5]; // step n of an order puzzle plays note n: rises as you progress
 
 const MASTER_VOLUME = 0.5;
 
