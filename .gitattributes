@@ -1,0 +1,5 @@
+# Keep line endings consistent: the repository stores text files with LF, whatever the editor or OS uses.
+* text=auto eol=lf
+
+# Binary files are never converted.
+*.woff2 binary

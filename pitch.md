@@ -161,3 +161,14 @@ What could block or derail the project, and how you will find out early.
 - **Sound licenses or quality:** check each license when I choose a sound, and fall back to generated sounds.
 - **Phone performance and touch:** test on a real phone in Phase 2.
 - **Running out of Claude usage:** keep the project documents current so another tool can continue.
+
+
+---
+
+## Changes since this pitch (added by the Agent, Dec 5; the Developer approves the wording)
+
+The sections above are left as written. What changed during the build:
+- **The scout is shown in cutscenes.** The pitch says the scout is never shown on screen. In the built game the Spirit Scout (a ghost in a scout outfit) appears in the two between-area cutscenes and the ending, guiding the ghosts home to a cottage, and is still never shown during puzzles. (Developer decision, Dec 5.)
+- **Scope as built:** 3 areas and 12 ghosts are playable, with discover, order, match, and a chained finale, plus the cutscenes and ending. Not built: the collection screen with tap-to-replay, saving between visits, background music, and any stretch goals.
+- **Schedule:** the five-week map slipped. Area 1 was on a public link from Nov 27 and was the peer-review snapshot on Nov 30; Areas 2-3 and the cutscenes were built after that snapshot, as recorded in `plan.md`.
+- **Palette:** the cave uses darker shades of the same night colors; warm yellow and peach still mark tappable things (they also appear on the Scout's neckerchief and the cottage windows in cutscenes, where nothing is tappable).

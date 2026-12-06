@@ -80,3 +80,18 @@ Unchanged from the pitch, in priority order: 1. fourth area; 2. one or two cause
 - Fredoka (titles): SIL Open Font License 1.1, Copyright 2016 The Fredoka Project Authors. Self-hosted as `fonts/fredoka-latin.woff2` (variable font, latin subset) from the Fontsource npm package `@fontsource-variable/fredoka@5.2.10`; license text in `fonts/FREDOKA-OFL.txt`. License verified from the package's LICENSE file; copyright holders are listed differently on Font Squirrel (Milena Brandao, 2011), so the Fontsource text is used. Nunito not added yet: Fredoka loaded without trouble, and body text falls back to a system sans stack until text is needed.
 - Sound effects: all generated in the browser with the Web Audio API in `audio.js` (sine and triangle tones, one filtered-noise rustle) on a C major pentatonic scale. No sound files, samples or external sources, so there is no license to credit.
 - Sonic 3 & Knuckles and Sonic Mania: referenced for story structure only; no assets or code used.
+
+
+---
+
+## As built (added by the Agent, Dec 5; the Developer approves the wording)
+
+The puzzle plan table above is the plan, not the result. The built puzzles differ in these places:
+- **Ghost 7:** 2 pairs (dragonflies, butterflies), not 3; shells were removed at the Developer's request.
+- **Ghost 10:** 2 pairs (snails, beetles) plus glow-worm decoys, not 3 pairs plus decoys.
+- **Ghost 11:** 5 wall crystals with no decoy (the plan listed an order of 5 objects).
+- **Ghost 12:** the finale chains an order puzzle (3 drips) and a match puzzle (2 glow-worms); the plan said "order + match".
+- **Ghost 8:** 4 stones plus an angular decoy rock, as planned.
+- **Answers to the open questions:** order is shown by size, smallest to largest, with scattered positions in Areas 2-3 so size is the only cue; a match is shown by a shared silhouette and color; hints are an idle glow after 15 s. The Developer has not yet tested these with a first-time player (see `final-checklist.md`).
+- **Sound:** every sound is generated with Web Audio; no external sound files were used, so there are no sound licenses to record.
+- **Font:** Fredoka, SIL Open Font License, self-hosted (`fonts/`).

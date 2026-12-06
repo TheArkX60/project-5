@@ -213,7 +213,14 @@ html, body {
   50%      { transform: translateX(4px); }
 }
 
-/* ---- Objects that appear after an earlier ghost is found (area data: appearsAfter) ---- */
+/* ---- Objects that come and go as ghosts are found (area data: appearsAfter, wakesAfter, goesAfter, calmAfter) ----
+   scene.js sets these classes. Every change fades, so nothing pops in or out.
+     pending  appearsAfter, before its ghost is found: hidden. When found it loses `pending` and fades in (`arrive`).
+     dormant  wakesAfter, before its ghost is found: dim and untappable. When found it lights up and stays.
+     calm     calmAfter, once its ghost is found: dimmed and untappable.
+     leave    goesAfter, once its ghost is found: fades out (untappable), then `gone` removes it. */
+.obj { transition: opacity 1.4s ease; }
+
 .obj.pending { display: none; }
 .obj.arrive { animation: arrive 1s ease-out both; }
 @keyframes arrive {
@@ -221,18 +228,15 @@ html, body {
   100% { opacity: 1; }
 }
 
-/* Leaving: an object fades out when its ghost is found, then is removed (class gone). */
+.obj.dormant { opacity: 0.28; pointer-events: none; }
+.obj.dormant .halo { display: none; }
+
+.obj.calm { opacity: 0.5; pointer-events: none; }
+.obj.calm .halo { display: none; }
+
 .obj.leave { animation: leave 1s ease-in both; pointer-events: none; }
 .obj.gone  { display: none; }
 @keyframes leave {
   0%   { opacity: 1; }
   100% { opacity: 0; }
 }
-
-/* Wake and settle: a dormant object is dim and untappable until its ghost is found, then lights up gently.
-   A calm object settles (dimmed, untappable) once its puzzle is solved. Both fade, so nothing pops. */
-.obj { transition: opacity 1.4s ease; }
-.obj.dormant { opacity: 0.28; pointer-events: none; }
-.obj.dormant .halo { display: none; }
-.obj.calm { opacity: 0.5; pointer-events: none; }
-.obj.calm .halo { display: none; }

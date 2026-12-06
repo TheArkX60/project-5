@@ -16,14 +16,14 @@ When you begin this step, start a fresh chat so its transcript stays clean. For 
 
 ## Intended experience
 
-*Spirit Scouts* is a solo browser game for phones and computers. The player is an unseen scout searching moonlit outdoor areas for lost ghosts. They tap the scenery, see how it responds, and solve small tap puzzles to coax each ghost out. Each ghost plays a short animation with sound and joins their collection.
+*Spirit Scouts* is a solo browser game for phones and computers. The player is a scout (never shown during play; the Spirit Scout appears only in the cutscenes) searching moonlit outdoor areas for lost ghosts. They tap the scenery, see how it responds, and solve small tap puzzles to coax each ghost out. Each ghost plays a short animation with sound and joins their collection.
 
 Per the pitch, the player should:
 - **Notice** that every tap gets a response (small animation and sound).
 - **Feel** curious, calm, and a little proud. There are no timers, no losing, and nothing scary.
 - **Be able to** discover what is tappable, solve the puzzles, find every ghost in the area, and see their count grow.
 
-**Scope of this version (target: peer review, Nov 30).** One complete area (Area 1, 4 ghosts) on a public GitHub Pages link, playable on phone and computer. The full game is 3 areas and 12 ghosts (see `research.md`). Everything marked *Later* below is intentionally not in this version.
+**Scope as built (Dec 5; the final deadline is Dec 7).** Three areas with 12 ghosts, five puzzle types (discover, order, match, and a chain of puzzles for the finale), two short cutscenes and an ending, all on a public GitHub Pages link for phone and computer. This section first described only Area 1 for the Nov 30 peer review; Areas 2-3, match puzzles, and cutscenes were built after it. What was **not** built is listed under *Later* below. What the Developer has **not yet verified** is listed in `final-checklist.md` and must be stated in the breakdown.
 
 ## Behavior and acceptance checks
 
@@ -39,19 +39,27 @@ Status key: **Approved** = Developer decided. **Open** = needs a playable test b
 - Tapping any scenery object gives visible feedback. Tapping empty space does nothing harmful.
 - Check: every tappable object in Area 1 animates when tapped, and makes a sound where sound has been added. Objects not tappable never look tappable (warm glow is reserved for tappable things).
 
-### 3. Ghosts and Area 1 puzzles — Approved (from the research puzzle plan)
+### 3. Ghosts and puzzles — Approved (from the research puzzle plan; built version below)
 
-| Ghost | Type | Twist |
-|---|---|---|
-| 1 | Discover | Obvious glowing object (tutorial) |
-| 2 | Discover | Hidden behind scenery that reacts when tapped |
-| 3 | Order | 3 objects |
-| 4 | Order | 4 objects |
+| Area | Ghost | Type | What the player does |
+|---|---|---|---|
+| 1 Moonlit Meadow | 1 | Discover | Tap the glowing lantern (tutorial) |
+| 1 | 2 | Discover | Tap the big tree; the ghost is behind it |
+| 1 | 3 | Order | 3 mushrooms, smallest to largest |
+| 1 | 4 | Order | 4 stars, smallest to largest |
+| 2 Lantern Lake | 5 | Discover | The middle of four lily pads hides it under the water |
+| 2 | 6 | Match | 2 frogs, 2 fish |
+| 2 | 7 | Match | 2 dragonflies, 2 butterflies (the plan said 3 pairs; shells were removed at the Developer's request) |
+| 2 | 8 | Order | 4 round stones, smallest to largest; an angular rock is a decoy |
+| 3 Glowmoss Cave | 9 | Discover | The fourth of five look-alike boulders hides it |
+| 3 | 10 | Match | 2 snails, 2 beetles; the glow-worms are decoys (the plan said 3 pairs) |
+| 3 | 11 | Order | 5 wall crystals, smallest to largest (the plan had no decoy here) |
+| 3 | 12 | Chain | Order the 3 ceiling drips (small, medium, large), then match the 2 glow-worms |
 
 - Solving a puzzle plays that ghost's reveal (animation plus sound) and marks it found.
-- Check: each of the 4 ghosts can be found by a player who has not seen the game, without help from the developer. Found ghosts stay found until the page is closed.
-- Failure case (Approved): a wrong order tap resets that puzzle gently, with no penalty, message, or loss.
-- The area is complete when all 4 ghosts are found. In this version this shows a small "all found" moment. The between-area story scene is *Later*.
+- Check: each ghost can be found by a player who has not seen the game, without help from the developer. Found ghosts stay found until the page is closed. **Not yet checked with such a player** (see `final-checklist.md`, part E).
+- Failure case (Approved): a wrong tap in an order or match puzzle resets that puzzle gently, with no penalty, message, or loss.
+- An area is complete when all its 4 ghosts are found: a small "all found" moment, then a glowing arrow to the next scene.
 
 ### 4. Discover puzzles — Approved
 - A hidden ghost appears after the player taps the right object (or the right object behind reactive scenery).
@@ -65,13 +73,21 @@ Status key: **Approved** = Developer decided. **Open** = needs a playable test b
 
 ### 5b. Match puzzles — Approved outcome, mechanism being tried (Dec 5)
 - The player finds pairs of identical objects. Tap one (it lights), then tap its twin (the pair locks and stays lit). A wrong second tap un-lights the first pick with no message or penalty; if that tap is itself a pair member it becomes the new first pick. Locked pairs are never lost. Hints point at the twin of the current pick, or the first unmatched object.
-- **Being tried first (Developer default, Dec 5): pairs share a shape and a warm color.** Shapes are distinct (circle, diamond, triangle, square, hexagon), so a pair is never told apart by color alone. Area 2 (re-skinned Dec 5 after the Developer disliked the first look, a grid of small abstract lanterns): ghost 6 matches 2 frogs and 2 fish, ghost 7 matches 2 dragonflies and 2 butterflies (shells were tried and removed at the Developer's request, so ghost 7 has 2 pairs, not the 3 in `research.md`), scattered where they would naturally be (bank, lake, sky). Each kind has its own silhouette and color. **One match set at a time (Developer decision, Dec 5):** ghost 7's creatures stay hidden and untappable until ghost 6 is found, then fade in, so a first-time player sees one match puzzle. Area data marks objects with `appearsAfter: '<ghostId>'` (hidden until that ghost is found, then fades in) and `goesAfter: '<ghostId>'` (fades out and is removed when that ghost is found), so an area shows one puzzle at a time; the previous set leaves as the next arrives (Developer decision, Dec 5). A puzzle can be locked until a ghost is found (`requires` in its config) and puzzles can be chained (`puzzles/chain.js`, used for the Area 3 finale: order the drips, then match the worms). `wakesAfter: '<ghostId>'` (dim and untappable from the start, then lights up and stays) and `calmAfter: '<ghostId>'` (dims and becomes untappable when that puzzle is solved) were added in Area 3 so things arrive and settle without popping (Developer feedback, Dec 5). Ghost 8 (Area 2): order 4 round stones from smallest to largest with an angular rock as the decoy; stone positions are scattered so size is the only cue. Decide by watching someone play and record the result here.
+- **Being tried first (Developer default, Dec 5): pairs share a silhouette and color.** Each kind of object has its own shape and color, so a pair is never told apart by color alone. The first look, a grid of small abstract lanterns, was changed at the Developer's request to scattered creatures where they would naturally be (bank, lake, sky, cave floor). Decide by watching someone play and record the result here.
+
+### 5c. Sets that come and go, locks, and chains (Dec 5; Developer decisions)
+Goal: an area shows one puzzle at a time, and things never pop in or out abruptly. Area data controls it with these fields on an object (all take a ghost id; each takes effect when that ghost is found):
+- `appearsAfter`: hidden and untappable until the ghost is found, then fades in.
+- `wakesAfter`: dim and untappable from the start, then lights up gently and stays.
+- `goesAfter`: visible until the ghost is found, then fades out and is removed.
+- `calmAfter`: normal until the ghost is found, then dims and becomes untappable.
+A puzzle can be locked with `requires: '<ghostId>'` in its config, so taps cannot start it early. Puzzles can be chained (`puzzles/chain.js`): the Area 3 finale is an order puzzle (the drips) and then a match puzzle (the worms). Hints depend on ghost order: they point at the first unfound ghost, which is always one whose objects are already visible and unlocked.
 
 ### 6. Hints — Approved outcome, mechanism Open
 - A stuck player can get help without reading and without penalty.
 - Check: for each unfound ghost, a new player who is stuck can get a nudge toward the right area or objects, and using it has no cost.
 - **Being tried first (Developer decision, Nov 27): idle glow.** After 15 seconds with no tap on a tappable object, the next step toward the first unfound ghost glows and swells (motion, not just color). For an order puzzle it points at the next step, so the hint reveals the sequence one object at a time. Only a tap on a tappable object clears it and restarts the wait (Developer decision: tapping the background shows the player is still stuck, so it must not dismiss the hint). It is free and silent. Idea behind it: a lost ghost unintentionally helping the player find it. A hint button is the fallback if playtesting shows the glow goes unnoticed. The 15 s delay is a first guess to tune by testing.
-- **All found:** when the 4th ghost is found, the indicator glows and white sparkles drift outward after the reveal. The scene stays playable.
+- **All found:** when the last ghost of an area is found, the indicator glows and white sparkles drift outward after the reveal, then the arrow to the next scene appears. The scene stays playable.
 
 ### 7. Collection indicator — Approved
 - A visible, non-text-heavy indicator shows how many of the area's ghosts are found (for example 2 of 4 ghost icons filled in).
@@ -90,12 +106,12 @@ Status key: **Approved** = Developer decided. **Open** = needs a playable test b
 - Little or no reading is required to play. Information is not carried by color alone (tappable things also differ by shape or motion).
 - Check: tested on a real phone and a desktop browser. Sound is part of the intended experience and recommended: every tap response and ghost reveal is designed to be both visual and audible. For this first test, the visual response is the minimum that must work, and sound is added where time allows. Sound-off play must still work: a ghost find is noticeable from animation alone.
 
-### Later (not in this version, kept for the full game)
-Areas 2 and 3 and ghosts 5-12; match puzzles (open: how a pair is shown); the collection screen with tap-to-replay; between-area story scenes and ending; stretch goals (4th area, cause-and-effect puzzles, saving between visits, background music, new ghost designs).
+### Later (not built; kept for the full game)
+The collection screen with tap-to-replay; saving found ghosts between visits; a hint button (the idle glow is the only hint); background music; a fourth area; cause-and-effect puzzles; new ghost designs.
 
 ## Architecture
 
-**Status: Proposed. Needs Developer approval.** Plain HTML, CSS, and JavaScript with SVG shapes, no framework, no build step, hosted on GitHub Pages (as in the pitch).
+**Status: updated by the Agent on Dec 5 to match the built game; needs Developer review.** Plain HTML, CSS, and JavaScript with SVG shapes, no framework, no build step, hosted on GitHub Pages (as in the pitch).
 
 ### Overview
 
@@ -112,11 +128,12 @@ main.js  (starts game, wires input)
    |-- ui.js      (collection indicator)
    |-- hints.js   (idle nudge toward the next step of the first unfound ghost)
    |-- ghost.js   (the ghost's drawing, shared by scene and indicator)
-   '-- areas/area1.js  (data: objects, ghosts, puzzles for the area)
+   |-- areas/     (area1.js, area2.js, area3.js: data for objects, ghosts, puzzles)
+   '-- cutscenes/ (meadowToLake.js, lakeToCave.js, ending.js, parts.js: scene data)
 ```
 
 - **Area data** describes the scenery objects, which are tappable, and the ghosts with their puzzle type and parameters.
-- **Puzzle modules** each own the rules of one puzzle type and report "solved" or "reset".
+- **Puzzle modules** each own the rules of one puzzle type and report 'solved', 'progress', 'reset', or nothing.
 - **Scene** draws whatever the area data says and routes taps to the right object and puzzle.
 
 ### Data and state
@@ -136,7 +153,7 @@ From the pitch (working branding, may change):
 - Palette: night navy `#141B3C`, indigo `#2A2F6B`, soft-white ghosts `#F5F7FF`. Warm yellow `#FFD86B` and peach `#FFB48A` are the only warm colors and mark tappable things.
 - Type: Fredoka for titles, Nunito for text (check font licenses and self-host or load from Google Fonts).
 - Art: simple geometric shapes only; no AI-generated or found art. Ghosts are the brightest element.
-- Sound: free sounds with usable licenses first (record the source and license for each), generated Web Audio sounds as the fallback.
+- Sound: as built, every sound is generated with Web Audio, so there are no sound files and nothing to license.
 - Motion and sound are gentle; nothing sudden or scary.
 
 ### Structure rules
@@ -147,10 +164,14 @@ From the pitch (working branding, may change):
 - The scene is a 400x300 box scaled to fit the screen. Tappable objects stay inside it so they are never cropped; background scenery may bleed past it to fill any screen shape. Each tappable object has an invisible hit circle of at least 44 px on a phone.
 - Shared look (colors, sizes, glow, tap animation) is defined once in CSS variables and shared styles, not repeated per object.
 - Sounds are called by name from `audio.js`; nothing else touches the audio API.
-- Credit every external asset and sound in `research.md` or the breakdown when it is added.
+- Credit every external asset and sound in `research.md` or the breakdown when it is added. As built, the only external asset is the Fredoka font (SIL Open Font License, `fonts/FREDOKA-OFL.txt`).
 
 ### Decisions and changes
 
 - **Scope of first public version:** one full area before building more. Alternatives: three areas, or two. Chosen because the project started late and peer review is Nov 30; one polished area tests the art style and puzzle clarity, the main risks. (Developer decision.)
 - **Data-driven areas and puzzle modules** over hard-coded scenes: a trade-off of slightly more setup now for much cheaper areas 2-3. (Proposed.)
 - **Open puzzle mechanisms** (order display, hints) are left to playable tests so the spec does not claim untested behavior.
+- **Scope grew from one area to three (Developer decision, after the Nov 30 peer-review snapshot):** peer review produced no fixes beyond "finish the game", so the remaining week went to Areas 2 and 3, then cutscenes. The cost is that less of the later content has been tested with a first-time player.
+- **The Spirit Scout appears in cutscenes (Developer decision, Dec 5):** this changes the pitch's "never shown on screen". The scout is still never shown while solving puzzles.
+- **Sets of objects come and go** (section 5c) instead of showing every object at once, after the Developer found Area 2 too crowded. This added four small rules to the area data; a later simplification could merge them.
+- **Page tests live in `tests/`** (added Dec 5) so results can be rerun; they run in desktop headless Chrome only.

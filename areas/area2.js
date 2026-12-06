@@ -80,7 +80,7 @@ export const area2 = {
     { id: 'ghost7', start: { x: 190, y: 108 }, move: { dx: 75, dy: 42 },
       puzzle: { type: 'match', pairs: [['dragonflyA', 'dragonflyB'], ['butterflyA', 'butterflyB']] } },
     // Ghost 8 rises at the middle of the bank, between the stones.
-    { id: 'ghost8', start: { x: 188, y: 285 }, move: { dx: 0, dy: -17 },
+    { id: 'ghost8', start: { x: 188, y: 290 }, move: { dx: 0, dy: -14 },
       puzzle: { type: 'order', sequence: ['stone1', 'stone2', 'stone3', 'stone4'] } },
   ],
 
@@ -118,7 +118,7 @@ export const area2 = {
 
     // Near bank.
     { id: 'reedsLeft',  x: 42,  y: 262, anim: 'wiggle', hit: { cy: -26, r: 30 }, art: reeds(1) },
-    { id: 'reedsRight', x: 362, y: 262, anim: 'wiggle', hit: { cy: -22, r: 28 }, art: reeds(0.85) },
+    { id: 'reedsRight', x: 366, y: 262, anim: 'wiggle', hit: { cy: -22, r: 28 }, art: reeds(0.85) },
 
     // Frogs (ghost 6), spaced along the bank between the reeds.
     { id: 'frogA', goesAfter: 'ghost6',  x: 112, y: 288, anim: 'bounce', hit: { cy: -12, r: 24 }, art: frog() },

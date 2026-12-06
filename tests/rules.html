@@ -1,0 +1,67 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="test-budget" content="10000">
+<title>Puzzle rules</title>
+<pre id="out">running</pre>
+<script type="module">
+// Unit tests for the puzzle modules, with a fake state. See tests/README.md.
+import { createDiscover } from '/puzzles/discover.js';
+import { createOrder } from '/puzzles/order.js';
+import { createMatch } from '/puzzles/match.js';
+import { createChain } from '/puzzles/chain.js';
+
+const log = [];
+const check = (name, ok) => log.push((ok ? 'PASS ' : 'FAIL ') + name);
+const fake = () => { const found = new Set(); return { isFound: id => found.has(id), found }; };
+
+try {
+  // ---- discover
+  { const st = fake(), p = createDiscover({ id: 'g', puzzle: { target: 'tree' } }, st);
+    check('discover: a non-target tap does nothing', p.handleTap('rock') === null);
+    check('discover: the target solves it', p.handleTap('tree') === 'solved');
+    st.found.add('g');
+    check('discover: after it is found, the target does nothing', p.handleTap('tree') === null);
+    check('discover: the hint points at the target', p.nextId() === 'tree'); }
+
+  // ---- order (the reset rule from spec section 5)
+  { const st = fake(), p = createOrder({ id: 'g', puzzle: { sequence: ['a', 'b', 'c'] } }, st);
+    check('order: a stray tap with no progress does nothing', p.handleTap('x') === null);
+    check('order: a correct first step is progress and is lit', p.handleTap('a') === 'progress' && p.litIds().join() === 'a');
+    check('order: the hint points at the next step', p.nextId() === 'b');
+    check('order: a wrong tap resets to zero', p.handleTap('x') === 'reset' && p.litIds().length === 0);
+    p.handleTap('a'); p.handleTap('b');
+    check('order: tapping the first step again restarts at step 1', p.handleTap('a') === 'reset' && p.litIds().join() === 'a');
+    p.handleTap('b');
+    check('order: the last step solves it', p.handleTap('c') === 'solved'); }
+
+  // ---- match (spec section 5b)
+  { const st = fake(), p = createMatch({ id: 'g', puzzle: { pairs: [['a1', 'a2'], ['b1', 'b2'], ['c1', 'c2']] } }, st);
+    check('match: a stray tap with no pick does nothing', p.handleTap('moon') === null);
+    check('match: a first pick is progress and lit', p.handleTap('a1') === 'progress' && p.litIds().join() === 'a1');
+    check('match: the hint after a pick is its twin', p.nextId() === 'a2');
+    check('match: the twin locks the pair', p.handleTap('a2') === 'progress' && p.litIds().join() === 'a1,a2');
+    check('match: with no pick, the hint is the first unmatched object', p.nextId() === 'b1');
+    p.handleTap('b1');
+    check('match: a wrong second tap on a pair member makes it the new pick, locks stay', p.handleTap('c1') === 'reset' && p.litIds().join() === 'a1,a2,c1');
+    check('match: a non-puzzle tap drops the pick, locks stay', p.handleTap('moon') === 'reset' && p.litIds().join() === 'a1,a2');
+    check('match: a locked object with no pick does nothing', p.handleTap('a1') === null);
+    p.handleTap('b1');
+    check('match: the same object twice drops the pick', p.handleTap('b1') === 'reset' && p.litIds().join() === 'a1,a2');
+    p.handleTap('b1'); p.handleTap('b2'); p.handleTap('c2');
+    check('match: the last pair solves it', p.handleTap('c1') === 'solved'); }
+
+  // ---- chain: order then match, built from the other modules
+  { const st = fake(), modules = { order: createOrder, match: createMatch };
+    const p = createChain({ id: 'g', puzzle: { parts: [{ type: 'order', sequence: ['d1', 'd2'] }, { type: 'match', pairs: [['w1', 'w2']] }] } }, st, modules);
+    check('chain: the match part does nothing while the order part is current', p.handleTap('w1') === null);
+    check('chain: the hint starts at the order part', p.nextId() === 'd1');
+    p.handleTap('d1');
+    check('chain: finishing the order part is progress, not solved', p.handleTap('d2') === 'progress');
+    check('chain: the finished part stays lit', p.litIds().join() === 'd1,d2');
+    check('chain: the hint moves to the match part', p.nextId() === 'w1');
+    p.handleTap('w1');
+    check('chain: the last part solves the whole chain', p.handleTap('w2') === 'solved');
+    check('chain: it lists every object it can light', p.ids.join() === 'd1,d2,w1,w2'); }
+} catch (e) { log.push('FAIL exception ' + e); }
+document.getElementById('out').textContent = 'DONE\n' + log.join('\n');
+</script>

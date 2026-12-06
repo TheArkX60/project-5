@@ -1,0 +1,81 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="test-budget" content="10000">
+<title>Area layout and data</title>
+<pre id="out">running</pre>
+<script type="module">
+// Checks every area's data against the layout rules in spec.md (tap targets inside the 400x300 box and at
+// least 44 px, no overlapping tap targets, ghosts not crowded) and that puzzles refer to real objects.
+// Reading the data (not drawing the screen) is enough because the layout is all in the data. See tests/README.md.
+import { area1 } from '/areas/area1.js';
+import { area2 } from '/areas/area2.js';
+import { area3 } from '/areas/area3.js';
+
+const log = [];
+const check = (name, ok) => log.push((ok ? 'PASS ' : 'FAIL ') + name);
+
+const OVERLAP_ALLOWED = 8;   // px two tap circles may overlap
+const GHOST_GAP = 50;        // px between two resting ghosts
+const GHOST_OVER_TARGET = 6; // px a resting ghost may sit over a tap circle
+
+// Collects every object id a puzzle config mentions (chains are searched part by part).
+function puzzleObjectIds(cfg) {
+  if (cfg.type === 'discover') return [cfg.target];
+  if (cfg.type === 'order') return cfg.sequence;
+  if (cfg.type === 'match') return cfg.pairs.flat();
+  if (cfg.type === 'chain') return cfg.parts.flatMap(puzzleObjectIds);
+  return ['(unknown puzzle type ' + cfg.type + ')'];
+}
+
+for (const area of [area1, area2, area3]) {
+  const tag = area.name + ': ';
+  const ghostIds = area.ghosts.map(g => g.id);
+  const objectIds = area.objects.map(o => o.id);
+  const ghostIndex = id => ghostIds.indexOf(id);
+
+  check(tag + 'object ids are unique', new Set(objectIds).size === objectIds.length);
+  check(tag + 'has 4 ghosts and an indicator for each', area.ghosts.length === 4);
+
+  const missing = area.ghosts.flatMap(g => puzzleObjectIds(g.puzzle)).filter(id => !objectIds.includes(id));
+  check(tag + 'every puzzle refers to objects that exist' + (missing.length ? ': ' + missing.join() : ''), missing.length === 0);
+
+  const badRef = area.objects.flatMap(o => ['appearsAfter', 'wakesAfter', 'goesAfter', 'calmAfter']
+    .filter(k => o[k] && ghostIndex(o[k]) < 0).map(k => o.id + '.' + k));
+  const badReq = area.ghosts.filter(g => g.puzzle.requires && ghostIndex(g.puzzle.requires) < 0).map(g => g.id);
+  check(tag + 'availability and requires fields name ghosts in this area' + (badRef.concat(badReq).length ? ': ' + badRef.concat(badReq).join() : ''), badRef.length + badReq.length === 0);
+
+  const out = area.objects.filter(o => {
+    const x = o.x, y = o.y + o.hit.cy, r = o.hit.r;
+    return x - r < 0 || x + r > 400 || y - r < 0 || y + r > 300 || r < 22;
+  }).map(o => o.id);
+  check(tag + 'tap circles are inside the 400x300 box and at least 22 radius' + (out.length ? ': ' + out.join() : ''), out.length === 0);
+
+  // When an object can be tapped, measured in ghosts found so far: from `start` up to (not including) `end`.
+  const window_ = o => ({
+    start: Math.max(o.appearsAfter ? ghostIndex(o.appearsAfter) + 1 : 0, o.wakesAfter ? ghostIndex(o.wakesAfter) + 1 : 0),
+    end: Math.min(o.goesAfter ? ghostIndex(o.goesAfter) + 1 : Infinity, o.calmAfter ? ghostIndex(o.calmAfter) + 1 : Infinity),
+  });
+  const overlaps = [];
+  for (let i = 0; i < area.objects.length; i++) for (let j = i + 1; j < area.objects.length; j++) {
+    const a = area.objects[i], b = area.objects[j], wa = window_(a), wb = window_(b);
+    if (!(wa.start < wb.end && wb.start < wa.end)) continue;   // never tappable at the same time
+    const d = Math.hypot(a.x - b.x, (a.y + a.hit.cy) - (b.y + b.hit.cy));
+    if (d < a.hit.r + b.hit.r - OVERLAP_ALLOWED) overlaps.push(a.id + '/' + b.id);
+  }
+  check(tag + 'no two tap circles that are on screen together overlap by more than ' + OVERLAP_ALLOWED + ' px' + (overlaps.length ? ': ' + overlaps.join() : ''), overlaps.length === 0);
+
+  const rest = area.ghosts.map(g => ({ id: g.id, x: g.start.x + g.move.dx, y: g.start.y + g.move.dy }));
+  let minGap = Infinity;
+  for (let i = 0; i < rest.length; i++) for (let j = i + 1; j < rest.length; j++) minGap = Math.min(minGap, Math.hypot(rest[i].x - rest[j].x, rest[i].y - rest[j].y));
+  check(tag + 'resting ghosts are at least ' + GHOST_GAP + ' px apart (closest: ' + Math.round(minGap) + ')', minGap >= GHOST_GAP);
+
+  const under = [];
+  rest.forEach((g, gi) => area.objects.forEach(o => {
+    if (window_(o).end <= gi + 1) return;   // gone or untappable once this ghost is found
+    const dx = Math.max(Math.abs(o.x - g.x) - 15, 0), dy = Math.max(Math.abs(o.y + o.hit.cy - g.y) - 23, 0);
+    if (Math.hypot(dx, dy) < o.hit.r - GHOST_OVER_TARGET) under.push(g.id + '/' + o.id);
+  }));
+  check(tag + 'no resting ghost sits under a tap circle by more than ' + GHOST_OVER_TARGET + ' px' + (under.length ? ': ' + under.join() : ''), under.length === 0);
+}
+document.getElementById('out').textContent = 'DONE\n' + log.join('\n');
+</script>
