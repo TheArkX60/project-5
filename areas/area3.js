@@ -1,13 +1,13 @@
 // Area 3: Glowmoss Cave, a small cozy cave just past the lake (its round window looks back over the lake).
 // Pure data, same rules as the other areas. Coordinates are in the 400x300 scene box; object art is drawn
 // around the object's own origin (0,0). Keep the next-area arrow spot (about x 370, y 112) free.
-// Everything is round and soft; nothing is sharp or dark. Sets come and go as in Area 2 (appearsAfter / goesAfter).
+// Everything is round and soft; nothing is sharp or dark. Sets come and go as in Area 2 (arrives / retires).
 // Ghost 9: discover, hidden behind one of five look-alike boulders.
 // Ghost 10: match 2 pairs of cute critters (snails, beetles); the glow-worms are the decoys. The critter set arrives when the boulders leave.
 // Ghost 11: order 5 wall crystals from smallest to largest (scattered, so size is the only cue). The crystals
 // are on the wall from the start, dim and
-// untappable (wakesAfter), and light up gently when ghost 10 is found, so nothing pops in. The critters settle
-// down, dimmed and untappable (calmAfter), instead of vanishing. The glow-worms are not part of ghost 10's
+// untappable (arrives from 'dim'), and light up gently when ghost 10 is found, so nothing pops in. The critters settle
+// down, dimmed and untappable (retires to 'dim'), instead of vanishing. The glow-worms are not part of ghost 10's
 // puzzle (decoys until then) and stay awake for the finale.
 // Ghost 12 (finale, chain): tap the three ceiling drips smallest to largest, then match the two glow-worms.
 // Locked until ghost 11 is found (requires), so nothing has to appear or disappear.
@@ -117,27 +117,27 @@ export const area3 = {
     { id: 'drip3', x: 80,  y: 50, anim: 'pulse', hit: { cy: 0, r: 24 }, art: drip(1) },     // medium
 
     // Boulders (ghost 9): five look-alikes; one hides the ghost. They leave once the ghost is found.
-    { id: 'boulder1', x: 38,  y: 262, goesAfter: 'ghost9', anim: 'wiggle', hit: { cy: -16, r: 26 }, art: boulder(24, true) },
-    { id: 'boulder2', x: 112, y: 268, goesAfter: 'ghost9', anim: 'wiggle', hit: { cy: -14, r: 26 }, art: boulder(22, false) },
-    { id: 'boulder3', x: 188, y: 262, goesAfter: 'ghost9', anim: 'wiggle', hit: { cy: -15, r: 26 }, art: boulder(23, true) },
-    { id: 'boulder4', x: 262, y: 266, goesAfter: 'ghost9', anim: 'wiggle', hit: { cy: -15, r: 26 }, art: boulder(24, false) },
-    { id: 'boulder5', x: 336, y: 262, goesAfter: 'ghost9', anim: 'wiggle', hit: { cy: -14, r: 26 }, art: boulder(22, true) },
+    { id: 'boulder1', x: 38,  y: 262, retires: { after: 'ghost9', to: 'gone' }, anim: 'wiggle', hit: { cy: -16, r: 26 }, art: boulder(24, true) },
+    { id: 'boulder2', x: 112, y: 268, retires: { after: 'ghost9', to: 'gone' }, anim: 'wiggle', hit: { cy: -14, r: 26 }, art: boulder(22, false) },
+    { id: 'boulder3', x: 188, y: 262, retires: { after: 'ghost9', to: 'gone' }, anim: 'wiggle', hit: { cy: -15, r: 26 }, art: boulder(23, true) },
+    { id: 'boulder4', x: 262, y: 266, retires: { after: 'ghost9', to: 'gone' }, anim: 'wiggle', hit: { cy: -15, r: 26 }, art: boulder(24, false) },
+    { id: 'boulder5', x: 336, y: 262, retires: { after: 'ghost9', to: 'gone' }, anim: 'wiggle', hit: { cy: -14, r: 26 }, art: boulder(22, true) },
 
     // Critters (ghost 10), scattered over the floor and ledge. They appear after ghost 9 and leave after ghost 10.
-    { id: 'snailA',  x: 55,  y: 284, appearsAfter: 'ghost9', calmAfter: 'ghost10', anim: 'bounce', hit: { cy: -12, r: 24 }, art: snail() },
-    { id: 'beetleA', x: 120, y: 255, appearsAfter: 'ghost9', calmAfter: 'ghost10', anim: 'bounce', hit: { cy: -10, r: 24 }, art: beetle() },
-    { id: 'wormA',   x: 190, y: 284, appearsAfter: 'ghost9', anim: 'wiggle', hit: { cy: -8,  r: 24 }, art: worm() },
-    { id: 'snailB',  x: 300, y: 284, appearsAfter: 'ghost9', calmAfter: 'ghost10', anim: 'bounce', hit: { cy: -12, r: 24 }, art: snail() },
-    { id: 'beetleB', x: 360, y: 255, appearsAfter: 'ghost9', calmAfter: 'ghost10', anim: 'bounce', hit: { cy: -10, r: 24 }, art: beetle() },
-    { id: 'wormB',   x: 255, y: 262, appearsAfter: 'ghost9', anim: 'wiggle', hit: { cy: -8,  r: 24 }, art: worm() },
+    { id: 'snailA',  x: 55,  y: 284, arrives: { after: 'ghost9', from: 'hidden' }, retires: { after: 'ghost10', to: 'dim' }, anim: 'bounce', hit: { cy: -12, r: 24 }, art: snail() },
+    { id: 'beetleA', x: 120, y: 255, arrives: { after: 'ghost9', from: 'hidden' }, retires: { after: 'ghost10', to: 'dim' }, anim: 'bounce', hit: { cy: -10, r: 24 }, art: beetle() },
+    { id: 'wormA',   x: 190, y: 284, arrives: { after: 'ghost9', from: 'hidden' }, anim: 'wiggle', hit: { cy: -8,  r: 24 }, art: worm() },
+    { id: 'snailB',  x: 300, y: 284, arrives: { after: 'ghost9', from: 'hidden' }, retires: { after: 'ghost10', to: 'dim' }, anim: 'bounce', hit: { cy: -12, r: 24 }, art: snail() },
+    { id: 'beetleB', x: 360, y: 255, arrives: { after: 'ghost9', from: 'hidden' }, retires: { after: 'ghost10', to: 'dim' }, anim: 'bounce', hit: { cy: -10, r: 24 }, art: beetle() },
+    { id: 'wormB',   x: 255, y: 262, arrives: { after: 'ghost9', from: 'hidden' }, anim: 'wiggle', hit: { cy: -8,  r: 24 }, art: worm() },
     // Decoys: single, never part of a pair.
 
     // Wall crystals (ghost 11): sizes grow 1 to 5; positions are scattered so size is the only order cue.
     // They sit dim and untappable until ghost 10 is found, then light up and stay lit.
-    { id: 'gem1', x: 225, y: 118, wakesAfter: 'ghost10', anim: 'pulse', hit: { cy: 0, r: 22 }, art: gem(9) },
-    { id: 'gem2', x: 338, y: 160, wakesAfter: 'ghost10', anim: 'pulse', hit: { cy: 0, r: 22 }, art: gem(13) },
-    { id: 'gem3', x: 258, y: 78,  wakesAfter: 'ghost10', anim: 'pulse', hit: { cy: 0, r: 24 }, art: gem(17) },
-    { id: 'gem4', x: 176, y: 100, wakesAfter: 'ghost10', anim: 'pulse', hit: { cy: 0, r: 26 }, art: gem(22) },
-    { id: 'gem5', x: 300, y: 112, wakesAfter: 'ghost10', anim: 'pulse', hit: { cy: 0, r: 30 }, art: gem(27) },
+    { id: 'gem1', x: 225, y: 118, arrives: { after: 'ghost10', from: 'dim' }, anim: 'pulse', hit: { cy: 0, r: 22 }, art: gem(9) },
+    { id: 'gem2', x: 338, y: 160, arrives: { after: 'ghost10', from: 'dim' }, anim: 'pulse', hit: { cy: 0, r: 22 }, art: gem(13) },
+    { id: 'gem3', x: 258, y: 78,  arrives: { after: 'ghost10', from: 'dim' }, anim: 'pulse', hit: { cy: 0, r: 24 }, art: gem(17) },
+    { id: 'gem4', x: 176, y: 100, arrives: { after: 'ghost10', from: 'dim' }, anim: 'pulse', hit: { cy: 0, r: 26 }, art: gem(22) },
+    { id: 'gem5', x: 300, y: 112, arrives: { after: 'ghost10', from: 'dim' }, anim: 'pulse', hit: { cy: 0, r: 30 }, art: gem(27) },
   ],
 };

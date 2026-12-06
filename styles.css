@@ -213,12 +213,12 @@ html, body {
   50%      { transform: translateX(4px); }
 }
 
-/* ---- Objects that come and go as ghosts are found (area data: appearsAfter, wakesAfter, goesAfter, calmAfter) ----
+/* ---- Objects that come and go as ghosts are found (area data: arrives and retires) ----
    scene.js sets these classes. Every change fades, so nothing pops in or out.
-     pending  appearsAfter, before its ghost is found: hidden. When found it loses `pending` and fades in (`arrive`).
-     dormant  wakesAfter, before its ghost is found: dim and untappable. When found it lights up and stays.
-     calm     calmAfter, once its ghost is found: dimmed and untappable.
-     leave    goesAfter, once its ghost is found: fades out (untappable), then `gone` removes it. */
+     pending  arrives from 'hidden', before its ghost is found: hidden. When found it loses `pending` and fades in (`arrive`).
+     dormant  arrives from 'dim', before its ghost is found: dim and untappable. When found it lights up and stays.
+     calm     retires to 'dim', once its ghost is found: dimmed and untappable.
+     leave    retires to 'gone', once its ghost is found: fades out (untappable), then `gone` removes it. */
 .obj { transition: opacity 1.4s ease; }
 
 .obj.pending { display: none; }

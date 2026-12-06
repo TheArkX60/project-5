@@ -21,7 +21,7 @@ export function renderScene(svg, area, onObjectTap) {
 
   // Each object: halo (the warm glow), art (animated), hit (invisible tap target).
   const objects = area.objects.map(o => `
-    <g class="obj${o.appearsAfter ? ' pending' : ''}${o.wakesAfter ? ' dormant' : ''}" data-id="${o.id}" transform="translate(${o.x} ${o.y})">
+    <g class="obj${o.arrives ? ' ' + BEFORE_ARRIVING[o.arrives.from] : ''}" data-id="${o.id}" transform="translate(${o.x} ${o.y})">
       <circle class="halo" cy="${o.hit.cy}" r="${o.hit.r * 1.15}" fill="url(#halo)"/>
       <g class="art anim-${o.anim}">${o.art}</g>
       <circle class="hit" cy="${o.hit.cy}" r="${o.hit.r}"/>
@@ -43,24 +43,34 @@ export function renderScene(svg, area, onObjectTap) {
   });
 }
 
-// Objects can come and go as ghosts are found, so a scene shows one puzzle at a time:
-//   appearsAfter: ghostId  hidden (and untappable) until that ghost is found, then fades in
-//   goesAfter: ghostId     visible until that ghost is found, then fades out and is removed
-//   wakesAfter: ghostId    dim and untappable until that ghost is found, then lights up and stays
-//   calmAfter: ghostId     normal until that ghost is found, then settles: dimmed and untappable
+// Objects can come and go as ghosts are found, so a scene shows one puzzle at a time. Two optional fields:
+//   arrives: { after: ghostId, from: 'hidden' | 'dim' }
+//       not tappable until that ghost is found. Before then it is hidden, or dim; then it fades in, or lights up.
+//   retires: { after: ghostId, to: 'gone' | 'dim' }
+//       tappable until that ghost is found. Then it fades out and is removed, or settles (dimmed, untappable).
 // With animate off (a fresh area), nothing fades; it only applies to a ghost found during play.
+// The matching styles are the pending, dormant, calm, leave, and gone classes in styles.css.
+const BEFORE_ARRIVING = { hidden: 'pending', dim: 'dormant' }; // the class an arriving object wears until its ghost is found
+
 export function updateAvailableObjects(svg, area, state, animate) {
   for (const o of area.objects) {
     const g = svg.querySelector(`[data-id="${o.id}"]`);
-    if (o.appearsAfter && state.isFound(o.appearsAfter) && g.classList.contains('pending')) {
-      g.classList.remove('pending');
-      if (animate) g.classList.add('arrive');
+
+    if (o.arrives && state.isFound(o.arrives.after)) {
+      const waiting = BEFORE_ARRIVING[o.arrives.from];
+      if (g.classList.contains(waiting)) {
+        g.classList.remove(waiting);
+        if (animate && o.arrives.from === 'hidden') g.classList.add('arrive'); // a dim object just brightens (CSS transition)
+      }
     }
-    if (o.wakesAfter && state.isFound(o.wakesAfter)) g.classList.remove('dormant');
-    if (o.calmAfter && state.isFound(o.calmAfter)) g.classList.add('calm');
-    if (o.goesAfter && state.isFound(o.goesAfter) && !g.classList.contains('leave')) {
-      g.classList.add('leave');
-      setTimeout(() => g.classList.add('gone'), 1000); // after the 1 s fade; a timer, since animationend may never fire
+
+    if (o.retires && state.isFound(o.retires.after)) {
+      if (o.retires.to === 'dim') {
+        g.classList.add('calm');
+      } else if (!g.classList.contains('leave')) {
+        g.classList.add('leave');
+        setTimeout(() => g.classList.add('gone'), 1000); // after the 1 s fade; a timer, since animationend may never fire
+      }
     }
   }
 }

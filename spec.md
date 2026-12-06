@@ -76,11 +76,10 @@ Status key: **Approved** = Developer decided. **Open** = needs a playable test b
 - **Being tried first (Developer default, Dec 5): pairs share a silhouette and color.** Each kind of object has its own shape and color, so a pair is never told apart by color alone. The first look, a grid of small abstract lanterns, was changed at the Developer's request to scattered creatures where they would naturally be (bank, lake, sky, cave floor). Decide by watching someone play and record the result here.
 
 ### 5c. Sets that come and go, locks, and chains (Dec 5; Developer decisions)
-Goal: an area shows one puzzle at a time, and things never pop in or out abruptly. Area data controls it with these fields on an object (all take a ghost id; each takes effect when that ghost is found):
-- `appearsAfter`: hidden and untappable until the ghost is found, then fades in.
-- `wakesAfter`: dim and untappable from the start, then lights up gently and stays.
-- `goesAfter`: visible until the ghost is found, then fades out and is removed.
-- `calmAfter`: normal until the ghost is found, then dims and becomes untappable.
+Goal: an area shows one puzzle at a time, and things never pop in or out abruptly. Area data controls it with two optional fields on an object, each naming a ghost and taking effect when that ghost is found:
+- `arrives: { after: '<ghostId>', from: 'hidden' | 'dim' }`: not tappable until that ghost is found. Before then it is hidden (`hidden`) or dim (`dim`); then it fades in or lights up gently and stays.
+- `retires: { after: '<ghostId>', to: 'gone' | 'dim' }`: tappable until that ghost is found. Then it fades out and is removed (`gone`), or dims and becomes untappable (`dim`).
+(These replaced four separate fields, `appearsAfter`, `wakesAfter`, `goesAfter`, and `calmAfter`, in the Phase 5 simplification; behavior is unchanged.)
 A puzzle can be locked with `requires: '<ghostId>'` in its config, so taps cannot start it early. Puzzles can be chained (`puzzles/chain.js`): the Area 3 finale is an order puzzle (the drips) and then a match puzzle (the worms). Hints depend on ghost order: they point at the first unfound ghost, which is always one whose objects are already visible and unlocked.
 
 ### 6. Hints — Approved outcome, mechanism Open
@@ -173,5 +172,5 @@ From the pitch (working branding, may change):
 - **Open puzzle mechanisms** (order display, hints) are left to playable tests so the spec does not claim untested behavior.
 - **Scope grew from one area to three (Developer decision, after the Nov 30 peer-review snapshot):** peer review produced no fixes beyond "finish the game", so the remaining week went to Areas 2 and 3, then cutscenes. The cost is that less of the later content has been tested with a first-time player.
 - **The Spirit Scout appears in cutscenes (Developer decision, Dec 5):** this changes the pitch's "never shown on screen". The scout is still never shown while solving puzzles.
-- **Sets of objects come and go** (section 5c) instead of showing every object at once, after the Developer found Area 2 too crowded. This added four small rules to the area data; a later simplification could merge them.
+- **Sets of objects come and go** (section 5c) instead of showing every object at once, after the Developer found Area 2 too crowded. This added four small rules to the area data, which the Phase 5 simplification merged into two (`arrives` and `retires`).
 - **Page tests live in `tests/`** (added Dec 5) so results can be rerun; they run in desktop headless Chrome only.

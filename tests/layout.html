@@ -39,10 +39,11 @@ for (const area of [area1, area2, area3]) {
   const missing = area.ghosts.flatMap(g => puzzleObjectIds(g.puzzle)).filter(id => !objectIds.includes(id));
   check(tag + 'every puzzle refers to objects that exist' + (missing.length ? ': ' + missing.join() : ''), missing.length === 0);
 
-  const badRef = area.objects.flatMap(o => ['appearsAfter', 'wakesAfter', 'goesAfter', 'calmAfter']
-    .filter(k => o[k] && ghostIndex(o[k]) < 0).map(k => o.id + '.' + k));
+  const badRef = area.objects.flatMap(o => ['arrives', 'retires']
+    .filter(k => o[k] && ghostIndex(o[k].after) < 0).map(k => o.id + '.' + k));
+  const badStyle = area.objects.filter(o => (o.arrives && !['hidden', 'dim'].includes(o.arrives.from)) || (o.retires && !['gone', 'dim'].includes(o.retires.to))).map(o => o.id);
   const badReq = area.ghosts.filter(g => g.puzzle.requires && ghostIndex(g.puzzle.requires) < 0).map(g => g.id);
-  check(tag + 'availability and requires fields name ghosts in this area' + (badRef.concat(badReq).length ? ': ' + badRef.concat(badReq).join() : ''), badRef.length + badReq.length === 0);
+  check(tag + 'arrives, retires, and requires name ghosts in this area, with a known style' + (badRef.concat(badReq, badStyle).length ? ': ' + badRef.concat(badReq, badStyle).join() : ''), badRef.length + badReq.length + badStyle.length === 0);
 
   const out = area.objects.filter(o => {
     const x = o.x, y = o.y + o.hit.cy, r = o.hit.r;
@@ -52,8 +53,8 @@ for (const area of [area1, area2, area3]) {
 
   // When an object can be tapped, measured in ghosts found so far: from `start` up to (not including) `end`.
   const window_ = o => ({
-    start: Math.max(o.appearsAfter ? ghostIndex(o.appearsAfter) + 1 : 0, o.wakesAfter ? ghostIndex(o.wakesAfter) + 1 : 0),
-    end: Math.min(o.goesAfter ? ghostIndex(o.goesAfter) + 1 : Infinity, o.calmAfter ? ghostIndex(o.calmAfter) + 1 : Infinity),
+    start: o.arrives ? ghostIndex(o.arrives.after) + 1 : 0,
+    end: o.retires ? ghostIndex(o.retires.after) + 1 : Infinity,
   });
   const overlaps = [];
   for (let i = 0; i < area.objects.length; i++) for (let j = i + 1; j < area.objects.length; j++) {
