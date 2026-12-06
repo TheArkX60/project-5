@@ -11,6 +11,9 @@ const FIRST = 600;              // when the first ghost starts to walk in
 const WALK = 3800;              // how long each ghost takes to reach the door
 const DOOR_X = 300;
 
+// When ghost i reaches the door (its sound plays then, and it is out of sight a moment later).
+const arrivalMs = i => FIRST + i * STAGGER + WALK + 150;
+
 // Ghost i walks in from the left along the path, shrinks at the door, and goes inside.
 function ghostTrack(i) {
   const delay = FIRST + i * STAGGER;
@@ -69,10 +72,10 @@ export const ending = {
       { t: 0, r: 0 }, { t: 7900, r: 0 }, { t: 8200, r: -24 }, { t: 8500, r: 10 }, { t: 8800, r: -24 }, { t: 9100, r: 0 }, { t: TOTAL, r: 0 },
     ] },
   ],
-  // One note for every ghost as it goes in (the five rising notes, repeated: a little tune as the line goes in),
-  // then the warm chord for the last one.
+  // One rising note for every ghost as it reaches the door. The 12th and last ghost gets the highest note, and the
+  // warm chord lands with it, so by the top note everyone is inside and nothing plays after.
   sounds: [
-    ...Array.from({ length: GHOSTS }, (_, i) => ({ at: FIRST + i * STAGGER + WALK + 300, name: 'step', arg: (i % 5) + 1 })),
-    { at: FIRST + (GHOSTS - 1) * STAGGER + WALK + 700, name: 'allFound' },
+    ...Array.from({ length: GHOSTS }, (_, i) => ({ at: arrivalMs(i), name: 'climb', arg: i + 1 })),
+    { at: arrivalMs(GHOSTS - 1), name: 'allFound' },
   ],
 };

@@ -24,7 +24,7 @@ function framesFor(points, duration) {
     if (p.y !== undefined) y = p.y;
     if (p.s !== undefined) s = p.s;
     if (p.o !== undefined) o = p.o;
-    const frame = { offset: p.t / duration, opacity: o };
+    const frame = { offset: p.t / duration, opacity: o, easing: 'ease-in-out' }; // smooth each movement, not the whole timeline
     if (x !== undefined) frame.transform = `translate(${x}px, ${y}px) scale(${s})`;
     return frame;
   });
@@ -42,9 +42,9 @@ export function playCutscene(svg, scene, onDone) {
     // A rotate track (points with r, in degrees) turns an element about its own bottom middle, like a hat tipping.
     if (t.rotate) { el.style.transformBox = 'fill-box'; el.style.transformOrigin = '50% 100%'; }
     const frames = t.rotate
-      ? t.points.map(p => ({ offset: p.t / t.duration, transform: `rotate(${p.r}deg)` }))
+      ? t.points.map(p => ({ offset: p.t / t.duration, transform: `rotate(${p.r}deg)`, easing: 'ease-in-out' }))
       : framesFor(t.points, t.duration);
-    return el.animate(frames, { duration: t.duration, fill: 'both', easing: 'ease-in-out' });
+    return el.animate(frames, { duration: t.duration, fill: 'both', easing: 'linear' }); // linear overall, so the timers that play sounds match the picture
   });
   const total = Math.max(...scene.tracks.map(t => t.duration));
 

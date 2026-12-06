@@ -9,6 +9,10 @@
 const NOTE = { C5: 523.25, D5: 587.33, E5: 659.25, G5: 783.99, A5: 880, C6: 1046.5 };
 const STEP_NOTES = [NOTE.C5, NOTE.D5, NOTE.E5, NOTE.G5, NOTE.A5]; // step n of an order puzzle plays note n: rises as you progress
 
+// The ending's climb: one note per ghost going into the house, rising up the pentatonic scale from A3 so that the
+// 12th (the last ghost) is the highest note, C6.
+const CLIMB_NOTES = [220, 261.63, 293.66, 329.63, 392, 440, NOTE.C5, NOTE.D5, NOTE.E5, NOTE.G5, NOTE.A5, NOTE.C6];
+
 const MASTER_VOLUME = 0.5;
 
 let ctx = null;
@@ -105,7 +109,7 @@ function rustle({ delay = 0, dur = 0.35, gain = 0.18 }) {
   src.start(t0);
 }
 
-// Named sounds. `arg` is the animation name for 'tap' and the step number (1, 2, ...) for 'step'.
+// Named sounds. `arg` is the animation name for 'tap', the step number (1, 2, ...) for 'step', and the ghost number for 'climb'.
 const SOUNDS = {
   // Plain tap response, matched to the object's animation.
   tap(anim) {
@@ -119,6 +123,12 @@ const SOUNDS = {
   step(n) {
     const f = STEP_NOTES[Math.min(n, STEP_NOTES.length) - 1];
     tone({ freq: f, type: 'triangle', dur: 0.5, gain: 0.22 });
+  },
+
+  // A note of the ending's climb: n = 1 (lowest) to 12 (highest).
+  climb(n) {
+    const f = CLIMB_NOTES[Math.min(Math.max(n, 1), CLIMB_NOTES.length) - 1];
+    tone({ freq: f, type: 'triangle', dur: 0.5, gain: 0.2 });
   },
 
   // A gentle reset: two soft falling notes, nothing harsh.
