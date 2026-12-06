@@ -96,7 +96,7 @@ A puzzle can be locked with `requires: '<ghostId>'` in its config, so taps canno
 - Short wordless scenes play when an area is complete and the player taps the glowing arrow: meadow to lake, lake to cave, and the ending. Tapping a scene skips it (a tap in the first 0.4 s is ignored); with reduced motion it jumps to its end and moves on.
 - **The Spirit Scout appears (Developer decision):** a regular ghost in a scout outfit (round hat with a band, neckerchief). He appears only in cutscenes, never in the puzzles. This changes the pitch, which said the scout is never shown on screen. One ghost points the way (a sparkle trail toward a faraway glow), the Scout tips his hat, and they drift off. In the ending he leads all twelve ghosts home to a cozy, rounded cottage under the moon, the windows light as they go in, and he waves his hat at the player; then a replay arrow (a page reload) appears.
 - Sound reuses the existing generated sounds only, with no music (Developer decision): a sparkle for the trail, the pulse tap for the tipped hat, a rising note for each of the 12 ghosts going into the house, climbing so the last ghost gets the highest note with the all-found chord and nothing plays after (Developer's idea), timed from the scene data to the moment each ghost reaches the door.
-- Each scene is data in `cutscenes/*.js`; `cutscenes.js` plays it with the Web Animations API and uses timers so a scene cannot get stuck.
+- Each scene is data in `cutscenes/*.js`; the two between-area scenes are built by one shared helper (`crossing.js`) from their own scenery, glow, and ghost positions, so their timing, hat tip, sounds, and sparkle trail cannot drift apart. `cutscenes.js` plays a scene with the Web Animations API and uses timers so it cannot get stuck.
 - Check: scenes start only from the arrow, can always be skipped, never block the game, and contain no text.
 
 ### 8. Accessibility and responsiveness — Approved
@@ -128,7 +128,7 @@ main.js  (starts game, wires input)
    |-- hints.js   (idle nudge toward the next step of the first unfound ghost)
    |-- ghost.js   (the ghost's drawing, shared by scene and indicator)
    |-- areas/     (area1.js, area2.js, area3.js: data for objects, ghosts, puzzles)
-   '-- cutscenes/ (meadowToLake.js, lakeToCave.js, ending.js, parts.js: scene data)
+   '-- cutscenes/ (meadowToLake.js, lakeToCave.js, ending.js: scene data; crossing.js builds the two between-area scenes; parts.js: shared helpers)
 ```
 
 - **Area data** describes the scenery objects, which are tappable, and the ghosts with their puzzle type and parameters.
