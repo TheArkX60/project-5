@@ -1,3 +1,264 @@
+commit 35cfda75daea04c35575c3750f46fe55d03073a4
+Date:   2026-12-05 18:49:17 -0600
+Author: Noah Rutledge
+
+Save Phase 5 transcript (Areas 2-3, cutscenes, logo, tests, wrap-up)
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+----
+
+commit 7aede64ec626ac0a50d36a3ac270a33d16b3ce01
+Date:   2026-12-05 18:41:53 -0600
+Author: Noah Rutledge
+
+Make the header logo badge 1.5x larger without growing the header
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+----
+
+commit d9c39c23f91b3d2afce722a6aaf7bec330c2b237
+Date:   2026-12-05 18:37:02 -0600
+Author: Noah Rutledge
+
+Add the Spirit Scouts logo: badge with the Scout ghost, favicon, header badge, responsive test
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+----
+
+commit e2bcd811d560836a559aadd572a53e0f601197e0
+Date:   2026-12-05 18:25:05 -0600
+Author: Noah Rutledge
+
+Simplify: build both crossing cutscenes from one helper (crossing.js)
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+----
+
+commit 05e80cdcd25aec14d1159123d09681c8f82f5835
+Date:   2026-12-05 18:20:48 -0600
+Author: Noah Rutledge
+
+Simplify: merge four availability fields into two (arrives, retires); behavior unchanged, all tests pass
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+----
+
+commit 39dc40d4d885d981a819f04b5b02b0e240818c85
+Date:   2026-12-05 18:16:23 -0600
+Author: Noah Rutledge
+
+Phase 5 review: update docs, add tests/, merge availability CSS, add .gitattributes; fix two Area 2 layout overlaps the tests found
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+----
+
+commit 05733cb6b9edcb2baadc23a696ab83b24fdf24a5
+Date:   2026-12-05 18:09:44 -0600
+Author: Noah Rutledge
+
+Record Developer's playthrough report and the Phase 5 simplification review findings
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+----
+
+commit b590fc1064e4a70e8be2db9d9bae6d1f705762df
+Date:   2026-12-05 18:04:44 -0600
+Author: Noah Rutledge
+
+Add final playthrough checklist (all boxes unchecked for the Developer)
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+----
+
+commit 192ac1b256048c19e64890b8db18e84bad277860
+Date:   2026-12-05 18:01:51 -0600
+Author: Noah Rutledge
+
+Ending: linear timeline so sounds match the picture; rising climb that peaks with the last ghost
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+----
+
+commit 1016ad7126d558cdf92dd2351fafe629f6111844
+Date:   2026-12-05 17:56:52 -0600
+Author: Noah Rutledge
+
+Cutscenes: proper replay arrow, a sound for every ghost, eight ghosts in the lake scene
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+----
+
+commit 9bf9c9169bcfb7a28d86de0a50aea0d3a3299551
+Date:   2026-12-05 17:34:48 -0600
+Author: Noah Rutledge
+
+Cutscenes and ending: the Spirit Scout guides the ghosts
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+----
+
+commit 7852a852da2e0347435cdf8553a94eea72590ca8
+Date:   2026-12-05 17:22:56 -0600
+Author: Noah Rutledge
+
+Area 3: declutter the final cave (remove pearl, mushroom, blob; even row of ghosts)
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+----
+
+commit c8d61bd00b9c0439db51cfc1d5c93f237310c9df
+Date:   2026-12-05 17:17:45 -0600
+Author: Noah Rutledge
+
+Checkpoint 16: ghost 12 finale (order the drips, then match the worms); chain puzzle
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+----
+
+commit 3dc7c2e554b0aa55ebe3d0a4749360cc3a64f95d
+Date:   2026-12-05 17:10:31 -0600
+Author: Noah Rutledge
+
+Area 3: wall crystals wake up when ghost 10 is found; critters settle instead of vanishing
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+----
+
+commit 940f084f8ac3481e40f184a9d14917de0a090baa
+Date:   2026-12-05 17:02:59 -0600
+Author: Noah Rutledge
+
+Checkpoint 15: ghost 11 order puzzle with five gems and a pearl decoy
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+----
+
+commit 82fcdf8c8e5f72f3982cabca65ef9b75a1bb74f6
+Date:   2026-12-05 16:57:05 -0600
+Author: Noah Rutledge
+
+Checkpoint 14: ghost 10 match puzzle with cave critters and decoys
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+----
+
+commit 9e0162fbb20adafa75ca97ec0e06d923d5365540
+Date:   2026-12-05 16:50:49 -0600
+Author: Noah Rutledge
+
+Area 3: give the cave a cave look (dark edges, arch mouth, stalactites)
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+----
+
+commit 654a234a308eeb3cf9004c15637f93d22a3dc87f
+Date:   2026-12-05 16:47:54 -0600
+Author: Noah Rutledge
+
+Checkpoint 13: Glowmoss Cave scenery and ghost 9
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+----
+
+commit e003d4e2564d3a62ec3308a9624fd1f0491baeeb
+Date:   2026-12-05 16:40:50 -0600
+Author: Noah Rutledge
+
+Checkpoint 12: ghost 8 stepping stones with decoy; earlier sets fade away
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+----
+
+commit 4ae8ec48964de0d9a322f1893333db6c4aeee8a1
+Date:   2026-12-05 16:35:36 -0600
+Author: Noah Rutledge
+
+Remove shells; ghost 7 is two pairs (dragonflies, butterflies)
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+----
+
+commit d64af54f43f12e0c2126d6da11e59953160cb2f9
+Date:   2026-12-05 16:29:33 -0600
+Author: Noah Rutledge
+
+Declutter Area 2: fireflies back, ghost 7's set appears after ghost 6
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+----
+
+commit 56ec02c00de8b0ef5b99763f47b31caf6cd1ea88
+Date:   2026-12-05 16:21:36 -0600
+Author: Noah Rutledge
+
+Re-skin match puzzles as lakeshore creatures; scatter layout
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+----
+
+commit 5002ac9116a04d2a9b408a877d5893c534c472b8
+Date:   2026-12-05 16:08:25 -0600
+Author: Noah Rutledge
+
+Checkpoint 11: match puzzle, lantern pairs, ghosts 6 and 7
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+----
+
+commit 148d7b4e6288fdd014d393654e1df5cd0d2ffc21
+Date:   2026-12-05 16:04:20 -0600
+Author: Noah Rutledge
+
+Remove moon reflection oval from Area 2
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+----
+
+commit 87132b6df6e0941cbed20cac7efbd17088d52b30
+Date:   2026-12-05 16:00:35 -0600
+Author: Noah Rutledge
+
+Checkpoint 10: Lantern Lake scenery and ghost 5 (hidden under the water)
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+----
+
+commit 1a0f94d1910b19e504976e01cde6d36250936ad6
+Date:   2026-12-05 15:55:30 -0600
+Author: Noah Rutledge
+
+Log checkpoint 9 phone test
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+----
+
+commit cfebdc5a50f2f5c51c3f843ed14846cd9e82fde1
+Date:   2026-12-05 15:48:55 -0600
+Author: Noah Rutledge
+
+Merge areas: multi-area plumbing (checkpoint 9)
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+----
+
+commit 72c5adc440f99b91083a65f25716ee748a8f030f
+Date:   2026-12-05 15:47:06 -0600
+Author: Noah Rutledge
+
+Checkpoint 9: multi-area plumbing, next-area arrow, placeholder Area 2
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+----
+
+commit 2d2f7eed34654db13bca7e8a50a1f5e0cb52e5fe
+Date:   2026-11-30 14:27:49 -0600
+Author: Noah Rutledge
+
+Update commit log export, final Week 5 snapshot
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+----
+
 commit 2349a75f7347f972cdb56f9dfa1e52187ebaab3c
 Date:   2026-11-30 14:27:48 -0600
 Author: Noah Rutledge
