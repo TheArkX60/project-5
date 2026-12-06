@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="64" height="64" role="img" aria-label="Spirit Scouts logo: a round scout badge with a ghost in a scout hat">
+  
+  <defs>
+    <clipPath id="disc"><circle cx="120" cy="120" r="100"/></clipPath>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#F5F7FF" stop-opacity="0.35"/><stop offset="1" stop-color="#F5F7FF" stop-opacity="0"/></radialGradient>
+  </defs>
+  <!-- the felt badge, its night-sky face, and the stitched border -->
+  <circle cx="120" cy="120" r="116" fill="#2A2F6B"/>
+  <circle cx="120" cy="120" r="108" fill="none" stroke="#FFD86B" stroke-width="3.2" stroke-dasharray="7 5.5" stroke-linecap="round"/>
+  <circle cx="120" cy="120" r="100" fill="#141B3C"/>
+  <g clip-path="url(#disc)">
+    <circle cx="68" cy="62" r="1.8" fill="#F5F7FF"/><circle cx="176" cy="70" r="1.5" fill="#F5F7FF"/>
+    <circle cx="52" cy="120" r="1.4" fill="#F5F7FF"/><circle cx="190" cy="168" r="1.7" fill="#F5F7FF"/>
+    <path d="M0 196 Q60 168 120 190 T240 184 V240 H0 Z" fill="#2A2F6B"/>
+    <path d="M0 214 Q80 196 150 210 T240 206 V240 H0 Z" fill="#3C4390"/>
+  </g>
+  
+  <!-- the ghost: a soft glow, the body, the face, and (for the scout) the hat and neckerchief -->
+  <circle cx="120" cy="128" r="62" fill="url(#glow)"/>
+  <g transform="translate(120 128) scale(3.0)">
+    <path d="M-15 20 V-5 A15 15 0 0 1 15 -5 V20 Q11.25 27 7.5 20 T0 20 T-7.5 20 T-15 20 Z" fill="#F5F7FF"/>
+    <circle cx="-5" cy="-4" r="2.3" fill="#141B3C"/><circle cx="5" cy="-4" r="2.3" fill="#141B3C"/>
+    <path d="M-3.5 3 Q0 6.5 3.5 3" fill="none" stroke="#141B3C" stroke-width="1.6" stroke-linecap="round"/>
+    <polygon points="-9,6 9,6 0,17" fill="#FFD86B"/><circle cx="0" cy="11" r="1.6" fill="#141B3C"/>
+    <ellipse cx="0" cy="-19" rx="16" ry="3.6" fill="#5A62B8"/>
+    <path d="M-10 -19 Q-10 -33 0 -33 Q10 -33 10 -19 Z" fill="#5A62B8"/>
+    <rect x="-10" y="-24" width="20" height="3.4" fill="#FFB48A"/>
+  </g>
+</svg>

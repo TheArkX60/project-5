@@ -20,6 +20,7 @@ It prints one `PASS` or `FAIL` line per check and ends with `ALL PASSED` or the 
 |---|---|
 | `rules.html` | The puzzle modules (discover, order, match, chain) with a fake state: every rule in `spec.md` sections 4-5c, including the reset rules and hints. |
 | `layout.html` | Every area's data: object ids are unique; puzzles refer to real objects; tap circles are inside the 400x300 box and at least 22 radius (44 px); no two tap circles that are on screen together overlap; resting ghosts are 50 px apart and not under a tap circle. |
+| `responsive.html` | The real game at five screen sizes (small and normal phone portrait, phone landscape, tablet, desktop): nothing scrolls sideways, the header never overlaps the scene, the scene fills the rest of the screen, and the logo badge in the header loads. It also prints the measured header and scene sizes. |
 | `playthrough.html` | The real game, tapped from the first tap to the ending: every ghost, wrong taps, decoys, sets that come and go, the finale lock, both cutscenes (skip and run to the end), the ending's sound timing, and that no script errors happen. |
 
 ## What they do not check

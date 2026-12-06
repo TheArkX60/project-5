@@ -204,6 +204,13 @@ html, body {
   font-weight: 600;
   line-height: 1.1;
 }
+/* The round logo badge (no text) in front of the title; sized to the text so the header does not grow. */
+.title-badge {
+  height: 1em;
+  width: 1em;
+  vertical-align: -0.14em;
+  margin-right: 0.3em;
+}
 
 /* ---- Next-area arrow (appears when an area is complete) ---- */
 .next-arrow { cursor: pointer; }

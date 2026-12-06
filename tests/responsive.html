@@ -1,0 +1,42 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="test-budget" content="30000">
+<title>Responsive layout</title>
+<pre id="out">running</pre>
+<div id="frames"></div>
+<script type="module">
+// Loads the real game at several screen sizes and checks the layout rules in spec.md section 8: nothing scrolls
+// sideways or is cut off, the header never overlaps the scene, and the logo badge in the header loads.
+// INFO lines report the measured sizes. See tests/README.md.
+const log = [];
+const check = (name, ok) => log.push((ok ? 'PASS ' : 'FAIL ') + name);
+const info = text => log.push('INFO ' + text);
+const wait = ms => new Promise(r => setTimeout(r, ms));
+
+const SIZES = [
+  ['phone portrait', 390, 700], ['small phone portrait', 360, 640], ['phone landscape', 700, 390],
+  ['tablet portrait', 820, 1180], ['desktop', 1200, 800],
+];
+
+for (const [name, w, h] of SIZES) {
+  const frame = document.createElement('iframe');
+  frame.width = w; frame.height = h; frame.style.cssText = 'border:0;display:block';
+  frame.src = '/index.html';
+  document.getElementById('frames').appendChild(frame);
+  await new Promise(r => { frame.onload = r; });
+  await wait(300);
+  try {
+    const d = frame.contentDocument, win = frame.contentWindow;
+    const hud = d.getElementById('hud').getBoundingClientRect();
+    const scene = d.getElementById('scene').getBoundingClientRect();
+    const tag = name + ' (' + w + 'x' + h + '): ';
+    check(tag + 'nothing scrolls sideways', d.documentElement.scrollWidth <= win.innerWidth);
+    check(tag + 'the header does not overlap the scene', hud.bottom <= scene.top + 0.5);
+    check(tag + 'the scene fills the rest of the screen without spilling out', scene.bottom <= win.innerHeight + 0.5 && scene.height > 0.5 * (win.innerHeight - hud.height));
+    const badge = d.querySelector('.title-badge');
+    check(tag + 'the logo badge beside the title loaded', !!badge && badge.complete && badge.naturalWidth > 0);
+    info(tag + 'header ' + Math.round(hud.height) + ' px, scene ' + Math.round(scene.width) + 'x' + Math.round(scene.height) + ' px');
+  } catch (e) { log.push('FAIL ' + name + ' exception ' + e); }
+}
+document.getElementById('out').textContent = 'DONE\n' + log.join('\n');
+</script>
