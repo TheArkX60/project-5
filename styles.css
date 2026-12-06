@@ -204,12 +204,13 @@ html, body {
   font-weight: 600;
   line-height: 1.1;
 }
-/* The round logo badge (no text) in front of the title; sized to the text so the header does not grow. */
+/* The round logo badge (no text) in front of the title. It is 1.5x the text height, but its top and bottom
+   margins are negative by the same amount it overhangs, so it adds at most 1 px to the header (measured by tests/responsive.html). */
 .title-badge {
-  height: 1em;
-  width: 1em;
-  vertical-align: -0.14em;
-  margin-right: 0.3em;
+  height: 1.5em;
+  width: 1.5em;
+  vertical-align: -0.2em;
+  margin: -0.2em 0.3em -0.2em 0;
 }
 
 /* ---- Next-area arrow (appears when an area is complete) ---- */
