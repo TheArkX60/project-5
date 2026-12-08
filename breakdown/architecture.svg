@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 440" font-family="Arial, Helvetica, sans-serif" font-size="14">
+  <rect width="760" height="440" fill="#141B3C" rx="14"/>
+  <!-- lines: main.js calls each part -->
+  <g stroke="#8A91E0" stroke-width="2" fill="none">
+    <path d="M190 138H242V298H190"/><path d="M242 218H295"/>
+    <path d="M570 138H518V298H570"/><path d="M518 218H465"/>
+    <path d="M190 218H242"/><path d="M570 218H518"/>
+    <path d="M380 246V340"/>
+  </g>
+  <g fill="#2A2F6B" stroke="#8A91E0" stroke-width="1.5">
+    <rect x="295" y="190" width="170" height="56" rx="10" fill="#3A3F8C" stroke="#FFD86B" stroke-width="2.5"/>
+    <rect x="20" y="110" width="170" height="56" rx="10"/>
+    <rect x="20" y="190" width="170" height="56" rx="10"/>
+    <rect x="20" y="270" width="170" height="56" rx="10"/>
+    <rect x="570" y="110" width="170" height="56" rx="10"/>
+    <rect x="570" y="190" width="170" height="56" rx="10"/>
+    <rect x="570" y="270" width="170" height="56" rx="10"/>
+    <rect x="295" y="340" width="170" height="56" rx="10"/>
+  </g>
+  <g fill="#F5F7FF" text-anchor="middle">
+    <text x="380" y="214" font-weight="bold">main.js</text><text x="380" y="233" font-size="12" fill="#FFD86B">runs the game loop</text>
+    <text x="105" y="134" font-weight="bold">areas/*.js</text><text x="105" y="153" font-size="12" fill="#C9CEFF">scenery and ghosts, as data</text>
+    <text x="105" y="214" font-weight="bold">state.js</text><text x="105" y="233" font-size="12" fill="#C9CEFF">which ghosts are found</text>
+    <text x="105" y="294" font-weight="bold">ui.js</text><text x="105" y="313" font-size="12" fill="#C9CEFF">the ghost counter</text>
+    <text x="655" y="134" font-weight="bold">scene.js</text><text x="655" y="153" font-size="12" fill="#C9CEFF">draws SVG, catches taps</text>
+    <text x="655" y="214" font-weight="bold">puzzles/*.js</text><text x="655" y="233" font-size="12" fill="#C9CEFF">discover, order, match, chain</text>
+    <text x="655" y="294" font-weight="bold">hints.js</text><text x="655" y="313" font-size="12" fill="#C9CEFF">idle glow after 15 s</text>
+    <text x="380" y="364" font-weight="bold">audio.js</text><text x="380" y="383" font-size="12" fill="#C9CEFF">generated sounds, by name</text>
+    <text x="380" y="62" font-weight="bold" font-size="16">Spirit Scouts: no framework, no build step</text>
+    <text x="380" y="86" font-size="13" fill="#C9CEFF">(cutscenes.js and cutscenes/*.js play the scenes between areas from data)</text>
+  </g>
+  <text x="380" y="426" text-anchor="middle" fill="#FFD86B" font-size="13">Tap: scene finds the object, puzzle checks it, state records the ghost, reveal, sound and counter follow.</text>
+</svg>
