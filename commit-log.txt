@@ -1,603 +1,560 @@
+commit 9a67b912c96fc9488b66791d83308eaec56de1d3
+Date:   2026-12-07 18:08:43 -0600
+Author: Noah Rutledge
+
+    Save Phase 5 breakdown transcript
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+
+commit fd26caaa6489640dc33c8388cb4fbf7d99528d46
+Date:   2026-12-07 18:04:06 -0600
+Author: Noah Rutledge
+
+    Add project breakdown (md and PDF), diagram, and screenshots
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+
+commit f782e7f25a7b9c339153ccc04bea46aa7b9d3aab
+Date:   2026-12-05 18:49:18 -0600
+Author: Noah Rutledge
+
+    Export commit log (Phase 5 snapshot)
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+
 commit 35cfda75daea04c35575c3750f46fe55d03073a4
 Date:   2026-12-05 18:49:17 -0600
 Author: Noah Rutledge
 
-Save Phase 5 transcript (Areas 2-3, cutscenes, logo, tests, wrap-up)
+    Save Phase 5 transcript (Areas 2-3, cutscenes, logo, tests, wrap-up)
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
-----
 
 commit 7aede64ec626ac0a50d36a3ac270a33d16b3ce01
 Date:   2026-12-05 18:41:53 -0600
 Author: Noah Rutledge
 
-Make the header logo badge 1.5x larger without growing the header
+    Make the header logo badge 1.5x larger without growing the header
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
-----
 
 commit d9c39c23f91b3d2afce722a6aaf7bec330c2b237
 Date:   2026-12-05 18:37:02 -0600
 Author: Noah Rutledge
 
-Add the Spirit Scouts logo: badge with the Scout ghost, favicon, header badge, responsive test
+    Add the Spirit Scouts logo: badge with the Scout ghost, favicon, header badge, responsive test
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
-----
 
 commit e2bcd811d560836a559aadd572a53e0f601197e0
 Date:   2026-12-05 18:25:05 -0600
 Author: Noah Rutledge
 
-Simplify: build both crossing cutscenes from one helper (crossing.js)
+    Simplify: build both crossing cutscenes from one helper (crossing.js)
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
-----
 
 commit 05e80cdcd25aec14d1159123d09681c8f82f5835
 Date:   2026-12-05 18:20:48 -0600
 Author: Noah Rutledge
 
-Simplify: merge four availability fields into two (arrives, retires); behavior unchanged, all tests pass
+    Simplify: merge four availability fields into two (arrives, retires); behavior unchanged, all tests pass
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
-----
 
 commit 39dc40d4d885d981a819f04b5b02b0e240818c85
 Date:   2026-12-05 18:16:23 -0600
 Author: Noah Rutledge
 
-Phase 5 review: update docs, add tests/, merge availability CSS, add .gitattributes; fix two Area 2 layout overlaps the tests found
+    Phase 5 review: update docs, add tests/, merge availability CSS, add .gitattributes; fix two Area 2 layout overlaps the tests found
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
-----
 
 commit 05733cb6b9edcb2baadc23a696ab83b24fdf24a5
 Date:   2026-12-05 18:09:44 -0600
 Author: Noah Rutledge
 
-Record Developer's playthrough report and the Phase 5 simplification review findings
+    Record Developer's playthrough report and the Phase 5 simplification review findings
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
-----
 
 commit b590fc1064e4a70e8be2db9d9bae6d1f705762df
 Date:   2026-12-05 18:04:44 -0600
 Author: Noah Rutledge
 
-Add final playthrough checklist (all boxes unchecked for the Developer)
+    Add final playthrough checklist (all boxes unchecked for the Developer)
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
-----
 
 commit 192ac1b256048c19e64890b8db18e84bad277860
 Date:   2026-12-05 18:01:51 -0600
 Author: Noah Rutledge
 
-Ending: linear timeline so sounds match the picture; rising climb that peaks with the last ghost
+    Ending: linear timeline so sounds match the picture; rising climb that peaks with the last ghost
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
-----
 
 commit 1016ad7126d558cdf92dd2351fafe629f6111844
 Date:   2026-12-05 17:56:52 -0600
 Author: Noah Rutledge
 
-Cutscenes: proper replay arrow, a sound for every ghost, eight ghosts in the lake scene
+    Cutscenes: proper replay arrow, a sound for every ghost, eight ghosts in the lake scene
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
-----
 
 commit 9bf9c9169bcfb7a28d86de0a50aea0d3a3299551
 Date:   2026-12-05 17:34:48 -0600
 Author: Noah Rutledge
 
-Cutscenes and ending: the Spirit Scout guides the ghosts
+    Cutscenes and ending: the Spirit Scout guides the ghosts
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
-----
 
 commit 7852a852da2e0347435cdf8553a94eea72590ca8
 Date:   2026-12-05 17:22:56 -0600
 Author: Noah Rutledge
 
-Area 3: declutter the final cave (remove pearl, mushroom, blob; even row of ghosts)
+    Area 3: declutter the final cave (remove pearl, mushroom, blob; even row of ghosts)
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
-----
 
 commit c8d61bd00b9c0439db51cfc1d5c93f237310c9df
 Date:   2026-12-05 17:17:45 -0600
 Author: Noah Rutledge
 
-Checkpoint 16: ghost 12 finale (order the drips, then match the worms); chain puzzle
+    Checkpoint 16: ghost 12 finale (order the drips, then match the worms); chain puzzle
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
-----
 
 commit 3dc7c2e554b0aa55ebe3d0a4749360cc3a64f95d
 Date:   2026-12-05 17:10:31 -0600
 Author: Noah Rutledge
 
-Area 3: wall crystals wake up when ghost 10 is found; critters settle instead of vanishing
+    Area 3: wall crystals wake up when ghost 10 is found; critters settle instead of vanishing
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
-----
 
 commit 940f084f8ac3481e40f184a9d14917de0a090baa
 Date:   2026-12-05 17:02:59 -0600
 Author: Noah Rutledge
 
-Checkpoint 15: ghost 11 order puzzle with five gems and a pearl decoy
+    Checkpoint 15: ghost 11 order puzzle with five gems and a pearl decoy
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
-----
 
 commit 82fcdf8c8e5f72f3982cabca65ef9b75a1bb74f6
 Date:   2026-12-05 16:57:05 -0600
 Author: Noah Rutledge
 
-Checkpoint 14: ghost 10 match puzzle with cave critters and decoys
+    Checkpoint 14: ghost 10 match puzzle with cave critters and decoys
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
-----
 
 commit 9e0162fbb20adafa75ca97ec0e06d923d5365540
 Date:   2026-12-05 16:50:49 -0600
 Author: Noah Rutledge
 
-Area 3: give the cave a cave look (dark edges, arch mouth, stalactites)
+    Area 3: give the cave a cave look (dark edges, arch mouth, stalactites)
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
-----
 
 commit 654a234a308eeb3cf9004c15637f93d22a3dc87f
 Date:   2026-12-05 16:47:54 -0600
 Author: Noah Rutledge
 
-Checkpoint 13: Glowmoss Cave scenery and ghost 9
+    Checkpoint 13: Glowmoss Cave scenery and ghost 9
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
-----
 
 commit e003d4e2564d3a62ec3308a9624fd1f0491baeeb
 Date:   2026-12-05 16:40:50 -0600
 Author: Noah Rutledge
 
-Checkpoint 12: ghost 8 stepping stones with decoy; earlier sets fade away
+    Checkpoint 12: ghost 8 stepping stones with decoy; earlier sets fade away
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
-----
 
 commit 4ae8ec48964de0d9a322f1893333db6c4aeee8a1
 Date:   2026-12-05 16:35:36 -0600
 Author: Noah Rutledge
 
-Remove shells; ghost 7 is two pairs (dragonflies, butterflies)
+    Remove shells; ghost 7 is two pairs (dragonflies, butterflies)
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
-----
 
 commit d64af54f43f12e0c2126d6da11e59953160cb2f9
 Date:   2026-12-05 16:29:33 -0600
 Author: Noah Rutledge
 
-Declutter Area 2: fireflies back, ghost 7's set appears after ghost 6
+    Declutter Area 2: fireflies back, ghost 7's set appears after ghost 6
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
-----
 
 commit 56ec02c00de8b0ef5b99763f47b31caf6cd1ea88
 Date:   2026-12-05 16:21:36 -0600
 Author: Noah Rutledge
 
-Re-skin match puzzles as lakeshore creatures; scatter layout
+    Re-skin match puzzles as lakeshore creatures; scatter layout
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
-----
 
 commit 5002ac9116a04d2a9b408a877d5893c534c472b8
 Date:   2026-12-05 16:08:25 -0600
 Author: Noah Rutledge
 
-Checkpoint 11: match puzzle, lantern pairs, ghosts 6 and 7
+    Checkpoint 11: match puzzle, lantern pairs, ghosts 6 and 7
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
-----
 
 commit 148d7b4e6288fdd014d393654e1df5cd0d2ffc21
 Date:   2026-12-05 16:04:20 -0600
 Author: Noah Rutledge
 
-Remove moon reflection oval from Area 2
+    Remove moon reflection oval from Area 2
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
-----
 
 commit 87132b6df6e0941cbed20cac7efbd17088d52b30
 Date:   2026-12-05 16:00:35 -0600
 Author: Noah Rutledge
 
-Checkpoint 10: Lantern Lake scenery and ghost 5 (hidden under the water)
+    Checkpoint 10: Lantern Lake scenery and ghost 5 (hidden under the water)
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
-----
 
 commit 1a0f94d1910b19e504976e01cde6d36250936ad6
 Date:   2026-12-05 15:55:30 -0600
 Author: Noah Rutledge
 
-Log checkpoint 9 phone test
+    Log checkpoint 9 phone test
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
-----
 
 commit cfebdc5a50f2f5c51c3f843ed14846cd9e82fde1
 Date:   2026-12-05 15:48:55 -0600
 Author: Noah Rutledge
 
-Merge areas: multi-area plumbing (checkpoint 9)
+    Merge areas: multi-area plumbing (checkpoint 9)
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
-----
 
 commit 72c5adc440f99b91083a65f25716ee748a8f030f
 Date:   2026-12-05 15:47:06 -0600
 Author: Noah Rutledge
 
-Checkpoint 9: multi-area plumbing, next-area arrow, placeholder Area 2
+    Checkpoint 9: multi-area plumbing, next-area arrow, placeholder Area 2
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
-----
 
 commit 2d2f7eed34654db13bca7e8a50a1f5e0cb52e5fe
 Date:   2026-11-30 14:27:49 -0600
 Author: Noah Rutledge
 
-Update commit log export, final Week 5 snapshot
+    Update commit log export, final Week 5 snapshot
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
-----
 
 commit 2349a75f7347f972cdb56f9dfa1e52187ebaab3c
 Date:   2026-11-30 14:27:48 -0600
 Author: Noah Rutledge
 
-Add final messages to Phase 4 transcript
+    Add final messages to Phase 4 transcript
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
-----
 
 commit 2e5d82f3bee5b43a46222dc1d99911238946bc87
 Date:   2026-11-30 14:24:03 -0600
 Author: Noah Rutledge
 
-Update commit log export for final Week 5 snapshot
+    Update commit log export for final Week 5 snapshot
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
-----
 
 commit 489c39da1faef7dc4e4b809cfff22ac56ca4c260
 Date:   2026-11-30 14:24:02 -0600
 Author: Noah Rutledge
 
-Remove temporary debug readout; document the iPhone audio unlock rule
+    Remove temporary debug readout; document the iPhone audio unlock rule
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
-----
 
 commit a4973dbda6cf2e4475698771ef092fb0d4ba86e1
 Date:   2026-11-30 14:20:10 -0600
 Author: Noah Rutledge
 
-Unlock audio on finger-lift for iPhone Safari; queue sounds until running
+    Unlock audio on finger-lift for iPhone Safari; queue sounds until running
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
-----
 
 commit 93761abf6609a10b15a6747f360a79b044e03953
 Date:   2026-11-30 14:15:27 -0600
 Author: Noah Rutledge
 
-Add temporary ?debug audio readout to diagnose iPhone first-tap silence
+    Add temporary ?debug audio readout to diagnose iPhone first-tap silence
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
-----
 
 commit b13242da8f2ab0faca794280854a734762505108
 Date:   2026-11-30 14:08:44 -0600
 Author: Noah Rutledge
 
-Fix silent first tap on iPhone: silent unlock sound, schedule after resume
+    Fix silent first tap on iPhone: silent unlock sound, schedule after resume
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
-----
 
 commit 058ba89aa838cf746bae94f87ae1e5139e12c4ba
 Date:   2026-11-30 13:58:12 -0600
 Author: Noah Rutledge
 
-Update commit log export after sound merge
+    Update commit log export after sound merge
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
-----
 
 commit b31b8469b72e49f5e5ada1547faf24c410d221ac
 Date:   2026-11-30 13:58:12 -0600
 Author: Noah Rutledge
 
-Update Phase 4 transcript with sound work
+    Update Phase 4 transcript with sound work
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
-----
 
 commit 96641cf6896abe489303e3a7588b7c851bd739aa
 Date:   2026-11-30 13:56:53 -0600
 Author: Noah Rutledge
 
-Merge sound: generated Web Audio effects (checkpoint 7)
+    Merge sound: generated Web Audio effects (checkpoint 7)
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
-----
 
 commit 859f10dac72b8f4633fb750576a6abcb369b9757
 Date:   2026-11-30 13:50:24 -0600
 Author: Noah Rutledge
 
-Checkpoint 7: generated Web Audio sound, unlocked on first tap
+    Checkpoint 7: generated Web Audio sound, unlocked on first tap
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
-----
 
 commit b17cbfbffc50e2af72136a7c07863e79b02f12a5
 Date:   2026-11-30 13:42:00 -0600
 Author: Noah Rutledge
 
-Update commit log export for Week 5 snapshot
+    Update commit log export for Week 5 snapshot
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
-----
 
 commit 8c94553a0dafc7e6fb45b5849710e178188aaf94
 Date:   2026-11-30 13:42:00 -0600
 Author: Noah Rutledge
 
-Save Phase 4 build transcript (checkpoints 1-6)
+    Save Phase 4 build transcript (checkpoints 1-6)
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
-----
 
 commit 51a59ab2c0aafc462c65979c81c4166365d13517
 Date:   2026-11-30 13:37:27 -0600
 Author: Noah Rutledge
 
-Log informal first playtest (checkpoint 6)
+    Log informal first playtest (checkpoint 6)
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
-----
 
 commit 7a15fbcff75542e95ad9bba1833768de99f010f3
 Date:   2026-11-27 17:40:50 -0600
 Author: Noah Rutledge
 
-Add playtest observation sheet for checkpoint 6
+    Add playtest observation sheet for checkpoint 6
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
-----
 
 commit 2ecd811b94fb7711551dfd02afa7048b21c5133a
 Date:   2026-11-27 17:34:16 -0600
 Author: Noah Rutledge
 
-Hints: only taps on tappable objects clear the hint
+    Hints: only taps on tappable objects clear the hint
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
-----
 
 commit cf7741ba8a75df0309add96616728f6701e49742
 Date:   2026-11-27 17:24:20 -0600
 Author: Noah Rutledge
 
-Checkpoint 5: idle hint nudge and all-found celebration
+    Checkpoint 5: idle hint nudge and all-found celebration
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
-----
 
 commit cb6d76f99582177ded146074a077206cfcc48a9d
 Date:   2026-11-27 17:21:01 -0600
 Author: Noah Rutledge
 
-Log checkpoint 4 phone test
+    Log checkpoint 4 phone test
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
-----
 
 commit eecf63ca62dca73fd1636e8f13bf519d0cca71e6
 Date:   2026-11-27 17:14:14 -0600
 Author: Noah Rutledge
 
-Checkpoint 4: order puzzles for ghosts 3 and 4 with gentle reset
+    Checkpoint 4: order puzzles for ghosts 3 and 4 with gentle reset
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
-----
 
 commit e71f347fe800edc33182992b4a0e43c5d7a0d802
 Date:   2026-11-27 17:10:07 -0600
 Author: Noah Rutledge
 
-Log checkpoint 3 phone test
+    Log checkpoint 3 phone test
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
-----
 
 commit 754805ed9df509ae379c1501ac22ec021d711ce8
 Date:   2026-11-27 17:06:07 -0600
 Author: Noah Rutledge
 
-Checkpoint 3: state, discover puzzles, ghost reveal, collection indicator
+    Checkpoint 3: state, discover puzzles, ghost reveal, collection indicator
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
-----
 
 commit 59a29747224a16818076970f300f72f98330eafe
 Date:   2026-11-27 14:41:19 -0600
 Author: Noah Rutledge
 
-Remove scratch tap test; record polish-later list
+    Remove scratch tap test; record polish-later list
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
-----
 
 commit 608f29e30d160bba9aa69d9b091967bd5309343a
 Date:   2026-11-27 14:35:54 -0600
 Author: Noah Rutledge
 
-Move pond onto open ground so it stops blending into the hill
+    Move pond onto open ground so it stops blending into the hill
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
-----
 
 commit 1807b719ccc40780ed61a30fbc4a03b72b70a497
 Date:   2026-11-27 14:32:10 -0600
 Author: Noah Rutledge
 
-Checkpoint 2: data-driven Area 1 scene with tappable objects and tap animations
+    Checkpoint 2: data-driven Area 1 scene with tappable objects and tap animations
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
-----
 
 commit fda4112ccbf2c4771819376273ba848f50b96322
 Date:   2026-11-27 14:24:43 -0600
 Author: Noah Rutledge
 
-Revert toolbar-tint change; record checkpoint 1 result
+    Revert toolbar-tint change; record checkpoint 1 result
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
-----
 
 commit f04c6a92e474467b7d8c6a4e86257e814f683f5a
 Date:   2026-11-27 14:22:23 -0600
 Author: Noah Rutledge
 
-Match page background to ground color; log checkpoint 1 test
+    Match page background to ground color; log checkpoint 1 test
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
-----
 
 commit 3e487ce6db1343574d9045fd41628487ad1d670c
 Date:   2026-11-27 14:20:06 -0600
 Author: Noah Rutledge
 
-Let scenery bleed past the viewBox so tall screens have no seam
+    Let scenery bleed past the viewBox so tall screens have no seam
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
-----
 
 commit 09d01e52dc3455325590d9e2670d92aa76ab6592
 Date:   2026-11-27 14:15:27 -0600
 Author: Noah Rutledge
 
-Checkpoint 1: placeholder scene, palette variables, self-hosted Fredoka
+    Checkpoint 1: placeholder scene, palette variables, self-hosted Fredoka
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
-----
 
 commit 3345bcb2d5181bb9a1e23a6c75a2fdcd538887b7
 Date:   2026-11-27 14:09:34 -0600
 Author: Noah Rutledge
 
-Save plan drafting transcript
+    Save plan drafting transcript
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
-----
 
 commit e682497cf3b5c7c29823b77dd234d2cb3bfccf46
 Date:   2026-11-27 14:08:38 -0600
 Author: Noah Rutledge
 
-Draft plan.md: reset map, Area 1 checkpoints, cut line
+    Draft plan.md: reset map, Area 1 checkpoints, cut line
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
-----
 
 commit 7d0f0be37f17f27bc2ac0836d09dca4663994af4
 Date:   2026-11-27 14:02:33 -0600
 Author: Noah Rutledge
 
-Specify first playable version (Area 1) and save spec transcript
+    Specify first playable version (Area 1) and save spec transcript
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
-----
 
 commit 5f4d27ce58073b9dd8f9660c1fdbe65b8aa09c2a
 Date:   2026-11-09 18:52:44 -0600
 Author: Noah Rutledge
 
-Update commit log export for Week 2 snapshot
+    Update commit log export for Week 2 snapshot
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
-----
 
 commit 762bae8b07db6de842ebaecd110aca67cff56f9a
 Date:   2026-11-09 18:52:01 -0600
 Author: Noah Rutledge
 
-Save Phase 2 research transcript
+    Save Phase 2 research transcript
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
-----
 
 commit a7f56caabe56283ea2b9f769893c948d52f8a5c3
 Date:   2026-11-09 18:51:14 -0600
 Author: Noah Rutledge
 
-Record story, scope, and puzzle plan in research.md
+    Record story, scope, and puzzle plan in research.md
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
-----
 
 commit 7a0c8a45d4b465c1ff1b6c8c3b72a4fc3f7d8914
 Date:   2026-11-01 16:51:44 -0600
 Author: Noah Rutledge
 
-Update commit log export
+    Update commit log export
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
-----
 
 commit 9779870af46dc60e18fc7644bc1d5341a35c7d7c
 Date:   2026-11-01 16:50:41 -0600
 Author: Noah Rutledge
 
-Add commit log export for Week 1 snapshot
+    Add commit log export for Week 1 snapshot
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
-----
 
 commit 22da00060dcfeceed769f8b6c63a0d8c7467b808
 Date:   2026-11-01 16:50:37 -0600
 Author: Noah Rutledge
 
-Save Phase 1 ideation and pitch transcript
+    Save Phase 1 ideation and pitch transcript
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
-----
 
 commit c045cb690e0e4d73c00ad2e70bc1dabc0699dcde
 Date:   2026-11-01 16:48:00 -0600
 Author: Noah Rutledge
 
-Draft pitch: Spirit Scouts ideation, choice, branding, and pitch
+    Draft pitch: Spirit Scouts ideation, choice, branding, and pitch
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
-----
 
 commit 90d226e9b3ef95ed9902cff91cb997ed1f844f60
 Date:   2026-11-01 14:18:14 -0600
 Author: Noah Rutledge
 
-Initial commit
+    Initial commit
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
-----
 
